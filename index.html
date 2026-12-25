@@ -10,24 +10,26 @@
 
   <style>
     /* =========================================================================
-       1. TOKENS VISUAIS — EDITORIAL BOTÂNICO MACRO ESCURO (ZERO BRANCO PURO)
+       1. TOKENS VISUAIS — EDITORIAL BOTÂNICO ESCURO (ZERO BRANCO PURO)
        ========================================================================= */
     :root {
-      --ink: #ECEAE2;              /* Creme suave principal */
-      --ink-soft: #C9C7BD;         /* Texto secundário confortável */
-      --ink-muted: #919991;        /* Texto discreto para descrições/exemplos */
-      --ink-faint: rgba(236, 234, 226, 0.56);
-      --accent-amber: #D8B86A;     /* Ponto final e detalhes em âmbar quente */
-      --accent-dew: #A8C6A0;       /* Verde-orvalho discreto */
+      --ink: #ECE6D8;               /* Creme fosco principal para títulos */
+      --ink-body: #D8D2C4;          /* Creme suave para leitura longa sem brilho */
+      --ink-muted: #B5BBAE;         /* Sálvia-creme para subtítulos e exemplos */
+      --ink-faint: rgba(236, 230, 216, 0.56);
+      --accent-amber: #D8B86A;      /* Âmbar quente para o ponto final e status */
+      --accent-leaf: #A8C2A2;       /* Verde-folha suave para detalhe cursivo */
 
-      --hairline: rgba(236, 234, 226, 0.16);
-      --hairline-strong: rgba(236, 234, 226, 0.30);
-      --pill-bg: rgba(11, 17, 13, 0.56);
-      --pill-active: rgba(236, 234, 226, 0.16);
-      --modal-bg: rgba(11, 17, 13, 0.92);
+      --bg-base: #080E0A;
+      --panel-matte: #0D1510;       /* Superfície fosca sólida do modal Fotos */
+      --panel-elev: #131E17;
+      --hairline: rgba(236, 230, 216, 0.16);
+      --hairline-strong: rgba(236, 230, 216, 0.30);
+      --pill-bg: rgba(11, 18, 13, 0.68);
+      --pill-active: rgba(236, 230, 216, 0.14);
 
-      --shadow-title: 0 2px 24px rgba(4, 9, 6, 0.72), 0 1px 4px rgba(4, 9, 6, 0.85);
-      --shadow-body: 0 1px 14px rgba(4, 9, 6, 0.78), 0 1px 3px rgba(4, 9, 6, 0.88);
+      --shadow-title: 0 2px 26px rgba(4, 8, 5, 0.80), 0 1px 4px rgba(4, 8, 5, 0.90);
+      --shadow-body: 0 1px 16px rgba(4, 8, 5, 0.84), 0 1px 3px rgba(4, 8, 5, 0.92);
 
       --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-script: "Sacramento", cursive;
@@ -48,10 +50,10 @@
 
     body {
       font-family: var(--font-sans);
-      background-color: #0B110D;
-      color: var(--ink-soft);
+      background-color: var(--bg-base);
+      color: var(--ink-body);
       font-size: 16px;
-      line-height: 1.72;
+      line-height: 1.74;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -70,61 +72,47 @@
     }
 
     /* =========================================================================
-       2. CENAS FOTOGRÁFICAS MACRO BOTÂNICAS ESCURAS (4 CAMADAS + CROSSFADE)
+       2. CENAS FOTOGRÁFICAS DUAL-ORIENTATION (VERTICAL 9:16 & HORIZONTAL 16:9)
        ========================================================================= */
     .scenic-stage {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      background-color: #09110C;
+      background-color: var(--bg-base);
     }
 
     .scene-layer {
       position: absolute;
       inset: 0;
       opacity: 0;
-      transition: opacity 1.35s ease;
+      transition: opacity 1.4s ease;
       pointer-events: none;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transform: scale(1.025);
+      filter: brightness(0.74) contrast(1.04) saturate(0.94);
     }
 
     .scene-layer.active {
       opacity: 1;
-    }
-
-    .scene-layer img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      transform: scale(1.025);
-      transition: transform 9s ease-out;
-      filter: brightness(0.76) contrast(1.04) saturate(0.92);
-    }
-
-    .scene-layer.active img {
       transform: scale(1);
+      transition: opacity 1.4s ease, transform 9s ease-out;
     }
 
-    /* Fallbacks em gradiente verde-musgo muito escuro caso offline */
-    .fallback-0 { background: radial-gradient(circle at 46% 36%, #1C2E1E 0%, #0E1910 58%, #070D08 100%); }
-    .fallback-1 { background: radial-gradient(circle at 54% 32%, #172B1E 0%, #0C1810 58%, #060C08 100%); }
-    .fallback-2 { background: radial-gradient(circle at 40% 48%, #1E3323 0%, #0E1C13 58%, #070E09 100%); }
-    .fallback-3 { background: radial-gradient(circle at 52% 46%, #1B3025 0%, #0D1A14 58%, #060D09 100%); }
-
-    /* Vinheta / escurecimento orgânico suave para leitura sem caixas */
-    .scenic-vignette {
+    /* Scrim orgânico escuro para garantir leitura confortável sem caixas */
+    .scenic-scrim {
       position: fixed;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse at center, rgba(6, 12, 8, 0.30) 0%, rgba(5, 10, 7, 0.68) 100%),
-        linear-gradient(180deg, rgba(5, 10, 7, 0.56) 0%, rgba(5, 10, 7, 0.24) 24%, rgba(5, 10, 7, 0.28) 76%, rgba(5, 10, 7, 0.64) 100%);
+        radial-gradient(ellipse at center, rgba(6, 11, 8, 0.34) 0%, rgba(5, 9, 6, 0.72) 100%),
+        linear-gradient(180deg, rgba(5, 9, 6, 0.62) 0%, rgba(5, 9, 6, 0.28) 24%, rgba(5, 9, 6, 0.32) 76%, rgba(5, 9, 6, 0.68) 100%);
     }
 
-    /* Canvas fixo da chuva realista (acima das fotos e abaixo do texto) */
+    /* Canvas da chuva realista (acima das fotos, abaixo do texto) */
     #rainCanvas {
       position: fixed;
       inset: 0;
@@ -141,19 +129,17 @@
     }
 
     /* =========================================================================
-       3. MODO CONTEMPLAR (OCULTA TEXTOS, MENU E MICROTEXTOS)
+       3. MODO CONTEMPLAR (OCULTA INTERFACE E TEXTOS)
        ========================================================================= */
     .contemplate-back {
       position: fixed;
       bottom: 24px;
       right: 24px;
       z-index: 70;
-      background-color: var(--pill-bg);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background-color: var(--panel-matte);
       border: 1px solid var(--hairline-strong);
       color: var(--ink);
-      padding: 9px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
@@ -177,7 +163,7 @@
     }
 
     /* =========================================================================
-       4. MENU SUPERIOR MINIMALISTA EM PÍLULA + CONTROLES DISCRETOS
+       4. CABEÇALHO MINIMALISTA: PÍLULA CENTRAL + CONTROLES DISCRETOS
        ========================================================================= */
     .site-header {
       position: fixed;
@@ -191,7 +177,7 @@
     }
 
     .header-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -206,36 +192,40 @@
       pointer-events: auto;
     }
 
-    .date-stamp {
-      font-size: 10.5px;
-      font-weight: 600;
+    .brand-mark {
+      font-size: 12px;
+      font-weight: 700;
       letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--ink-faint);
       text-shadow: var(--shadow-body);
     }
 
-    /* Menu centralizado em pílula editorial */
+    /* Navegação em pílula minimalista */
     .nav-pills {
       display: inline-flex;
       align-items: center;
       justify-self: center;
-      gap: 6px;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background-color: var(--pill-bg);
+      border: 1px solid var(--hairline);
       pointer-events: auto;
     }
 
     .nav-pill {
       background: transparent;
       border: 1px solid transparent;
-      color: rgba(236, 239, 233, 0.64);
+      color: rgba(236, 230, 216, 0.66);
       font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
       transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-      text-shadow: var(--shadow-body);
     }
 
     .nav-pill:hover {
@@ -244,9 +234,7 @@
 
     .nav-pill.active {
       background-color: var(--pill-active);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-color: rgba(236, 239, 233, 0.22);
+      border-color: rgba(236, 230, 216, 0.22);
       color: var(--ink);
     }
 
@@ -259,18 +247,16 @@
       pointer-events: auto;
     }
 
-    .icon-btn {
+    .util-btn {
       background-color: var(--pill-bg);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--hairline);
-      color: var(--ink-soft);
+      color: var(--ink-body);
       height: 32px;
       padding: 0 11px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -278,33 +264,34 @@
       transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
-    .icon-btn:hover {
-      background-color: rgba(236, 239, 233, 0.14);
+    .util-btn:hover {
+      background-color: rgba(236, 230, 216, 0.12);
       border-color: var(--hairline-strong);
       color: var(--ink);
     }
 
-    .icon-btn.active {
-      background-color: rgba(216, 184, 106, 0.16);
-      border-color: rgba(216, 184, 106, 0.45);
+    .util-btn.active {
+      border-color: rgba(216, 184, 106, 0.52);
       color: var(--ink);
     }
 
+    /* Ponto de status âmbar nos botões ativos (Chuva / Som da água) */
     .status-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background-color: rgba(236, 234, 226, 0.35);
+      background-color: rgba(236, 230, 216, 0.28);
       transition: background-color 0.2s ease, box-shadow 0.2s ease;
+      flex-shrink: 0;
     }
 
-    .icon-btn.active .status-dot {
+    .util-btn.active .status-dot {
       background-color: var(--accent-amber);
-      box-shadow: 0 0 8px rgba(216, 184, 106, 0.75);
+      box-shadow: 0 0 8px rgba(216, 184, 106, 0.65);
     }
 
     /* =========================================================================
-       5. MICROTEXTOS DISCRETOS NOS CANTOS DA TELA
+       5. MICROTEXTOS EDITORIAIS NOS CANTOS DA TELA
        ========================================================================= */
     .corner-meta {
       position: fixed;
@@ -331,22 +318,17 @@
       right: 24px;
     }
 
-    .dots-motif {
-      display: inline-grid;
-      grid-template-columns: repeat(3, 3px);
-      gap: 3px;
-      opacity: 0.7;
+    .meta-sep {
+      opacity: 0.45;
     }
 
-    .dots-motif span {
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background-color: var(--ink);
+    .orient-badge {
+      color: rgba(216, 184, 106, 0.78);
+      font-weight: 600;
     }
 
     /* =========================================================================
-       6. CONTEÚDO PRINCIPAL & ELEMENTOS EDITORIAIS SOLTOS
+       6. FLUXO EDITORIAL DE LEITURA (ZERO CAIXAS DE VIDRO)
        ========================================================================= */
     main {
       position: relative;
@@ -376,11 +358,11 @@
 
     .script-label {
       font-family: var(--font-script);
-      font-size: clamp(2.1rem, 5vw, 2.8rem);
+      font-size: clamp(2.1rem, 5vw, 2.85rem);
       font-weight: 400;
       line-height: 1;
-      color: var(--accent-dew);
-      opacity: 0.92;
+      color: var(--accent-leaf);
+      opacity: 0.94;
       display: block;
       margin-bottom: -10px;
       margin-left: 2px;
@@ -389,28 +371,28 @@
     }
 
     .short-rule {
-      width: 38px;
+      width: 40px;
       height: 1.5px;
-      background-color: var(--ink);
-      opacity: 0.78;
+      background-color: var(--accent-amber);
+      opacity: 0.82;
       margin: 20px 0 24px;
     }
 
     /* =========================================================================
-       7. PÁGINA 1: INÍCIO (CAPA EDITORIAL 100VH)
+       7. VIEW 1: INÍCIO (CAPA EDITORIAL)
        ========================================================================= */
     .cover-wrap {
       min-height: 100vh;
       max-width: var(--max-w-read);
       margin: 0 auto;
-      padding: 110px 28px 96px;
+      padding: 112px 28px 96px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
     .cover-title {
-      font-size: clamp(3.2rem, 9vw, 4.8rem);
+      font-size: clamp(3.3rem, 9vw, 4.9rem);
       font-weight: 800;
       line-height: 0.98;
       letter-spacing: -0.04em;
@@ -421,13 +403,12 @@
     .cover-lead {
       font-size: 16.5px;
       line-height: 1.68;
-      color: var(--ink-soft);
+      color: var(--ink-body);
       text-shadow: var(--shadow-body);
-      max-width: 480px;
+      max-width: 490px;
       margin-bottom: 48px;
     }
 
-    /* Dois caminhos clicáveis limpos — zero caixas pesadas */
     .paths-list {
       display: flex;
       flex-direction: column;
@@ -439,7 +420,7 @@
       background: transparent;
       border: none;
       border-bottom: 1px solid var(--hairline);
-      padding: 22px 0;
+      padding: 24px 0;
       text-align: left;
       cursor: pointer;
       display: grid;
@@ -474,7 +455,7 @@
 
     .path-desc {
       font-size: 14.5px;
-      line-height: 1.55;
+      line-height: 1.56;
       color: var(--ink-muted);
       text-shadow: var(--shadow-body);
       display: block;
@@ -494,7 +475,7 @@
     }
 
     /* =========================================================================
-       8. PÁGINAS 2 E 3: LEITURA CORRIDA (EMOÇÕES & CRENÇAS)
+       8. VIEWS 2 E 3: LEITURA CONTÍNUA (EMOÇÕES & CRENÇAS)
        ========================================================================= */
     .reading-col {
       max-width: var(--max-w-read);
@@ -503,7 +484,7 @@
     }
 
     .page-header {
-      margin-bottom: 88px;
+      margin-bottom: 90px;
     }
 
     .page-title {
@@ -518,7 +499,7 @@
     .prose-p {
       font-size: 16px;
       line-height: 1.76;
-      color: var(--ink-soft);
+      color: var(--ink-body);
       text-shadow: var(--shadow-body);
       margin-bottom: 18px;
     }
@@ -527,7 +508,7 @@
       margin-bottom: 0;
     }
 
-    /* Etapas / Ângulos com números fantasma grandes atrás do título */
+    /* Etapas / Ângulos com números fantasma translúcidos */
     .stage-block {
       position: relative;
       margin-bottom: 108px;
@@ -544,7 +525,7 @@
       line-height: 0.9;
       letter-spacing: -0.05em;
       color: var(--ink);
-      opacity: 0.17;
+      opacity: 0.16;
       pointer-events: none;
       user-select: none;
       z-index: 0;
@@ -556,7 +537,7 @@
     }
 
     .stage-title {
-      font-size: clamp(1.5rem, 4vw, 1.9rem);
+      font-size: clamp(1.5rem, 4vw, 1.92rem);
       font-weight: 800;
       line-height: 1.18;
       letter-spacing: -0.025em;
@@ -574,7 +555,6 @@
       margin-bottom: 26px;
     }
 
-    /* Lista de perguntas solta direto sobre a foto */
     .q-list {
       list-style: none;
       display: flex;
@@ -584,13 +564,13 @@
 
     .q-item {
       padding-left: 16px;
-      border-left: 1.5px solid rgba(216, 184, 106, 0.55);
+      border-left: 1.5px solid rgba(216, 184, 106, 0.56);
     }
 
     .q-main {
       font-size: 16px;
       font-weight: 500;
-      line-height: 1.62;
+      line-height: 1.64;
       color: var(--ink);
       text-shadow: var(--shadow-body);
       display: block;
@@ -598,6 +578,7 @@
 
     .q-ex {
       font-size: 14px;
+      font-style: italic;
       line-height: 1.58;
       color: var(--ink-muted);
       text-shadow: var(--shadow-body);
@@ -610,11 +591,11 @@
       font-size: 14.5px;
       font-style: italic;
       line-height: 1.64;
-      color: var(--accent-dew);
+      color: var(--accent-leaf);
       text-shadow: var(--shadow-body);
     }
 
-    /* Tabela limpa de sinais — apenas linhas horizontais ultrafinas, zero caixa */
+    /* Tabela limpa de sinais — apenas divisórias horizontais ultrafinas */
     .signals-table {
       width: 100%;
       border-collapse: collapse;
@@ -639,7 +620,7 @@
       vertical-align: top;
       border-bottom: 1px solid var(--hairline);
       font-size: 14.5px;
-      line-height: 1.55;
+      line-height: 1.56;
       text-shadow: var(--shadow-body);
     }
 
@@ -654,7 +635,6 @@
       color: var(--ink-muted);
     }
 
-    /* Seção final / fechamento editorial */
     .closing-section {
       margin-top: 96px;
       padding-top: 12px;
@@ -683,7 +663,7 @@
     .subtle-link {
       background: none;
       border: none;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -701,17 +681,17 @@
     }
 
     /* =========================================================================
-       9. MODAL "FOTOS" (ÚNICA SUPERFÍCIE ESCURA TRANSLÚCIDA PARA UPLOAD)
+       9. MODAL "FOTOS" DUAL-ORIENTATION (PAINEL BOTÂNICO FOSCO SÓLIDO)
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background-color: rgba(4, 9, 6, 0.76);
+      background-color: rgba(4, 8, 5, 0.80);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
     }
 
     .modal-backdrop.open {
@@ -720,23 +700,91 @@
 
     .modal-panel {
       width: 100%;
-      max-width: 480px;
-      max-height: 85vh;
+      max-width: 540px;
+      max-height: 88vh;
       overflow-y: auto;
-      background-color: var(--modal-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background-color: var(--panel-matte);
       border: 1px solid var(--hairline-strong);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .live-orient-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background-color: var(--panel-elev);
+      border: 1px solid var(--hairline);
+      font-size: 12px;
+      color: var(--ink-body);
+      margin-bottom: 16px;
+    }
+
+    .live-orient-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-amber);
+      flex-shrink: 0;
+    }
+
+    /* Abas Vertical (9:16) vs Horizontal (16:9) */
+    .orient-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .orient-tab {
+      background-color: transparent;
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .orient-tab:hover {
+      border-color: var(--hairline-strong);
+    }
+
+    .orient-tab.active {
+      background-color: var(--panel-elev);
+      border-color: var(--accent-amber);
+    }
+
+    .orient-tab-title {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .orient-tab-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
     }
 
     .photo-slot {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 12px 0;
+      padding: 13px 0;
       border-bottom: 1px solid var(--hairline);
     }
 
@@ -745,13 +793,38 @@
     }
 
     .photo-thumb {
-      width: 60px;
-      height: 48px;
-      border-radius: 8px;
+      border-radius: 7px;
       object-fit: cover;
-      border: 1px solid var(--hairline);
+      border: 1px solid var(--hairline-strong);
       flex-shrink: 0;
-      background-color: #09110C;
+      background-color: var(--bg-base);
+    }
+
+    .photo-thumb.is-vertical {
+      width: 44px;
+      height: 76px;
+    }
+
+    .photo-thumb.is-horizontal {
+      width: 82px;
+      height: 48px;
+    }
+
+    .modal-host-note {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: 8px;
+      background-color: var(--panel-elev);
+      border: 1px solid var(--hairline);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .modal-host-note code {
+      color: var(--accent-amber);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
     }
 
     .toast {
@@ -760,12 +833,12 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 120;
-      background-color: var(--modal-bg);
+      background-color: var(--panel-matte);
       border: 1px solid var(--hairline-strong);
       color: var(--ink);
       font-size: 12.5px;
       font-weight: 600;
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
       display: none;
     }
@@ -775,11 +848,11 @@
     }
 
     /* =========================================================================
-       10. RESPONSIVIDADE MOBILE (ESTÉTICA STORY BOTÂNICO VERTICAL)
+       10. RESPONSIVIDADE MOBILE (360px+) & DESKTOP (1440px+)
        ========================================================================= */
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .site-header {
-        padding: 14px 16px;
+        padding: 14px 14px;
       }
 
       .header-inner {
@@ -798,25 +871,25 @@
 
       .nav-pill {
         font-size: 10px;
-        letter-spacing: 0.14em;
+        letter-spacing: 0.13em;
         padding: 5px 10px;
       }
 
-      .icon-btn {
+      .util-btn {
         height: 30px;
         padding: 0 9px;
       }
 
-      .icon-btn .btn-lbl {
+      .util-btn .btn-lbl {
         display: none;
       }
 
       .cover-wrap {
-        padding: 96px 24px 86px;
+        padding: 96px 22px 88px;
       }
 
       .reading-col {
-        padding: 104px 24px 124px;
+        padding: 104px 22px 124px;
       }
 
       .stage-block {
@@ -855,67 +928,61 @@
       .corner-meta {
         font-size: 9.5px;
         bottom: 12px;
-        opacity: 0.72;
+        opacity: 0.78;
       }
 
       .corner-bl { left: 16px; }
       .corner-br { right: 16px; }
+
+      .orient-tabs {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body data-scene="0">
 
   <!-- ======================================================================= -->
-  <!-- 4 CENAS MACRO BOTÂNICAS ESCURAS EM CROSSFADE SUAVE -->
+  <!-- 4 CENAS FOTOGRÁFICAS DUAL-ORIENTATION EM CROSSFADE (1.4s) -->
   <!-- ======================================================================= -->
   <div class="scenic-stage" aria-hidden="true">
-    <div id="scene-0" class="scene-layer fallback-0 active">
-      <img id="scene-img-0" alt="" onerror="this.style.display='none'" />
-    </div>
-    <div id="scene-1" class="scene-layer fallback-1">
-      <img id="scene-img-1" alt="" onerror="this.style.display='none'" />
-    </div>
-    <div id="scene-2" class="scene-layer fallback-2">
-      <img id="scene-img-2" alt="" onerror="this.style.display='none'" />
-    </div>
-    <div id="scene-3" class="scene-layer fallback-3">
-      <img id="scene-img-3" alt="" onerror="this.style.display='none'" />
-    </div>
+    <div id="scene-0" class="scene-layer active"></div>
+    <div id="scene-1" class="scene-layer"></div>
+    <div id="scene-2" class="scene-layer"></div>
+    <div id="scene-3" class="scene-layer"></div>
   </div>
 
-  <!-- Vinheta orgânica suave para nitidez do texto solto -->
-  <div class="scenic-vignette" aria-hidden="true"></div>
+  <!-- Scrim suave escuro para leitura confortável sem caixas -->
+  <div class="scenic-scrim" aria-hidden="true"></div>
 
-  <!-- Chuva fina realista em 2 camadas de profundidade -->
+  <!-- Chuva animada realista em 2 camadas (ativa desde o 1º frame) -->
   <canvas id="rainCanvas" aria-hidden="true"></canvas>
 
   <!-- ======================================================================= -->
-  <!-- MICROTEXTOS DISCRETOS NOS CANTOS DA TELA -->
+  <!-- MICROTEXTOS EDITORIAIS NOS CANTOS -->
   <!-- ======================================================================= -->
   <div class="corner-meta corner-bl" aria-live="polite">
-    <span class="dots-motif" aria-hidden="true">
-      <span></span><span></span><span></span>
-      <span></span><span></span><span></span>
-    </span>
-    <span id="sceneMetaLabel">01 · samambaia</span>
+    <span id="sceneMetaLabel">01 · mata chuvosa</span>
+    <span class="meta-sep" aria-hidden="true">/</span>
+    <span id="orientMetaBadge" class="orient-badge">horizontal 16:9</span>
   </div>
 
   <div class="corner-meta corner-br">
-    <span>guia pessoal · leitura</span>
+    <span id="scrollProgressMeta">guia · leitura</span>
   </div>
 
-  <!-- Botão flutuante para sair do Modo Contemplar -->
+  <!-- Botão discreto para sair do Modo Contemplar -->
   <button type="button" class="contemplate-back" onclick="exitContemplate()">
     Voltar à leitura
   </button>
 
   <!-- ======================================================================= -->
-  <!-- MENU SUPERIOR MINIMALISTA EM PÍLULA + CONTROLES DISCRETOS -->
+  <!-- CABEÇALHO: NAVEGAÇÃO EM PÍLULA + UTILITÁRIOS DISCRETOS -->
   <!-- ======================================================================= -->
   <header class="site-header">
     <div class="header-inner">
       <div class="header-left">
-        <span id="dateStamp" class="date-stamp"></span>
+        <span class="brand-mark">Clareira<span class="accent-dot">.</span></span>
       </div>
 
       <nav class="nav-pills" aria-label="Navegação principal">
@@ -925,30 +992,17 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" id="rainBtn" class="icon-btn active" onclick="toggleRain()" title="Pausar ou retomar chuva">
+        <button type="button" id="rainBtn" class="util-btn active" onclick="toggleRain()" title="Pausar ou retomar chuva">
           <span class="status-dot" aria-hidden="true"></span>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M8 19v2m0-8v2m8 4v2m0-8v2m-4 6v2m0-8v2" />
-            <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25" />
-          </svg>
-          <span class="btn-lbl" id="rainLbl">Chuva</span>
+          <span class="btn-lbl">Chuva</span>
         </button>
 
-        <button type="button" id="audioBtn" class="icon-btn" onclick="toggleWaterAudio()" title="Som ambiente de água">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 3 C12 3 6 10.5 6 14.5 A6 6 0 0 0 18 14.5 C18 10.5 12 3 12 3 Z" />
-          </svg>
-          <span class="btn-lbl" id="audioLbl">Som</span>
+        <button type="button" id="audioBtn" class="util-btn" onclick="toggleWaterAudio()" title="Som ambiente de água">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="btn-lbl" id="audioLbl">Som da água</span>
         </button>
 
-        <button type="button" id="audioBtn" class="icon-btn" onclick="toggleWaterAudio()" title="Som ambiente de água">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 3 C12 3 6 10.5 6 14.5 A6 6 0 0 0 18 14.5 C18 10.5 12 3 12 3 Z" />
-          </svg>
-          <span class="btn-lbl" id="audioLbl">Água</span>
-        </button>
-
-        <button type="button" class="icon-btn" onclick="enterContemplate()" title="Contemplar fotografia em tela cheia">
+        <button type="button" class="util-btn" onclick="enterContemplate()" title="Contemplar fotografia em tela cheia">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
             <circle cx="12" cy="12" r="3" />
@@ -956,7 +1010,7 @@
           <span class="btn-lbl">Contemplar</span>
         </button>
 
-        <button type="button" class="icon-btn" onclick="openPhotosModal()" title="Personalizar fotos das 4 cenas">
+        <button type="button" class="util-btn" onclick="openPhotosModal()" title="Gerenciar fotos Verticais (9:16) e Horizontais (16:9)">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <rect x="3" y="4" width="18" height="16" rx="2" />
             <circle cx="8.5" cy="9.5" r="1.5" />
@@ -969,26 +1023,26 @@
   </header>
 
   <!-- ======================================================================= -->
-  <!-- CONTEÚDO PRINCIPAL (3 PÁGINAS PURAMENTE INFORMATIVAS) -->
+  <!-- CONTEÚDO EDITORIAL (3 VIEWS PURAMENTE DE LEITURA) -->
   <!-- ======================================================================= -->
   <main>
 
     <!-- ===================================================================== -->
-    <!-- PÁGINA 1: INÍCIO (CAPA EDITORIAL) -->
+    <!-- VIEW 1: INÍCIO (CAPA) -->
     <!-- ===================================================================== -->
     <section id="page-inicio" class="page-view active">
       <div class="cover-wrap">
-        <span class="script-label">espaço interno</span>
+        <span class="script-label">guia de travessia</span>
         <h1 class="cover-title">Clareira<span class="accent-dot">.</span></h1>
         <div class="short-rule" aria-hidden="true"></div>
-        <p class="cover-lead">Um guia silencioso para atravessar emoções intensas e desmontar crenças centrais — sem brigar consigo mesmo, usando a razão a serviço do que você sente.</p>
+        <p class="cover-lead">Um guia silencioso para atravessar emoções intensas e desmontar crenças centrais sem brigar com o que você sente.</p>
 
         <div class="paths-list">
           <button type="button" class="path-item" onclick="switchPage('emocoes')">
             <span class="path-num">01</span>
             <div>
-              <span class="path-title">Emoções<span class="accent-dot">.</span></span>
-              <span class="path-desc">Seis etapas para escutar, ler o sinal e responder a qualquer emoção intensa.</span>
+              <span class="path-title">Diálogo Emocional<span class="accent-dot">.</span></span>
+              <span class="path-desc">6 etapas para escutar, calibrar e responder a qualquer emoção intensa.</span>
             </div>
             <span class="path-arrow" aria-hidden="true">→</span>
           </button>
@@ -996,8 +1050,8 @@
           <button type="button" class="path-item" onclick="switchPage('crencas')">
             <span class="path-num">02</span>
             <div>
-              <span class="path-title">Crenças<span class="accent-dot">.</span></span>
-              <span class="path-desc">Cinco ângulos para desmontar crenças centrais onde o questionamento clássico trava.</span>
+              <span class="path-title">Crença Central<span class="accent-dot">.</span></span>
+              <span class="path-desc">5 ângulos para desmontar rótulos absolutos quando o questionamento comum trava.</span>
             </div>
             <span class="path-arrow" aria-hidden="true">→</span>
           </button>
@@ -1006,19 +1060,19 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- PÁGINA 2: EMOÇÕES (PÁGINA CORRIDA DE LEITURA) -->
+    <!-- VIEW 2: EMOÇÕES (DIÁLOGO EMOCIONAL — 6 ETAPAS) -->
     <!-- ===================================================================== -->
     <article id="page-emocoes" class="page-view">
       <div class="reading-col">
 
         <header class="page-header" data-scene-trigger="0">
-          <span class="script-label">escuta direta</span>
+          <span class="script-label">atravessar o que se sente</span>
           <h1 class="page-title">Emoções<span class="accent-dot">.</span></h1>
           <div class="short-rule" aria-hidden="true"></div>
-          <p class="prose-p">Uma emoção não se dissolve quando você tenta vencê-la no argumento; ela se movimenta quando você para a briga secundária, entende o que ela sinaliza, separa o impulso da necessidade real e responde a essa necessidade.</p>
+          <p class="prose-p">Uma emoção não se dissolve quando você tenta vencê-la no argumento; ela se movimenta quando você para a briga secundária, entende o que ela está sinalizando, separa o impulso da necessidade real e responde a essa necessidade.</p>
         </header>
 
-        <!-- ETAPA 01 (Cena 0 — Samambaia) -->
+        <!-- ETAPA 01 (Cena 0 — Mata chuvosa) -->
         <section class="stage-block" data-scene-trigger="0">
           <span class="ghost-num" aria-hidden="true">01</span>
           <div class="stage-content">
@@ -1026,7 +1080,7 @@
             <p class="stage-desc">Antes de lidar com a emoção em si, desative o conflito que surge por estar sentindo aquilo.</p>
             <ul class="q-list">
               <li class="q-item">
-                <span class="q-main">O que eu estou sentindo sobre estar sentindo isso agora?</span>
+                <span class="q-main">O que eu estou sentindo <em>sobre</em> estar sentindo isso agora?</span>
                 <span class="q-ex">Ex.: raiva de mim por estar triste, vergonha por estar com medo, impaciência por estar ansioso.</span>
               </li>
               <li class="q-item">
@@ -1039,8 +1093,8 @@
           </div>
         </section>
 
-        <!-- ETAPA 02 (Cena 1 — Folhagem) -->
-        <section class="stage-block" data-scene-trigger="1">
+        <!-- ETAPA 02 (Cena 0 — Mata chuvosa) -->
+        <section class="stage-block" data-scene-trigger="0">
           <span class="ghost-num" aria-hidden="true">02</span>
           <div class="stage-content">
             <h2 class="stage-title">Chegar na emoção de baixo</h2>
@@ -1061,7 +1115,7 @@
           </div>
         </section>
 
-        <!-- ETAPA 03 (Cena 1 — Folhagem) -->
+        <!-- ETAPA 03 (Cena 1 — Riacho dourado) -->
         <section class="stage-block" data-scene-trigger="1">
           <span class="ghost-num" aria-hidden="true">03</span>
           <div class="stage-content">
@@ -1113,7 +1167,7 @@
           </div>
         </section>
 
-        <!-- ETAPA 04 (Cena 2 — Veios) -->
+        <!-- ETAPA 04 (Cena 2 — Rio da clareira) -->
         <section class="stage-block" data-scene-trigger="2">
           <span class="ghost-num" aria-hidden="true">04</span>
           <div class="stage-content">
@@ -1133,7 +1187,7 @@
           </div>
         </section>
 
-        <!-- ETAPA 05 (Cena 2 — Veios) -->
+        <!-- ETAPA 05 (Cena 2 — Rio da clareira) -->
         <section class="stage-block" data-scene-trigger="2">
           <span class="ghost-num" aria-hidden="true">05</span>
           <div class="stage-content">
@@ -1155,7 +1209,7 @@
           </div>
         </section>
 
-        <!-- ETAPA 06 (Cena 3 — Orvalho) -->
+        <!-- ETAPA 06 (Cena 3 — Cachoeira) -->
         <section class="stage-block" data-scene-trigger="3">
           <span class="ghost-num" aria-hidden="true">06</span>
           <div class="stage-content">
@@ -1163,7 +1217,7 @@
             <p class="stage-desc">Uma emoção baixa de volume quando percebe que foi escutada e encaminhada.</p>
             <ul class="q-list">
               <li class="q-item">
-                <span class="q-main">Essa necessidade pede uma ação no mundo externo (conversar, decidir, ajustar, colocar limite) ou um movimento interno (aceitar algo fora do meu controle, baixar a cobrança, respeitar o cansaço, me tratar com firmeza sem crueldade)?</span>
+                <span class="q-main">Essa necessidade pede uma ação no mundo externo <em>(conversar, decidir, ajustar, colocar limite)</em> ou um movimento interno <em>(aceitar algo fora do meu controle, baixar a cobrança, respeitar o cansaço, me tratar com firmeza sem crueldade)</em>?</span>
               </li>
               <li class="q-item">
                 <span class="q-main">Que postura interna ajuda a atravessar isso sem ser engolido nem me atacar?</span>
@@ -1176,13 +1230,13 @@
           </div>
         </section>
 
-        <!-- FECHAMENTO EDITORIAL (Cena 3 — Orvalho) -->
+        <!-- FECHAMENTO (Cena 3 — Cachoeira) -->
         <footer class="closing-section" data-scene-trigger="3">
           <div class="short-rule" aria-hidden="true"></div>
           <p class="prose-p">Com o tempo, usar esse mesmo mapa em emoções diferentes constrói o recurso que faltava: você deixa de ver uma emoção forte como um bloco impenetrável e passa a saber abrir, ler e responder a ela por conta própria.</p>
           <div class="closing-nav">
-            <button type="button" class="subtle-link" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Topo</button>
-            <button type="button" class="subtle-link" onclick="switchPage('crencas')">Crenças →</button>
+            <button type="button" class="subtle-link" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Voltar ao topo</button>
+            <button type="button" class="subtle-link" onclick="switchPage('crencas')">Questionar uma Crença Central →</button>
           </div>
         </footer>
 
@@ -1190,21 +1244,21 @@
     </article>
 
     <!-- ===================================================================== -->
-    <!-- PÁGINA 3: CRENÇAS (QUESTIONAMENTO DA CRENÇA CENTRAL) -->
+    <!-- VIEW 3: CRENÇAS (QUESTIONAMENTO DA CRENÇA CENTRAL) -->
     <!-- ===================================================================== -->
     <article id="page-crencas" class="page-view">
       <div class="reading-col">
 
         <header class="page-header" data-scene-trigger="0">
-          <span class="script-label">raiz profunda</span>
+          <span class="script-label">desmontar a estrutura</span>
           <h1 class="page-title">Crenças<span class="accent-dot">.</span></h1>
           <div class="short-rule" aria-hidden="true"></div>
           <p class="prose-p">Quando você chega a uma crença central pela seta descendente, é muito comum o questionamento socrático tradicional parecer fraco — quase como tentar derrubar uma parede de concreto com uma colher.</p>
           <p class="prose-p">Isso acontece por um motivo estrutural: o questionamento socrático clássico foi feito para testar pensamentos automáticos de superfície, que são pontuais e lógicos. Já uma crença central não é uma hipótese lógica; ela é uma conclusão emocional antiga, formulada em termos absolutos (“Eu sou X”, “O mundo é Y”) e blindada por anos de memória seletiva. Quando você pergunta só “qual é a evidência a favor e contra?”, o seu cérebro vira um advogado de defesa da crença e encontra dezenas de memórias para provar que ela está certa. O resultado costuma ser aquele impasse clássico: na teoria eu sei que não é bem assim, mas continua parecendo 100% verdade.</p>
-          <p class="prose-p">Para questionar uma crença central de verdade, ajuda mudar o tipo de pergunta e a postura. Em vez de tentar provar que a crença é falsa em um tribunal, você desmonta a estrutura dela por cinco ângulos:</p>
+          <p class="prose-p">Em vez de tentar provar que a crença é falsa em um tribunal, você desmonta a estrutura dela por outros ângulos:</p>
         </header>
 
-        <!-- ÂNGULO 01 (Cena 0 — Samambaia) -->
+        <!-- ÂNGULO 01 (Cena 0 — Mata chuvosa) -->
         <section class="stage-block" data-scene-trigger="0">
           <span class="ghost-num" aria-hidden="true">01</span>
           <div class="stage-content">
@@ -1222,12 +1276,12 @@
           </div>
         </section>
 
-        <!-- ÂNGULO 02 (Cena 1 — Folhagem) -->
+        <!-- ÂNGULO 02 (Cena 1 — Riacho dourado) -->
         <section class="stage-block" data-scene-trigger="1">
           <span class="ghost-num" aria-hidden="true">02</span>
           <div class="stage-content">
             <h2 class="stage-title">Trocar o “tudo ou nada” pelo continuum</h2>
-            <p class="stage-desc">Tentar pular de uma crença negativa para o oposto positivo (“não sou incompetente, sou competente”) geralmente falha porque soa falso para o seu cérebro. O objetivo não é invertê-la, mas quebrar o absolutismo dela.</p>
+            <p class="stage-desc">Tentar pular de uma crença negativa para o oposto positivo (“não sou incompetente, sou competente”) geralmente falha porque soa falso para o seu cérebro. O objetivo de questionar uma crença central não é invertê-la, mas quebrar o absolutismo dela.</p>
             <ul class="q-list">
               <li class="q-item">
                 <span class="q-main">“Em uma escala de 0 a 100 dessa característica, quem ou o que estaria no extremo absoluto? E no extremo oposto?”</span>
@@ -1240,8 +1294,8 @@
           </div>
         </section>
 
-        <!-- ÂNGULO 03 (Cena 1 — Folhagem) -->
-        <section class="stage-block" data-scene-trigger="1">
+        <!-- ÂNGULO 03 (Cena 2 — Rio da clareira) -->
+        <section class="stage-block" data-scene-trigger="2">
           <span class="ghost-num" aria-hidden="true">03</span>
           <div class="stage-content">
             <h2 class="stage-title">Investigar a origem e a função, não só a verdade</h2>
@@ -1261,7 +1315,7 @@
           </div>
         </section>
 
-        <!-- ÂNGULO 04 (Cena 2 — Veios) -->
+        <!-- ÂNGULO 04 (Cena 2 — Rio da clareira) -->
         <section class="stage-block" data-scene-trigger="2">
           <span class="ghost-num" aria-hidden="true">04</span>
           <div class="stage-content">
@@ -1278,8 +1332,8 @@
           </div>
         </section>
 
-        <!-- ÂNGULO 05 (Cena 2 — Veios) -->
-        <section class="stage-block" data-scene-trigger="2">
+        <!-- ÂNGULO 05 (Cena 3 — Cachoeira) -->
+        <section class="stage-block" data-scene-trigger="3">
           <span class="ghost-num" aria-hidden="true">05</span>
           <div class="stage-content">
             <h2 class="stage-title">Questionar o filtro (o “isso não conta”)</h2>
@@ -1298,7 +1352,7 @@
           </div>
         </section>
 
-        <!-- SEÇÃO FINAL NA PRÁTICA (Cena 3 — Orvalho) -->
+        <!-- SEÇÃO FINAL PRÁTICA (Cena 3 — Cachoeira) -->
         <footer class="closing-section" data-scene-trigger="3">
           <h2 class="closing-title">Como desenvolver essa habilidade na prática<span class="accent-dot">.</span></h2>
           <div class="short-rule" aria-hidden="true"></div>
@@ -1307,8 +1361,8 @@
           <p class="prose-p">Também vale lembrar de um limite importante: crenças centrais raramente cedem só no papel ou no pensamento. O questionamento abre a fresta lógica; o que realmente começa a reescrever a crença com o tempo é agir a partir dessa fresta — testar no mundo real o que acontece quando você não obedece à crença por alguns minutos e registrar o resultado.</p>
 
           <div class="closing-nav">
-            <button type="button" class="subtle-link" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Topo</button>
-            <button type="button" class="subtle-link" onclick="switchPage('emocoes')">Emoções →</button>
+            <button type="button" class="subtle-link" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Voltar ao topo</button>
+            <button type="button" class="subtle-link" onclick="switchPage('emocoes')">Ir para Diálogo Emocional →</button>
           </div>
         </footer>
 
@@ -1318,22 +1372,43 @@
   </main>
 
   <!-- ======================================================================= -->
-  <!-- MODAL "FOTOS" (UPLOAD + COMPRESSÃO + INDEXEDDB + RESTAURAR PADRÃO) -->
+  <!-- MODAL "FOTOS" DUAL-ORIENTATION (VERTICAL 9:16 & HORIZONTAL 16:9) -->
   <!-- ======================================================================= -->
   <div id="photosModal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this)closePhotosModal()">
     <div class="modal-panel">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px;">
+      <div class="modal-head">
         <div>
-          <span style="font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.14em; color:var(--accent-amber);">Personalizar fundo</span>
-          <h3 style="font-size:20px; font-weight:800; letter-spacing:-0.02em; color:var(--ink); margin-top:2px;">Fotos das 4 cenas<span class="accent-dot">.</span></h3>
+          <span style="font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.14em; color:var(--accent-amber);">Personalizar cenas</span>
+          <h3 style="font-size:20px; font-weight:800; letter-spacing:-0.02em; color:var(--ink); margin-top:2px;">Fotos Vertical &amp; Horizontal<span class="accent-dot">.</span></h3>
         </div>
-        <button type="button" class="icon-btn" onclick="closePhotosModal()" aria-label="Fechar">✕</button>
+        <button type="button" class="util-btn" onclick="closePhotosModal()" aria-label="Fechar">✕</button>
       </div>
-      <p style="font-size:13.5px; color:var(--ink-muted); margin-bottom:14px;">Substitua qualquer uma das 4 fotografias macro pelas suas próprias imagens. Elas são comprimidas e salvas localmente no navegador.</p>
+
+      <div class="live-orient-bar">
+        <span class="live-orient-dot" aria-hidden="true"></span>
+        <span id="modalLiveOrientText">Tela atual: Computador (Horizontal 16:9)</span>
+      </div>
+
+      <div class="orient-tabs" role="tablist">
+        <button type="button" id="tabVertical" class="orient-tab" role="tab" onclick="setModalOrientTab('vertical')">
+          <span class="orient-tab-title">Celular · Vertical (9:16)</span>
+          <span id="countVertical" class="orient-tab-sub">0/4 personalizadas</span>
+        </button>
+        <button type="button" id="tabHorizontal" class="orient-tab" role="tab" onclick="setModalOrientTab('horizontal')">
+          <span class="orient-tab-title">Computador · Horizontal (16:9)</span>
+          <span id="countHorizontal" class="orient-tab-sub">0/4 personalizadas</span>
+        </button>
+      </div>
+
       <div id="photoSlotsWrap"></div>
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:18px; flex-wrap:wrap;">
-        <button type="button" class="icon-btn" onclick="restoreAllPhotos()">Restaurar padrão</button>
-        <button type="button" class="icon-btn active" onclick="closePhotosModal()">Concluir</button>
+
+      <div class="modal-host-note">
+        Dica para <strong>GitHub Pages / Vercel</strong>: se preferir embutir arquivos locais (ex.: <code>./imagens/cena1-vertical.jpg</code>), basta trocar os caminhos no objeto <code>DEFAULT_SCENES</code> no início do script deste HTML.
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:16px; flex-wrap:wrap;">
+        <button type="button" class="util-btn" onclick="restoreCurrentTabPhotos()">Restaurar esta aba</button>
+        <button type="button" class="util-btn active" onclick="closePhotosModal()">Concluir</button>
       </div>
     </div>
   </div>
@@ -1342,38 +1417,107 @@
 
   <script>
     // =========================================================================
-    // 1. 4 CENAS MACRO BOTÂNICAS ESCURAS + INDEXEDDB
+    // 1. CONFIGURAÇÃO DAS 4 CENAS DUAL-ORIENTATION (VERTICAL 9:16 & HORIZONTAL 16:9)
+    //    Para hospedar no GitHub Pages/Vercel com arquivos locais, substitua as
+    //    URLs abaixo por caminhos relativos como './imagens/cena1-vertical.jpg'
+    //    e './imagens/cena1-horizontal.jpg'.
     // =========================================================================
-    const DEFAULT_SCENES = {
-      0: {
-        name: 'Cena 01 · Samambaia (Início / Etapa 01)',
-        meta: '01 · samambaia',
-        url: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1920&q=80'
+    const DEFAULT_SCENES = [
+      {
+        id: 0,
+        label: '01 · mata chuvosa',
+        subtitle: 'Floresta tropical úmida sob chuva fina',
+        vertical: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1080&h=1920&q=85',
+        horizontal: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1920&h=1080&q=85',
+        fallbackGradient: 'radial-gradient(circle at 46% 36%, #1C2E1E 0%, #0E1910 58%, #070D08 100%)'
       },
-      1: {
-        name: 'Cena 02 · Folhagem densa (Etapas 02–03)',
-        meta: '02 · folhagem',
-        url: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1920&q=80'
+      {
+        id: 1,
+        label: '02 · riacho dourado',
+        subtitle: 'Riacho límpido de tons âmbar na mata',
+        vertical: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1080&h=1920&q=85',
+        horizontal: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1920&h=1080&q=85',
+        fallbackGradient: 'radial-gradient(circle at 52% 40%, #2B2816 0%, #15190E 58%, #070C08 100%)'
       },
-      2: {
-        name: 'Cena 03 · Veios variegados (Etapas 04–05)',
-        meta: '03 · veios',
-        url: 'https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=1920&q=80'
+      {
+        id: 2,
+        label: '03 · rio da clareira',
+        subtitle: 'Rio tropical com névoa suave e luz aberta',
+        vertical: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1080&h=1920&q=85',
+        horizontal: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1920&h=1080&q=85',
+        fallbackGradient: 'radial-gradient(circle at 44% 44%, #1E3224 0%, #0E1B13 58%, #070D09 100%)'
       },
-      3: {
-        name: 'Cena 04 · Orvalho macro (Etapa 06 / Fim)',
-        meta: '04 · orvalho',
-        url: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1920&q=80'
+      {
+        id: 3,
+        label: '04 · cachoeira',
+        subtitle: 'Cachoeira alta na mata tropical úmida',
+        vertical: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1080&h=1920&q=85',
+        horizontal: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1920&h=1080&q=85',
+        fallbackGradient: 'radial-gradient(circle at 50% 42%, #183228 0%, #0D1B16 58%, #060D09 100%)'
       }
-    };
+    ];
 
-    const DB_NAME = 'clareira_editorial_macro_db';
+    const DB_NAME = 'clareira_dual_scenes_db';
     const STORE_NAME = 'scenes';
 
-    let customPhotos = {};
+    // Armazena fotos personalizadas separadas por orientação
+    let customPhotos = { vertical: {}, horizontal: {} };
+    let currentOrientation = 'horizontal';
+    let modalOrientTab = 'horizontal';
     let currentPage = 'inicio';
     let currentScene = 0;
 
+    // =========================================================================
+    // 2. DETECÇÃO AUTOMÁTICA DE ORIENTAÇÃO (VERTICAL 9:16 vs HORIZONTAL 16:9)
+    // =========================================================================
+    function detectOrientation() {
+      const mqlPortrait = window.matchMedia && window.matchMedia('(orientation: portrait)').matches;
+      const byRatio = window.innerWidth <= window.innerHeight;
+      return (mqlPortrait || byRatio) ? 'vertical' : 'horizontal';
+    }
+
+    function updateOrientationUI() {
+      const nextOrient = detectOrientation();
+      const changed = nextOrient !== currentOrientation;
+      currentOrientation = nextOrient;
+
+      const badge = document.getElementById('orientMetaBadge');
+      if (badge) {
+        badge.innerText = currentOrientation === 'vertical' ? 'vertical 9:16' : 'horizontal 16:9';
+      }
+
+      const modalLive = document.getElementById('modalLiveOrientText');
+      if (modalLive) {
+        modalLive.innerText = currentOrientation === 'vertical'
+          ? 'Tela atual: Celular (Vertical 9:16)'
+          : 'Tela atual: Computador (Horizontal 16:9)';
+      }
+
+      if (changed) {
+        applySceneBackgrounds();
+      }
+    }
+
+    // Fallback inteligente: foto customizada da orientação atual -> outra orientação -> padrão
+    function getEffectiveSceneUrl(sceneIdx, orient) {
+      const other = orient === 'vertical' ? 'horizontal' : 'vertical';
+      if (customPhotos[orient] && customPhotos[orient][sceneIdx]) return customPhotos[orient][sceneIdx];
+      if (customPhotos[other] && customPhotos[other][sceneIdx]) return customPhotos[other][sceneIdx];
+      return DEFAULT_SCENES[sceneIdx][orient];
+    }
+
+    function applySceneBackgrounds() {
+      for (let i = 0; i < DEFAULT_SCENES.length; i++) {
+        const el = document.getElementById('scene-' + i);
+        if (!el) continue;
+        const url = getEffectiveSceneUrl(i, currentOrientation);
+        el.style.backgroundImage = `url("${url}"), ${DEFAULT_SCENES[i].fallbackGradient}`;
+      }
+    }
+
+    // =========================================================================
+    // 3. PERSISTÊNCIA EM INDEXEDDB + COMPRESSÃO DE FOTOS (VERTICAL & HORIZONTAL)
+    // =========================================================================
     function openPhotoDB() {
       return new Promise((resolve, reject) => {
         if (!window.indexedDB) return reject(new Error('IndexedDB indisponível'));
@@ -1392,74 +1536,63 @@
         const db = await openPhotoDB();
         const tx = db.transaction(STORE_NAME, 'readonly');
         const store = tx.objectStore(STORE_NAME);
-        for (let i = 0; i <= 3; i++) {
-          await new Promise(res => {
-            const r = store.get('scene_' + i);
-            r.onsuccess = () => { if (r.result) customPhotos[i] = r.result; res(); };
-            r.onerror = () => res();
-          });
+        for (const orient of ['vertical', 'horizontal']) {
+          for (let i = 0; i < 4; i++) {
+            await new Promise(res => {
+              const r = store.get(`${orient}_${i}`);
+              r.onsuccess = () => {
+                if (r.result) customPhotos[orient][i] = r.result;
+                res();
+              };
+              r.onerror = () => res();
+            });
+          }
         }
       } catch (e) {
-        for (let i = 0; i <= 3; i++) {
-          try {
-            const saved = localStorage.getItem('clareira_macro_scene_' + i);
-            if (saved) customPhotos[i] = saved;
-          } catch (_) {}
-        }
+        // Fallback silencioso caso IndexedDB seja bloqueado em iframe restrito
       }
-      applySceneImages();
+      applySceneBackgrounds();
     }
 
-    async function saveCustomPhoto(sceneIdx, dataUrl) {
-      customPhotos[sceneIdx] = dataUrl;
-      applySceneImages();
+    async function saveCustomPhoto(orient, sceneIdx, dataUrl) {
+      customPhotos[orient][sceneIdx] = dataUrl;
+      applySceneBackgrounds();
       try {
         const db = await openPhotoDB();
         const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).put(dataUrl, 'scene_' + sceneIdx);
-      } catch (e) {
-        try { localStorage.setItem('clareira_macro_scene_' + sceneIdx, dataUrl); } catch (_) {}
-      }
+        tx.objectStore(STORE_NAME).put(dataUrl, `${orient}_${sceneIdx}`);
+      } catch (e) {}
     }
 
-    async function removeCustomPhoto(sceneIdx) {
-      delete customPhotos[sceneIdx];
-      applySceneImages();
+    async function removeCustomPhoto(orient, sceneIdx) {
+      delete customPhotos[orient][sceneIdx];
+      applySceneBackgrounds();
       try {
         const db = await openPhotoDB();
         const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).delete('scene_' + sceneIdx);
-      } catch (e) {
-        try { localStorage.removeItem('clareira_macro_scene_' + sceneIdx); } catch (_) {}
-      }
+        tx.objectStore(STORE_NAME).delete(`${orient}_${sceneIdx}`);
+      } catch (e) {}
     }
 
-    function applySceneImages() {
-      for (let i = 0; i <= 3; i++) {
-        const img = document.getElementById('scene-img-' + i);
-        if (img) {
-          img.style.display = 'block';
-          img.src = customPhotos[i] || DEFAULT_SCENES[i].url;
-        }
-      }
-    }
-
-    function compressImageFile(file) {
+    function compressImageForOrientation(file, orient) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = e => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 1600;
-            let w = img.width, h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
-              else { w = Math.round(w * maxDim / h); h = maxDim; }
-            }
+            const maxW = orient === 'vertical' ? 1440 : 2560;
+            const maxH = orient === 'vertical' ? 2560 : 1440;
+            let w = img.width;
+            let h = img.height;
+            const scale = Math.min(1, maxW / w, maxH / h);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+
             const c = document.createElement('canvas');
-            c.width = w; c.height = h;
+            c.width = w;
+            c.height = h;
             c.getContext('2d').drawImage(img, 0, 0, w, h);
-            resolve(c.toDataURL('image/jpeg', 0.80));
+            resolve(c.toDataURL('image/jpeg', 0.88));
           };
           img.onerror = reject;
           img.src = e.target.result;
@@ -1469,8 +1602,13 @@
       });
     }
 
+    // =========================================================================
+    // 4. MODAL "FOTOS" DUAL-ORIENTATION
+    // =========================================================================
     function openPhotosModal() {
-      renderPhotoSlots();
+      modalOrientTab = currentOrientation;
+      updateOrientationUI();
+      renderPhotosModal();
       document.getElementById('photosModal').classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -1480,23 +1618,38 @@
       document.body.style.overflow = '';
     }
 
-    function renderPhotoSlots() {
+    function setModalOrientTab(orient) {
+      modalOrientTab = orient;
+      renderPhotosModal();
+    }
+
+    function renderPhotosModal() {
+      const vCount = Object.keys(customPhotos.vertical).length;
+      const hCount = Object.keys(customPhotos.horizontal).length;
+
+      document.getElementById('tabVertical').classList.toggle('active', modalOrientTab === 'vertical');
+      document.getElementById('tabHorizontal').classList.toggle('active', modalOrientTab === 'horizontal');
+      document.getElementById('countVertical').innerText = `${vCount}/4 personalizadas`;
+      document.getElementById('countHorizontal').innerText = `${hCount}/4 personalizadas`;
+
+      const thumbClass = modalOrientTab === 'vertical' ? 'is-vertical' : 'is-horizontal';
       const wrap = document.getElementById('photoSlotsWrap');
-      wrap.innerHTML = [0, 1, 2, 3].map(i => {
-        const src = customPhotos[i] || DEFAULT_SCENES[i].url;
-        const isCustom = !!customPhotos[i];
+
+      wrap.innerHTML = DEFAULT_SCENES.map(s => {
+        const isCustom = !!(customPhotos[modalOrientTab] && customPhotos[modalOrientTab][s.id]);
+        const src = isCustom ? customPhotos[modalOrientTab][s.id] : s[modalOrientTab];
         return `
           <div class="photo-slot">
-            <img src="${src}" alt="" class="photo-thumb" />
+            <img src="${src}" alt="" class="photo-thumb ${thumbClass}" />
             <div style="flex:1; min-width:0;">
-              <div style="font-size:13px; font-weight:700; color:var(--ink);">${DEFAULT_SCENES[i].name}</div>
-              <div style="font-size:11px; color:var(--ink-muted); margin-top:2px;">${isCustom ? 'Foto personalizada' : 'Foto padrão'}</div>
+              <div style="font-size:13px; font-weight:700; color:var(--ink);">${s.label}</div>
+              <div style="font-size:11.5px; color:var(--ink-muted); margin-top:2px;">${s.subtitle} · <strong>${isCustom ? 'Personalizada' : 'Padrão'}</strong></div>
               <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
-                <label class="icon-btn" style="height:28px; font-size:11px;">
-                  Escolher
-                  <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload(${i}, this)" />
+                <label class="util-btn" style="height:28px; font-size:11px;">
+                  Carregar foto
+                  <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload('${modalOrientTab}', ${s.id}, this)" />
                 </label>
-                ${isCustom ? `<button type="button" class="icon-btn" style="height:28px; font-size:11px;" onclick="restoreOnePhoto(${i})">Restaurar</button>` : ''}
+                ${isCustom ? `<button type="button" class="util-btn" style="height:28px; font-size:11px;" onclick="restoreOnePhoto('${modalOrientTab}', ${s.id})">Restaurar</button>` : ''}
               </div>
             </div>
           </div>
@@ -1504,34 +1657,39 @@
       }).join('');
     }
 
-    async function handlePhotoUpload(sceneIdx, input) {
+    async function handlePhotoUpload(orient, sceneIdx, input) {
       const file = input.files && input.files[0];
       if (!file) return;
       try {
-        const compressed = await compressImageFile(file);
-        await saveCustomPhoto(sceneIdx, compressed);
-        renderPhotoSlots();
-        showToast('Cena 0' + (sceneIdx + 1) + ' atualizada');
+        const compressed = await compressImageForOrientation(file, orient);
+        await saveCustomPhoto(orient, sceneIdx, compressed);
+        renderPhotosModal();
+        const tag = orient === 'vertical' ? 'Vertical 9:16' : 'Horizontal 16:9';
+        showToast(`Cena 0${sceneIdx + 1} (${tag}) atualizada`);
       } catch (e) {
         showToast('Não foi possível carregar essa imagem');
       }
     }
 
-    async function restoreOnePhoto(sceneIdx) {
-      await removeCustomPhoto(sceneIdx);
-      renderPhotoSlots();
-      showToast('Cena 0' + (sceneIdx + 1) + ' restaurada');
+    async function restoreOnePhoto(orient, sceneIdx) {
+      await removeCustomPhoto(orient, sceneIdx);
+      renderPhotosModal();
+      showToast(`Cena 0${sceneIdx + 1} restaurada`);
     }
 
-    async function restoreAllPhotos() {
-      for (let i = 0; i <= 3; i++) await removeCustomPhoto(i);
-      renderPhotoSlots();
-      showToast('Fotos padrão restauradas');
+    async function restoreCurrentTabPhotos() {
+      for (let i = 0; i < 4; i++) {
+        await removeCustomPhoto(modalOrientTab, i);
+      }
+      renderPhotosModal();
+      showToast('Fotos desta aba restauradas');
     }
 
     // =========================================================================
-    // 2. NAVEGAÇÃO ENTRE PÁGINAS + CROSSFADE POR ROLAGEM
+    // 5. NAVEGAÇÃO ENTRE PÁGINAS + CROSSFADE DE CENAS (INTERSECTION + SCROLL)
     // =========================================================================
+    let sceneObserver = null;
+
     function switchPage(pageId) {
       currentPage = pageId;
       document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
@@ -1544,62 +1702,191 @@
 
       window.scrollTo({ top: 0, behavior: 'instant' });
       setScene(0);
+      setupSceneObserver();
+      updateScrollMeta();
     }
 
     function setScene(idx) {
       if (currentScene === idx && document.body.getAttribute('data-scene') === String(idx)) return;
       currentScene = idx;
       document.body.setAttribute('data-scene', String(idx));
-      for (let i = 0; i <= 3; i++) {
+      for (let i = 0; i < 4; i++) {
         document.getElementById('scene-' + i).classList.toggle('active', i === idx);
       }
       const metaEl = document.getElementById('sceneMetaLabel');
-      if (metaEl && DEFAULT_SCENES[idx]) metaEl.innerText = DEFAULT_SCENES[idx].meta;
+      if (metaEl && DEFAULT_SCENES[idx]) metaEl.innerText = DEFAULT_SCENES[idx].label;
       updateWaterAudio(idx);
       updateRainIntensity(idx);
     }
 
-    let scrollTicking = false;
-    function updateSceneFromScroll() {
-      scrollTicking = false;
-      if (currentPage === 'inicio') {
-        setScene(0);
-        return;
-      }
+    function setupSceneObserver() {
+      if (sceneObserver) sceneObserver.disconnect();
+      if (currentPage === 'inicio' || !('IntersectionObserver' in window)) return;
 
       const activePage = document.getElementById('page-' + currentPage);
       if (!activePage) return;
 
-      const scrollBottom = window.scrollY + window.innerHeight;
-      const docHeight = document.documentElement.scrollHeight;
-      if (docHeight - scrollBottom < 110) {
-        setScene(3);
+      sceneObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const idx = Number(entry.target.getAttribute('data-scene-trigger')) || 0;
+            setScene(idx);
+          }
+        });
+      }, { rootMargin: '-38% 0px -48% 0px', threshold: 0 });
+
+      activePage.querySelectorAll('[data-scene-trigger]').forEach(el => sceneObserver.observe(el));
+    }
+
+    let scrollTicking = false;
+    function updateScrollMeta() {
+      scrollTicking = false;
+      const meta = document.getElementById('scrollProgressMeta');
+      if (currentPage === 'inicio') {
+        if (meta) meta.innerText = 'guia · leitura';
         return;
       }
 
-      const triggers = activePage.querySelectorAll('[data-scene-trigger]');
-      const viewportMid = window.innerHeight * 0.42;
-      let chosen = 0;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100)));
+      if (meta) meta.innerText = `leitura · ${pct}%`;
 
-      triggers.forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= viewportMid) {
-          chosen = Number(el.getAttribute('data-scene-trigger')) || 0;
-        }
-      });
-
-      setScene(chosen);
+      if (pct >= 94) setScene(3);
+      else if (pct <= 4) setScene(0);
     }
 
     window.addEventListener('scroll', () => {
       if (!scrollTicking) {
         scrollTicking = true;
-        requestAnimationFrame(updateSceneFromScroll);
+        requestAnimationFrame(updateScrollMeta);
       }
     }, { passive: true });
 
     // =========================================================================
-    // 3. SOM DA ÁGUA (WEB AUDIO API — ORGÂNICO, DESLIGADO POR PADRÃO)
+    // 6. CHUVA ANIMADA REALISTA EM 2 CAMADAS (ATIVA IMEDIATAMENTE NO 1º FRAME)
+    // =========================================================================
+    const rainCanvas = document.getElementById('rainCanvas');
+    const rainCtx = rainCanvas ? rainCanvas.getContext('2d') : null;
+    let rainDrops = [];
+    let rainSplashes = [];
+    let rainActive = true;
+    let rainRafId = null;
+    let currentRainIntensity = 1.0;
+    let targetRainIntensity = 1.0;
+
+    function updateRainIntensity(sceneIdx) {
+      // Mais rica em 01 & 02; garoa suave claramente visível em 03 & 04
+      const levels = { 0: 1.0, 1: 0.88, 2: 0.60, 3: 0.46 };
+      targetRainIntensity = levels[sceneIdx] !== undefined ? levels[sceneIdx] : 0.78;
+    }
+
+    function createRainDrop(w, h, randomY) {
+      const near = Math.random() < 0.36;
+      return {
+        x: Math.random() * (w + 160) - 80,
+        y: randomY ? Math.random() * h : -Math.random() * 140,
+        len: near ? (18 + Math.random() * 14) : (10 + Math.random() * 8),
+        speed: near ? (10.5 + Math.random() * 4.5) : (5.5 + Math.random() * 3.0),
+        wind: near ? (1.4 + Math.random() * 0.5) : (0.75 + Math.random() * 0.3),
+        width: near ? 1.1 : 0.65,
+        near: near
+      };
+    }
+
+    function resizeRainCanvas() {
+      if (!rainCanvas || !rainCtx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      rainCanvas.width = Math.floor(w * dpr);
+      rainCanvas.height = Math.floor(h * dpr);
+      rainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = w < 760 ? 105 : 165;
+      rainDrops = [];
+      for (let i = 0; i < count; i++) {
+        rainDrops.push(createRainDrop(w, h, true));
+      }
+    }
+
+    function drawRainFrame() {
+      if (!rainActive || !rainCtx) {
+        rainRafId = null;
+        return;
+      }
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      rainCtx.clearRect(0, 0, w, h);
+
+      currentRainIntensity += (targetRainIntensity - currentRainIntensity) * 0.03;
+      const activeCount = Math.max(42, Math.floor(rainDrops.length * currentRainIntensity));
+
+      rainCtx.lineCap = 'round';
+      for (let i = 0; i < activeCount; i++) {
+        const d = rainDrops[i];
+        rainCtx.beginPath();
+        rainCtx.moveTo(d.x, d.y);
+        rainCtx.lineTo(d.x - d.wind * 1.45, d.y + d.len);
+        rainCtx.strokeStyle = d.near
+          ? `rgba(236, 234, 226, ${(0.34 * (0.72 + 0.28 * currentRainIntensity)).toFixed(3)})`
+          : `rgba(210, 224, 214, ${(0.18 * (0.72 + 0.28 * currentRainIntensity)).toFixed(3)})`;
+        rainCtx.lineWidth = d.width;
+        rainCtx.stroke();
+
+        d.x -= d.wind;
+        d.y += d.speed;
+
+        if (d.y > h + 20 || d.x < -80) {
+          if (d.near && Math.random() < 0.16 * currentRainIntensity && rainSplashes.length < 20) {
+            rainSplashes.push({
+              x: d.x,
+              y: h - (8 + Math.random() * 52),
+              r: 1.2,
+              maxR: 6.5 + Math.random() * 6,
+              alpha: 0.20 * currentRainIntensity
+            });
+          }
+          rainDrops[i] = createRainDrop(w, h, false);
+        }
+      }
+
+      for (let i = rainSplashes.length - 1; i >= 0; i--) {
+        const s = rainSplashes[i];
+        rainCtx.beginPath();
+        rainCtx.ellipse(s.x, s.y, s.r, s.r * 0.34, 0, 0, Math.PI * 2);
+        rainCtx.strokeStyle = `rgba(236, 234, 226, ${s.alpha.toFixed(3)})`;
+        rainCtx.lineWidth = 0.75;
+        rainCtx.stroke();
+
+        s.r += 0.38;
+        s.alpha -= 0.008;
+        if (s.alpha <= 0 || s.r >= s.maxR) rainSplashes.splice(i, 1);
+      }
+
+      rainRafId = requestAnimationFrame(drawRainFrame);
+    }
+
+    function setRainState(on) {
+      rainActive = on;
+      const btn = document.getElementById('rainBtn');
+      document.body.classList.toggle('rain-off', !on);
+      if (btn) btn.classList.toggle('active', on);
+
+      if (on) {
+        if (!rainRafId) rainRafId = requestAnimationFrame(drawRainFrame);
+      } else if (rainRafId) {
+        cancelAnimationFrame(rainRafId);
+        rainRafId = null;
+      }
+    }
+
+    function toggleRain() {
+      setRainState(!rainActive);
+    }
+
+    // =========================================================================
+    // 7. SOM DA ÁGUA (WEB AUDIO API — DESLIGADO POR PADRÃO, TIMBRE POR CENA)
     // =========================================================================
     let audioCtx = null, masterGain = null, lpFilter = null, audioOn = false;
 
@@ -1628,18 +1915,17 @@
 
             lpFilter = audioCtx.createBiquadFilter();
             lpFilter.type = 'lowpass';
-            lpFilter.frequency.value = 480;
+            lpFilter.frequency.value = 460;
 
             const bp = audioCtx.createBiquadFilter();
             bp.type = 'bandpass';
             bp.frequency.value = 420;
             bp.Q.value = 0.55;
 
-            // Modulação lenta para respiração orgânica da água
             const lfo = audioCtx.createOscillator();
             const lfoGain = audioCtx.createGain();
             lfo.frequency.value = 0.12;
-            lfoGain.gain.value = 70;
+            lfoGain.gain.value = 65;
             lfo.connect(lfoGain);
             lfoGain.connect(lpFilter.frequency);
             lfo.start();
@@ -1658,7 +1944,7 @@
           masterGain.gain.setTargetAtTime(0.10, audioCtx.currentTime, 0.45);
           audioOn = true;
           btn.classList.add('active');
-          lbl.innerText = 'Som: On';
+          lbl.innerText = 'Som da água';
           updateWaterAudio(currentScene);
         } catch (e) {
           showToast('Áudio indisponível neste navegador');
@@ -1669,148 +1955,17 @@
         }
         audioOn = false;
         btn.classList.remove('active');
-        lbl.innerText = 'Som';
       }
     }
 
     function updateWaterAudio(sceneIdx) {
       if (!audioOn || !audioCtx || !lpFilter) return;
-      const freqs = { 0: 480, 1: 680, 2: 920, 3: 1180 };
+      const freqs = { 0: 460, 1: 680, 2: 920, 3: 1220 };
       lpFilter.frequency.setTargetAtTime(freqs[sceneIdx] || 560, audioCtx.currentTime, 0.9);
     }
 
     // =========================================================================
-    // 3B. CHUVA REALISTA EM CANVAS (2 CAMADAS + MICRO-RESPINGOS + INTENSIDADE)
-    // =========================================================================
-    const rainCanvas = document.getElementById('rainCanvas');
-    const rainCtx = rainCanvas ? rainCanvas.getContext('2d') : null;
-    let rainDrops = [];
-    let rainSplashes = [];
-    let rainActive = true;
-    let rainRafId = null;
-    let currentRainIntensity = 1.0;
-    let targetRainIntensity = 1.0;
-
-    function updateRainIntensity(sceneIdx) {
-      const levels = { 0: 1.0, 1: 0.88, 2: 0.62, 3: 0.48 };
-      targetRainIntensity = levels[sceneIdx] !== undefined ? levels[sceneIdx] : 0.8;
-    }
-
-    function createRainDrop(w, h, randomY) {
-      const near = Math.random() < 0.38;
-      return {
-        x: Math.random() * (w + 160) - 80,
-        y: randomY ? Math.random() * h : -Math.random() * 140,
-        len: near ? (18 + Math.random() * 14) : (10 + Math.random() * 8),
-        speed: near ? (10.5 + Math.random() * 5.0) : (5.2 + Math.random() * 3.0),
-        wind: near ? (1.4 + Math.random() * 0.55) : (0.75 + Math.random() * 0.35),
-        alpha: near ? (0.26 + Math.random() * 0.14) : (0.12 + Math.random() * 0.10),
-        width: near ? 1.15 : 0.7,
-        near: near
-      };
-    }
-
-    function resizeRainCanvas() {
-      if (!rainCanvas || !rainCtx) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      rainCanvas.width = Math.floor(w * dpr);
-      rainCanvas.height = Math.floor(h * dpr);
-      rainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const count = w < 720 ? 110 : 175;
-      rainDrops = [];
-      for (let i = 0; i < count; i++) {
-        rainDrops.push(createRainDrop(w, h, true));
-      }
-    }
-
-    function drawRainFrame() {
-      if (!rainActive || !rainCtx) {
-        rainRafId = null;
-        return;
-      }
-
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      rainCtx.clearRect(0, 0, w, h);
-
-      // Transição suave de intensidade entre cenas
-      currentRainIntensity += (targetRainIntensity - currentRainIntensity) * 0.025;
-      const activeCount = Math.max(36, Math.floor(rainDrops.length * currentRainIntensity));
-
-      rainCtx.lineCap = 'round';
-      for (let i = 0; i < activeCount; i++) {
-        const d = rainDrops[i];
-        rainCtx.beginPath();
-        rainCtx.moveTo(d.x, d.y);
-        rainCtx.lineTo(d.x - d.wind * 1.45, d.y + d.len);
-        rainCtx.strokeStyle = d.near
-          ? `rgba(236, 234, 226, ${(d.alpha * (0.72 + 0.28 * currentRainIntensity)).toFixed(3)})`
-          : `rgba(210, 224, 214, ${(d.alpha * (0.72 + 0.28 * currentRainIntensity)).toFixed(3)})`;
-        rainCtx.lineWidth = d.width;
-        rainCtx.stroke();
-
-        d.x -= d.wind;
-        d.y += d.speed;
-
-        if (d.y > h + 20 || d.x < -80) {
-          // Micro-respingo ocasional e sutil na parte inferior
-          if (d.near && Math.random() < 0.16 * currentRainIntensity && rainSplashes.length < 22) {
-            rainSplashes.push({
-              x: d.x,
-              y: h - (6 + Math.random() * 48),
-              r: 1.2,
-              maxR: 6 + Math.random() * 6,
-              alpha: 0.22 * currentRainIntensity
-            });
-          }
-          rainDrops[i] = createRainDrop(w, h, false);
-        }
-      }
-
-      // Desenha micro-respingos/reflexos suaves de umidade
-      for (let i = rainSplashes.length - 1; i >= 0; i--) {
-        const s = rainSplashes[i];
-        rainCtx.beginPath();
-        rainCtx.ellipse(s.x, s.y, s.r, s.r * 0.35, 0, 0, Math.PI * 2);
-        rainCtx.strokeStyle = `rgba(220, 234, 224, ${s.alpha.toFixed(3)})`;
-        rainCtx.lineWidth = 0.7;
-        rainCtx.stroke();
-
-        s.r += 0.38;
-        s.alpha -= 0.008;
-        if (s.alpha <= 0 || s.r >= s.maxR) {
-          rainSplashes.splice(i, 1);
-        }
-      }
-
-      rainRafId = requestAnimationFrame(drawRainFrame);
-    }
-
-    function setRainState(on) {
-      rainActive = on;
-      const btn = document.getElementById('rainBtn');
-      document.body.classList.toggle('rain-off', !on);
-      if (btn) btn.classList.toggle('active', on);
-
-      if (on) {
-        if (!rainRafId) rainRafId = requestAnimationFrame(drawRainFrame);
-      } else if (rainRafId) {
-        cancelAnimationFrame(rainRafId);
-        rainRafId = null;
-      }
-    }
-
-    function toggleRain() {
-      setRainState(!rainActive);
-    }
-
-    window.addEventListener('resize', resizeRainCanvas);
-
-    // =========================================================================
-    // 4. CONTEMPLAR, DATA FORMATADA & TOAST
+    // 8. CONTEMPLAR, TOAST & INICIALIZAÇÃO
     // =========================================================================
     function enterContemplate() { document.body.classList.add('contemplating'); }
     function exitContemplate() { document.body.classList.remove('contemplating'); }
@@ -1824,15 +1979,6 @@
       toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    function setTodayDate() {
-      const now = new Date();
-      const dd = String(now.getDate()).padStart(2, '0');
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const yyyy = now.getFullYear();
-      const el = document.getElementById('dateStamp');
-      if (el) el.innerText = `${dd}/${mm}/${yyyy}`;
-    }
-
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         closePhotosModal();
@@ -1840,11 +1986,24 @@
       }
     });
 
+    window.addEventListener('resize', () => {
+      updateOrientationUI();
+      resizeRainCanvas();
+    });
+
+    window.addEventListener('orientationchange', () => {
+      setTimeout(() => {
+        updateOrientationUI();
+        resizeRainCanvas();
+      }, 120);
+    });
+
     window.onload = function () {
-      setTodayDate();
+      currentOrientation = detectOrientation();
+      updateOrientationUI();
       loadCustomPhotos();
       resizeRainCanvas();
-      setRainState(true);
+      setRainState(true); // Chuva ativa imediatamente no 1º frame
     };
   </script>
 </body>
