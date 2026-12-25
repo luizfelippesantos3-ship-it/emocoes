@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clareira. — Guia de Leitura Emocional &amp; Crenças Centrais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Sacramento&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. TOKENS VISUAIS — EDITORIAL BOTÂNICO MACRO ESCURO (ZERO BRANCO PURO)
+       ========================================================================= */
+    :root {
+      --ink: #ECEAE2;              /* Creme suave principal */
+      --ink-soft: #C9C7BD;         /* Texto secundário confortável */
+      --ink-muted: #919991;        /* Texto discreto para descrições/exemplos */
+      --ink-faint: rgba(236, 234, 226, 0.56);
+      --accent-amber: #D8B86A;     /* Ponto final e detalhes em âmbar quente */
+      --accent-dew: #A8C6A0;       /* Verde-orvalho discreto */
+
+      --hairline: rgba(236, 234, 226, 0.16);
+      --hairline-strong: rgba(236, 234, 226, 0.30);
+      --pill-bg: rgba(11, 17, 13, 0.56);
+      --pill-active: rgba(236, 234, 226, 0.16);
+      --modal-bg: rgba(11, 17, 13, 0.92);
+
+      --shadow-title: 0 2px 24px rgba(4, 9, 6, 0.72), 0 1px 4px rgba(4, 9, 6, 0.85);
+      --shadow-body: 0 1px 14px rgba(4, 9, 6, 0.78), 0 1px 3px rgba(4, 9, 6, 0.88);
+
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-script: "Sacramento", cursive;
+      --max-w-read: 620px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #0B110D;
+      color: var(--ink-soft);
+      font-size: 16px;
+      line-height: 1.72;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    button, a {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 1.5px solid var(--accent-amber);
+      outline-offset: 4px;
+    }
+
+    /* =========================================================================
+       2. CENAS FOTOGRÁFICAS MACRO BOTÂNICAS ESCURAS (4 CAMADAS + CROSSFADE)
+       ========================================================================= */
+    .scenic-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background-color: #09110C;
+    }
+
+    .scene-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.35s ease;
+      pointer-events: none;
+    }
+
+    .scene-layer.active {
+      opacity: 1;
+    }
+
+    .scene-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transform: scale(1.025);
+      transition: transform 9s ease-out;
+      filter: brightness(0.76) contrast(1.04) saturate(0.92);
+    }
+
+    .scene-layer.active img {
+      transform: scale(1);
+    }
+
+    /* Fallbacks em gradiente verde-musgo muito escuro caso offline */
+    .fallback-0 { background: radial-gradient(circle at 46% 36%, #1C2E1E 0%, #0E1910 58%, #070D08 100%); }
+    .fallback-1 { background: radial-gradient(circle at 54% 32%, #172B1E 0%, #0C1810 58%, #060C08 100%); }
+    .fallback-2 { background: radial-gradient(circle at 40% 48%, #1E3323 0%, #0E1C13 58%, #070E09 100%); }
+    .fallback-3 { background: radial-gradient(circle at 52% 46%, #1B3025 0%, #0D1A14 58%, #060D09 100%); }
+
+    /* Vinheta / escurecimento orgânico suave para leitura sem caixas */
+    .scenic-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at center, rgba(6, 12, 8, 0.30) 0%, rgba(5, 10, 7, 0.68) 100%),
+        linear-gradient(180deg, rgba(5, 10, 7, 0.56) 0%, rgba(5, 10, 7, 0.24) 24%, rgba(5, 10, 7, 0.28) 76%, rgba(5, 10, 7, 0.64) 100%);
+    }
+
+    /* Canvas fixo da chuva realista (acima das fotos e abaixo do texto) */
+    #rainCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.6s ease;
+    }
+
+    body.rain-off #rainCanvas {
+      opacity: 0;
+    }
+
+    /* =========================================================================
+       3. MODO CONTEMPLAR (OCULTA TEXTOS, MENU E MICROTEXTOS)
+       ========================================================================= */
+    .contemplate-back {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 70;
+      background-color: var(--pill-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      cursor: pointer;
+    }
+
+    body.contemplating .site-header,
+    body.contemplating main,
+    body.contemplating .corner-meta {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.contemplating .contemplate-back {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* =========================================================================
+       4. MENU SUPERIOR MINIMALISTA EM PÍLULA + CONTROLES DISCRETOS
+       ========================================================================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 18px 24px;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .date-stamp {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--ink-faint);
+      text-shadow: var(--shadow-body);
+    }
+
+    /* Menu centralizado em pílula editorial */
+    .nav-pills {
+      display: inline-flex;
+      align-items: center;
+      justify-self: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .nav-pill {
+      background: transparent;
+      border: 1px solid transparent;
+      color: rgba(236, 239, 233, 0.64);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      text-shadow: var(--shadow-body);
+    }
+
+    .nav-pill:hover {
+      color: var(--ink);
+    }
+
+    .nav-pill.active {
+      background-color: var(--pill-active);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-color: rgba(236, 239, 233, 0.22);
+      color: var(--ink);
+    }
+
+    /* Controles discretos no canto direito */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .icon-btn {
+      background-color: var(--pill-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--hairline);
+      color: var(--ink-soft);
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background-color: rgba(236, 239, 233, 0.14);
+      border-color: var(--hairline-strong);
+      color: var(--ink);
+    }
+
+    .icon-btn.active {
+      background-color: rgba(216, 184, 106, 0.16);
+      border-color: rgba(216, 184, 106, 0.45);
+      color: var(--ink);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: rgba(236, 234, 226, 0.35);
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .icon-btn.active .status-dot {
+      background-color: var(--accent-amber);
+      box-shadow: 0 0 8px rgba(216, 184, 106, 0.75);
+    }
+
+    /* =========================================================================
+       5. MICROTEXTOS DISCRETOS NOS CANTOS DA TELA
+       ========================================================================= */
+    .corner-meta {
+      position: fixed;
+      z-index: 30;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--ink-faint);
+      text-shadow: var(--shadow-body);
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .corner-bl {
+      bottom: 20px;
+      left: 24px;
+    }
+
+    .corner-br {
+      bottom: 20px;
+      right: 24px;
+    }
+
+    .dots-motif {
+      display: inline-grid;
+      grid-template-columns: repeat(3, 3px);
+      gap: 3px;
+      opacity: 0.7;
+    }
+
+    .dots-motif span {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background-color: var(--ink);
+    }
+
+    /* =========================================================================
+       6. CONTEÚDO PRINCIPAL & ELEMENTOS EDITORIAIS SOLTOS
+       ========================================================================= */
+    main {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      width: 100%;
+      transition: opacity 0.45s ease;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeEditorial 0.45s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeEditorial {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .accent-dot {
+      color: var(--accent-amber);
+    }
+
+    .script-label {
+      font-family: var(--font-script);
+      font-size: clamp(2.1rem, 5vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1;
+      color: var(--accent-dew);
+      opacity: 0.92;
+      display: block;
+      margin-bottom: -10px;
+      margin-left: 2px;
+      text-shadow: var(--shadow-body);
+      pointer-events: none;
+    }
+
+    .short-rule {
+      width: 38px;
+      height: 1.5px;
+      background-color: var(--ink);
+      opacity: 0.78;
+      margin: 20px 0 24px;
+    }
+
+    /* =========================================================================
+       7. PÁGINA 1: INÍCIO (CAPA EDITORIAL 100VH)
+       ========================================================================= */
+    .cover-wrap {
+      min-height: 100vh;
+      max-width: var(--max-w-read);
+      margin: 0 auto;
+      padding: 110px 28px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cover-title {
+      font-size: clamp(3.2rem, 9vw, 4.8rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      text-shadow: var(--shadow-title);
+    }
+
+    .cover-lead {
+      font-size: 16.5px;
+      line-height: 1.68;
+      color: var(--ink-soft);
+      text-shadow: var(--shadow-body);
+      max-width: 480px;
+      margin-bottom: 48px;
+    }
+
+    /* Dois caminhos clicáveis limpos — zero caixas pesadas */
+    .paths-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .path-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--hairline);
+      padding: 22px 0;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      align-items: baseline;
+      gap: 14px;
+      transition: padding-left 0.22s ease, border-color 0.22s ease;
+    }
+
+    .path-item:hover {
+      padding-left: 8px;
+      border-bottom-color: var(--hairline-strong);
+    }
+
+    .path-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent-amber);
+      text-shadow: var(--shadow-body);
+    }
+
+    .path-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-shadow: var(--shadow-title);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .path-desc {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      text-shadow: var(--shadow-body);
+      display: block;
+    }
+
+    .path-arrow {
+      font-size: 18px;
+      color: var(--ink);
+      opacity: 0.72;
+      transition: transform 0.22s ease, color 0.22s ease, opacity 0.22s ease;
+    }
+
+    .path-item:hover .path-arrow {
+      transform: translateX(4px);
+      color: var(--accent-amber);
+      opacity: 1;
+    }
+
+    /* =========================================================================
+       8. PÁGINAS 2 E 3: LEITURA CORRIDA (EMOÇÕES & CRENÇAS)
+       ========================================================================= */
+    .reading-col {
+      max-width: var(--max-w-read);
+      margin: 0 auto;
+      padding: 124px 28px 140px;
+    }
+
+    .page-header {
+      margin-bottom: 88px;
+    }
+
+    .page-title {
+      font-size: clamp(2.8rem, 8vw, 4.1rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      text-shadow: var(--shadow-title);
+    }
+
+    .prose-p {
+      font-size: 16px;
+      line-height: 1.76;
+      color: var(--ink-soft);
+      text-shadow: var(--shadow-body);
+      margin-bottom: 18px;
+    }
+
+    .prose-p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Etapas / Ângulos com números fantasma grandes atrás do título */
+    .stage-block {
+      position: relative;
+      margin-bottom: 108px;
+      padding-top: 28px;
+      scroll-margin-top: 96px;
+    }
+
+    .ghost-num {
+      position: absolute;
+      top: -18px;
+      left: -8px;
+      font-size: clamp(4.5rem, 12vw, 6.5rem);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      color: var(--ink);
+      opacity: 0.17;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    .stage-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .stage-title {
+      font-size: clamp(1.5rem, 4vw, 1.9rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-shadow: var(--shadow-title);
+      margin-bottom: 12px;
+    }
+
+    .stage-desc {
+      font-size: 15.5px;
+      font-style: italic;
+      line-height: 1.66;
+      color: var(--ink-muted);
+      text-shadow: var(--shadow-body);
+      margin-bottom: 26px;
+    }
+
+    /* Lista de perguntas solta direto sobre a foto */
+    .q-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .q-item {
+      padding-left: 16px;
+      border-left: 1.5px solid rgba(216, 184, 106, 0.55);
+    }
+
+    .q-main {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.62;
+      color: var(--ink);
+      text-shadow: var(--shadow-body);
+      display: block;
+    }
+
+    .q-ex {
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--ink-muted);
+      text-shadow: var(--shadow-body);
+      display: block;
+      margin-top: 5px;
+    }
+
+    .stage-note {
+      margin-top: 22px;
+      font-size: 14.5px;
+      font-style: italic;
+      line-height: 1.64;
+      color: var(--accent-dew);
+      text-shadow: var(--shadow-body);
+    }
+
+    /* Tabela limpa de sinais — apenas linhas horizontais ultrafinas, zero caixa */
+    .signals-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 26px 0 32px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .signals-table th {
+      text-align: left;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--hairline);
+      text-shadow: var(--shadow-body);
+    }
+
+    .signals-table td {
+      padding: 13px 0;
+      vertical-align: top;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 14.5px;
+      line-height: 1.55;
+      text-shadow: var(--shadow-body);
+    }
+
+    .signals-table td:first-child {
+      width: 35%;
+      padding-right: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .signals-table td:last-child {
+      color: var(--ink-muted);
+    }
+
+    /* Seção final / fechamento editorial */
+    .closing-section {
+      margin-top: 96px;
+      padding-top: 12px;
+    }
+
+    .closing-title {
+      font-size: clamp(1.6rem, 4.5vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-shadow: var(--shadow-title);
+    }
+
+    .closing-nav {
+      margin-top: 42px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .subtle-link {
+      background: none;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-shadow: var(--shadow-body);
+      cursor: pointer;
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .subtle-link:hover {
+      color: var(--accent-amber);
+      border-bottom-color: var(--accent-amber);
+    }
+
+    /* =========================================================================
+       9. MODAL "FOTOS" (ÚNICA SUPERFÍCIE ESCURA TRANSLÚCIDA PARA UPLOAD)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(4, 9, 6, 0.76);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background-color: var(--modal-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .photo-slot {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .photo-slot:last-child {
+      border-bottom: none;
+    }
+
+    .photo-thumb {
+      width: 60px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--hairline);
+      flex-shrink: 0;
+      background-color: #09110C;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background-color: var(--modal-bg);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    /* =========================================================================
+       10. RESPONSIVIDADE MOBILE (ESTÉTICA STORY BOTÂNICO VERTICAL)
+       ========================================================================= */
+    @media (max-width: 720px) {
+      .site-header {
+        padding: 14px 16px;
+      }
+
+      .header-inner {
+        grid-template-columns: 1fr auto;
+        row-gap: 10px;
+      }
+
+      .header-left {
+        display: none;
+      }
+
+      .nav-pills {
+        justify-self: start;
+        gap: 2px;
+      }
+
+      .nav-pill {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        padding: 5px 10px;
+      }
+
+      .icon-btn {
+        height: 30px;
+        padding: 0 9px;
+      }
+
+      .icon-btn .btn-lbl {
+        display: none;
+      }
+
+      .cover-wrap {
+        padding: 96px 24px 86px;
+      }
+
+      .reading-col {
+        padding: 104px 24px 124px;
+      }
+
+      .stage-block {
+        margin-bottom: 88px;
+      }
+
+      .ghost-num {
+        top: -12px;
+        left: -4px;
+      }
+
+      .signals-table, .signals-table tbody, .signals-table tr, .signals-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .signals-table thead {
+        display: none;
+      }
+
+      .signals-table tr {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .signals-table td {
+        border-bottom: none;
+        padding: 2px 0;
+      }
+
+      .signals-table td:first-child {
+        width: 100%;
+        color: var(--accent-amber);
+      }
+
+      .corner-meta {
+        font-size: 9.5px;
+        bottom: 12px;
+        opacity: 0.72;
+      }
+
+      .corner-bl { left: 16px; }
+      .corner-br { right: 16px; }
+    }
+  </style>
+</head>
+<body data-scene="0">
+
+  <!-- ======================================================================= -->
+  <!-- 4 CENAS MACRO BOTÂNICAS ESCURAS EM CROSSFADE SUAVE -->
+  <!-- ======================================================================= -->
+  <div class="scenic-stage" aria-hidden="true">
+    <div id="scene-0" class="scene-layer fallback-0 active">
+      <img id="scene-img-0" alt="" onerror="this.style.display='none'" />
+    </div>
+    <div id="scene-1" class="scene-layer fallback-1">
+      <img id="scene-img-1" alt="" onerror="this.style.display='none'" />
+    </div>
+    <div id="scene-2" class="scene-layer fallback-2">
+      <img id="scene-img-2" alt="" onerror="this.style.display='none'" />
+    </div>
+    <div id="scene-3" class="scene-layer fallback-3">
+      <img id="scene-img-3" alt="" onerror="this.style.display='none'" />
+    </div>
+  </div>
+
+  <!-- Vinheta orgânica suave para nitidez do texto solto -->
+  <div class="scenic-vignette" aria-hidden="true"></div>
+
+  <!-- Chuva fina realista em 2 camadas de profundidade -->
+  <canvas id="rainCanvas" aria-hidden="true"></canvas>
+
+  <!-- ======================================================================= -->
+  <!-- MICROTEXTOS DISCRETOS NOS CANTOS DA TELA -->
+  <!-- ======================================================================= -->
+  <div class="corner-meta corner-bl" aria-live="polite">
+    <span class="dots-motif" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </span>
+    <span id="sceneMetaLabel">01 · samambaia</span>
+  </div>
+
+  <div class="corner-meta corner-br">
+    <span>guia pessoal · leitura</span>
+  </div>
+
+  <!-- Botão flutuante para sair do Modo Contemplar -->
+  <button type="button" class="contemplate-back" onclick="exitContemplate()">
+    Voltar à leitura
+  </button>
+
+  <!-- ======================================================================= -->
+  <!-- MENU SUPERIOR MINIMALISTA EM PÍLULA + CONTROLES DISCRETOS -->
+  <!-- ======================================================================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <span id="dateStamp" class="date-stamp"></span>
+      </div>
+
+      <nav class="nav-pills" aria-label="Navegação principal">
+        <button type="button" class="nav-pill active" data-tab="inicio" onclick="switchPage('inicio')">Início</button>
+        <button type="button" class="nav-pill" data-tab="emocoes" onclick="switchPage('emocoes')">Emoções</button>
+        <button type="button" class="nav-pill" data-tab="crencas" onclick="switchPage('crencas')">Crenças</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="rainBtn" class="icon-btn active" onclick="toggleRain()" title="Pausar ou retomar chuva">
+          <span class="status-dot" aria-hidden="true"></span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M8 19v2m0-8v2m8 4v2m0-8v2m-4 6v2m0-8v2" />
+            <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25" />
+          </svg>
+          <span class="btn-lbl" id="rainLbl">Chuva</span>
+        </button>
+
+        <button type="button" id="audioBtn" class="icon-btn" onclick="toggleWaterAudio()" title="Som ambiente de água">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3 C12 3 6 10.5 6 14.5 A6 6 0 0 0 18 14.5 C18 10.5 12 3 12 3 Z" />
+          </svg>
+          <span class="btn-lbl" id="audioLbl">Som</span>
+        </button>
+
+        <button type="button" id="audioBtn" class="icon-btn" onclick="toggleWaterAudio()" title="Som ambiente de água">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3 C12 3 6 10.5 6 14.5 A6 6 0 0 0 18 14.5 C18 10.5 12 3 12 3 Z" />
+          </svg>
+          <span class="btn-lbl" id="audioLbl">Água</span>
+        </button>
+
+        <button type="button" class="icon-btn" onclick="enterContemplate()" title="Contemplar fotografia em tela cheia">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span class="btn-lbl">Contemplar</span>
+        </button>
+
+        <button type="button" class="icon-btn" onclick="openPhotosModal()" title="Personalizar fotos das 4 cenas">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <circle cx="8.5" cy="9.5" r="1.5" />
+            <path d="m21 15-5-5L5 20" />
+          </svg>
+          <span class="btn-lbl">Fotos</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- CONTEÚDO PRINCIPAL (3 PÁGINAS PURAMENTE INFORMATIVAS) -->
+  <!-- ======================================================================= -->
+  <main>
+
+    <!-- ===================================================================== -->
+    <!-- PÁGINA 1: INÍCIO (CAPA EDITORIAL) -->
+    <!-- ===================================================================== -->
+    <section id="page-inicio" class="page-view active">
+      <div class="cover-wrap">
+        <span class="script-label">espaço interno</span>
+        <h1 class="cover-title">Clareira<span class="accent-dot">.</span></h1>
+        <div class="short-rule" aria-hidden="true"></div>
+        <p class="cover-lead">Um guia silencioso para atravessar emoções intensas e desmontar crenças centrais — sem brigar consigo mesmo, usando a razão a serviço do que você sente.</p>
+
+        <div class="paths-list">
+          <button type="button" class="path-item" onclick="switchPage('emocoes')">
+            <span class="path-num">01</span>
+            <div>
+              <span class="path-title">Emoções<span class="accent-dot">.</span></span>
+              <span class="path-desc">Seis etapas para escutar, ler o sinal e responder a qualquer emoção intensa.</span>
+            </div>
+            <span class="path-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="path-item" onclick="switchPage('crencas')">
+            <span class="path-num">02</span>
+            <div>
+              <span class="path-title">Crenças<span class="accent-dot">.</span></span>
+              <span class="path-desc">Cinco ângulos para desmontar crenças centrais onde o questionamento clássico trava.</span>
+            </div>
+            <span class="path-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PÁGINA 2: EMOÇÕES (PÁGINA CORRIDA DE LEITURA) -->
+    <!-- ===================================================================== -->
+    <article id="page-emocoes" class="page-view">
+      <div class="reading-col">
+
+        <header class="page-header" data-scene-trigger="0">
+          <span class="script-label">escuta direta</span>
+          <h1 class="page-title">Emoções<span class="accent-dot">.</span></h1>
+          <div class="short-rule" aria-hidden="true"></div>
+          <p class="prose-p">Uma emoção não se dissolve quando você tenta vencê-la no argumento; ela se movimenta quando você para a briga secundária, entende o que ela sinaliza, separa o impulso da necessidade real e responde a essa necessidade.</p>
+        </header>
+
+        <!-- ETAPA 01 (Cena 0 — Samambaia) -->
+        <section class="stage-block" data-scene-trigger="0">
+          <span class="ghost-num" aria-hidden="true">01</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Desligar a briga contra a emoção</h2>
+            <p class="stage-desc">Antes de lidar com a emoção em si, desative o conflito que surge por estar sentindo aquilo.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                <span class="q-main">O que eu estou sentindo sobre estar sentindo isso agora?</span>
+                <span class="q-ex">Ex.: raiva de mim por estar triste, vergonha por estar com medo, impaciência por estar ansioso.</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">Estou sofrendo pela emoção original ou pela ideia de que “eu não deveria estar sentindo isso”?</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">Se eu suspender por alguns minutos o julgamento e a tentativa de expulsar o que sinto, o que resta de fato aqui?</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ETAPA 02 (Cena 1 — Folhagem) -->
+        <section class="stage-block" data-scene-trigger="1">
+          <span class="ghost-num" aria-hidden="true">02</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Chegar na emoção de baixo</h2>
+            <p class="stage-desc">A emoção mais barulhenta na superfície muitas vezes é apenas reação ou armadura para uma emoção mais simples por baixo.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                <span class="q-main">Qual é a reação mais evidente na superfície agora?</span>
+                <span class="q-ex">Ex.: irritação, agitação, travamento, peso difuso, apatia.</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">Se eu abaixar o volume dessa camada de cima, que emoção mais direta e crua está logo abaixo dela?</span>
+                <span class="q-ex">Ex.: medo, tristeza, mágoa, vergonha, frustração, cansaço.</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">Se essa emoção de baixo pudesse resumir o que sente em uma única frase curta e sem filtro, qual seria a frase?</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ETAPA 03 (Cena 1 — Folhagem) -->
+        <section class="stage-block" data-scene-trigger="1">
+          <span class="ghost-num" aria-hidden="true">03</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Ler o sinal</h2>
+            <p class="stage-desc">Emoções não são falhas aleatórias; elas funcionam como sensores ligados aos seus valores e limites.</p>
+
+            <table class="signals-table">
+              <thead>
+                <tr>
+                  <th>Emoção</th>
+                  <th>O que costuma estar sinalizando</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Medo / Ansiedade</td>
+                  <td>Algo importante parece ameaçado ou incerto demais</td>
+                </tr>
+                <tr>
+                  <td>Raiva / Irritação</td>
+                  <td>Um limite, direito ou valor pessoal foi violado ou bloqueado</td>
+                </tr>
+                <tr>
+                  <td>Tristeza</td>
+                  <td>Houve uma perda, falta ou frustração de algo que importa</td>
+                </tr>
+                <tr>
+                  <td>Vergonha</td>
+                  <td>Sensação de exposição, defeito ou risco de rejeição</td>
+                </tr>
+                <tr>
+                  <td>Culpa</td>
+                  <td>Percepção de que uma ação sua feriu um valor próprio ou outra pessoa</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <ul class="q-list">
+              <li class="q-item">
+                <span class="q-main">O que exatamente essa emoção está tentando proteger, avisar ou lamentar?</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">O que há de importante para mim em jogo nessa situação — por que isso mexe comigo nesse nível?</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">Olhando para o contexto, qual parte dessa emoção faz sentido legítimo?</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ETAPA 04 (Cena 2 — Veios) -->
+        <section class="stage-block" data-scene-trigger="2">
+          <span class="ghost-num" aria-hidden="true">04</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Calibrar o tamanho sem invalidar a dor</h2>
+            <p class="stage-desc">Separar o que pertence ao fato presente do que está sendo amplificado pela mente ou pelo passado.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                <span class="q-main">A intensidade disso é toda sobre o que aconteceu agora, ou está carregando peso acumulado de outras situações antigas?</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">Estou reagindo a um fato que já ocorreu ou a uma previsão e leitura de mente que tratei como certeza?</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">O que aqui é realidade que merece respeito, e o que é exagero ou suposição que eu posso soltar?</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ETAPA 05 (Cena 2 — Veios) -->
+        <section class="stage-block" data-scene-trigger="2">
+          <span class="ghost-num" aria-hidden="true">05</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Separar o impulso da necessidade real</h2>
+            <p class="stage-desc">Toda emoção traz um impulso automático de curto prazo, mas esconde uma necessidade legítima logo atrás dele.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                <span class="q-main">O que essa emoção está me puxando impulsivamente para fazer agora?</span>
+                <span class="q-ex">Ex.: fugir, atacar, me punir, me fechar, buscar distração imediata.</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">Se eu obedecer a esse impulso, ele resolve o que está doendo ou só piora o cenário depois?</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">Olhando além do impulso, do que essa emoção precisa de verdade para se acalmar?</span>
+                <span class="q-ex">Ex.: estabelecer um limite, lamentar uma perda, me preparar para um risco real, reparar um erro sem me destruir, descansar, ter clareza.</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ETAPA 06 (Cena 3 — Orvalho) -->
+        <section class="stage-block" data-scene-trigger="3">
+          <span class="ghost-num" aria-hidden="true">06</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Dar uma resposta coerente à emoção</h2>
+            <p class="stage-desc">Uma emoção baixa de volume quando percebe que foi escutada e encaminhada.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                <span class="q-main">Essa necessidade pede uma ação no mundo externo (conversar, decidir, ajustar, colocar limite) ou um movimento interno (aceitar algo fora do meu controle, baixar a cobrança, respeitar o cansaço, me tratar com firmeza sem crueldade)?</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">Que postura interna ajuda a atravessar isso sem ser engolido nem me atacar?</span>
+                <span class="q-ex">Ex.: firmeza diante da vergonha ou autocrítica; gentileza diante da tristeza; lucidez diante do medo; clareza diante da raiva.</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">Qual é um gesto pequeno e honesto que eu posso fazer agora que honra essa necessidade real?</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- FECHAMENTO EDITORIAL (Cena 3 — Orvalho) -->
+        <footer class="closing-section" data-scene-trigger="3">
+          <div class="short-rule" aria-hidden="true"></div>
+          <p class="prose-p">Com o tempo, usar esse mesmo mapa em emoções diferentes constrói o recurso que faltava: você deixa de ver uma emoção forte como um bloco impenetrável e passa a saber abrir, ler e responder a ela por conta própria.</p>
+          <div class="closing-nav">
+            <button type="button" class="subtle-link" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Topo</button>
+            <button type="button" class="subtle-link" onclick="switchPage('crencas')">Crenças →</button>
+          </div>
+        </footer>
+
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- PÁGINA 3: CRENÇAS (QUESTIONAMENTO DA CRENÇA CENTRAL) -->
+    <!-- ===================================================================== -->
+    <article id="page-crencas" class="page-view">
+      <div class="reading-col">
+
+        <header class="page-header" data-scene-trigger="0">
+          <span class="script-label">raiz profunda</span>
+          <h1 class="page-title">Crenças<span class="accent-dot">.</span></h1>
+          <div class="short-rule" aria-hidden="true"></div>
+          <p class="prose-p">Quando você chega a uma crença central pela seta descendente, é muito comum o questionamento socrático tradicional parecer fraco — quase como tentar derrubar uma parede de concreto com uma colher.</p>
+          <p class="prose-p">Isso acontece por um motivo estrutural: o questionamento socrático clássico foi feito para testar pensamentos automáticos de superfície, que são pontuais e lógicos. Já uma crença central não é uma hipótese lógica; ela é uma conclusão emocional antiga, formulada em termos absolutos (“Eu sou X”, “O mundo é Y”) e blindada por anos de memória seletiva. Quando você pergunta só “qual é a evidência a favor e contra?”, o seu cérebro vira um advogado de defesa da crença e encontra dezenas de memórias para provar que ela está certa. O resultado costuma ser aquele impasse clássico: na teoria eu sei que não é bem assim, mas continua parecendo 100% verdade.</p>
+          <p class="prose-p">Para questionar uma crença central de verdade, ajuda mudar o tipo de pergunta e a postura. Em vez de tentar provar que a crença é falsa em um tribunal, você desmonta a estrutura dela por cinco ângulos:</p>
+        </header>
+
+        <!-- ÂNGULO 01 (Cena 0 — Samambaia) -->
+        <section class="stage-block" data-scene-trigger="0">
+          <span class="ghost-num" aria-hidden="true">01</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Questionar a definição, não o veredito</h2>
+            <p class="stage-desc">Crenças centrais sobrevivem porque usam rótulos vagos e elásticos (“inadequado”, “incapaz”, “sem valor”, “indigno”). Em vez de debater se você é ou não é aquilo, obrigue o rótulo a se definir com rigor.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                <span class="q-main">“Se eu tivesse que escrever no dicionário os critérios objetivos para alguém ser [crença], quais seriam exatamente?”</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">“Quantas falhas ou características são necessárias para alguém merecer esse rótulo de forma definitiva? Se alguém acerta em algumas áreas e erra em outras, ainda entra nessa definição?”</span>
+              </li>
+            </ul>
+            <p class="stage-note">Quando você tira a palavra da névoa emocional e exige critérios concretos, o rótulo quase sempre perde força.</p>
+          </div>
+        </section>
+
+        <!-- ÂNGULO 02 (Cena 1 — Folhagem) -->
+        <section class="stage-block" data-scene-trigger="1">
+          <span class="ghost-num" aria-hidden="true">02</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Trocar o “tudo ou nada” pelo continuum</h2>
+            <p class="stage-desc">Tentar pular de uma crença negativa para o oposto positivo (“não sou incompetente, sou competente”) geralmente falha porque soa falso para o seu cérebro. O objetivo não é invertê-la, mas quebrar o absolutismo dela.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                <span class="q-main">“Em uma escala de 0 a 100 dessa característica, quem ou o que estaria no extremo absoluto? E no extremo oposto?”</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">“Olhando para fatos concretos da minha vida inteira — não só de hoje — em que ponto realista dessa régua eu fico?”</span>
+              </li>
+            </ul>
+            <p class="stage-note">Tirar uma crença de 100% de certeza para 80% já é uma rachadura real.</p>
+          </div>
+        </section>
+
+        <!-- ÂNGULO 03 (Cena 1 — Folhagem) -->
+        <section class="stage-block" data-scene-trigger="1">
+          <span class="ghost-num" aria-hidden="true">03</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Investigar a origem e a função, não só a verdade</h2>
+            <p class="stage-desc">Em vez de tratar a crença como um erro de cálculo, investigue-a como uma regra antiga que um dia fez sentido aprender.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                <span class="q-main">“Quando foi a primeira vez que eu me lembro de ter sentido isso com essa força? Que idade eu tinha?”</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">“Naquele contexto, para que serviu acreditar nisso? O que essa crença tentava prever ou evitar que acontecesse comigo?”</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">“A pessoa que aprendeu isso tinha as mesmas ferramentas e o mesmo repertório que eu tenho hoje?”</span>
+              </li>
+            </ul>
+            <p class="stage-note">Essas perguntas criam distância: você sai de dentro da crença e passa a olhar para ela como algo aprendido, não como um fato da natureza.</p>
+          </div>
+        </section>
+
+        <!-- ÂNGULO 04 (Cena 2 — Veios) -->
+        <section class="stage-block" data-scene-trigger="2">
+          <span class="ghost-num" aria-hidden="true">04</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Aplicar o teste do duplo padrão</h2>
+            <p class="stage-desc">Crenças centrais quase sempre aplicam a você uma lei penal que você nunca aplicaria a mais ninguém.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                <span class="q-main">“Se alguém que eu respeito tivesse exatamente o mesmo histórico, os mesmos erros e os mesmos acertos que eu, eu colaria nela esse mesmo rótulo?”</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">“Se a resposta for não, qual é a regra secreta que faz essa exigência valer só para mim?”</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ÂNGULO 05 (Cena 2 — Veios) -->
+        <section class="stage-block" data-scene-trigger="2">
+          <span class="ghost-num" aria-hidden="true">05</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Questionar o filtro (o “isso não conta”)</h2>
+            <p class="stage-desc">Uma crença central age como um filtro que engole tudo o que a confirma e descarta tudo o que a contradiz. Por isso, perguntar apenas pelos fatos contra não basta — você precisa questionar como a sua mente invalida esses fatos.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                <span class="q-main">“Que situações recentes contradizem essa crença, mesmo que só um pouco?”</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">“Qual foi a desculpa automática que a minha mente inventou para dizer que isso não conta (‘foi sorte’, ‘qualquer um faria’, ‘a pessoa só estava sendo educada’)?”</span>
+              </li>
+              <li class="q-item">
+                <span class="q-main">“Se essa desculpa não existisse, o que esse fato diria sobre mim?”</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SEÇÃO FINAL NA PRÁTICA (Cena 3 — Orvalho) -->
+        <footer class="closing-section" data-scene-trigger="3">
+          <h2 class="closing-title">Como desenvolver essa habilidade na prática<span class="accent-dot">.</span></h2>
+          <div class="short-rule" aria-hidden="true"></div>
+          <p class="prose-p">O segredo para ficar bom em questionar não é decorar uma lista de perguntas, mas calibrar o tom interno. Se você faz a pergunta já com pressa de se livrar do desconforto ou tentando se convencer à força, a sua mente lê isso como invalidação e se fecha.</p>
+          <p class="prose-p">Um bom questionamento tem tom de investigação genuína, quase como um pesquisador curioso olhando um mapa antigo: “Espera — como exatamente essa conclusão se sustenta? O que ela está deixando de fora?”</p>
+          <p class="prose-p">Também vale lembrar de um limite importante: crenças centrais raramente cedem só no papel ou no pensamento. O questionamento abre a fresta lógica; o que realmente começa a reescrever a crença com o tempo é agir a partir dessa fresta — testar no mundo real o que acontece quando você não obedece à crença por alguns minutos e registrar o resultado.</p>
+
+          <div class="closing-nav">
+            <button type="button" class="subtle-link" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Topo</button>
+            <button type="button" class="subtle-link" onclick="switchPage('emocoes')">Emoções →</button>
+          </div>
+        </footer>
+
+      </div>
+    </article>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL "FOTOS" (UPLOAD + COMPRESSÃO + INDEXEDDB + RESTAURAR PADRÃO) -->
+  <!-- ======================================================================= -->
+  <div id="photosModal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this)closePhotosModal()">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px;">
+        <div>
+          <span style="font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.14em; color:var(--accent-amber);">Personalizar fundo</span>
+          <h3 style="font-size:20px; font-weight:800; letter-spacing:-0.02em; color:var(--ink); margin-top:2px;">Fotos das 4 cenas<span class="accent-dot">.</span></h3>
+        </div>
+        <button type="button" class="icon-btn" onclick="closePhotosModal()" aria-label="Fechar">✕</button>
+      </div>
+      <p style="font-size:13.5px; color:var(--ink-muted); margin-bottom:14px;">Substitua qualquer uma das 4 fotografias macro pelas suas próprias imagens. Elas são comprimidas e salvas localmente no navegador.</p>
+      <div id="photoSlotsWrap"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:18px; flex-wrap:wrap;">
+        <button type="button" class="icon-btn" onclick="restoreAllPhotos()">Restaurar padrão</button>
+        <button type="button" class="icon-btn active" onclick="closePhotosModal()">Concluir</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 4 CENAS MACRO BOTÂNICAS ESCURAS + INDEXEDDB
+    // =========================================================================
+    const DEFAULT_SCENES = {
+      0: {
+        name: 'Cena 01 · Samambaia (Início / Etapa 01)',
+        meta: '01 · samambaia',
+        url: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1920&q=80'
+      },
+      1: {
+        name: 'Cena 02 · Folhagem densa (Etapas 02–03)',
+        meta: '02 · folhagem',
+        url: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1920&q=80'
+      },
+      2: {
+        name: 'Cena 03 · Veios variegados (Etapas 04–05)',
+        meta: '03 · veios',
+        url: 'https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=1920&q=80'
+      },
+      3: {
+        name: 'Cena 04 · Orvalho macro (Etapa 06 / Fim)',
+        meta: '04 · orvalho',
+        url: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1920&q=80'
+      }
+    };
+
+    const DB_NAME = 'clareira_editorial_macro_db';
+    const STORE_NAME = 'scenes';
+
+    let customPhotos = {};
+    let currentPage = 'inicio';
+    let currentScene = 0;
+
+    function openPhotoDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('IndexedDB indisponível'));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = e => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+        };
+        req.onsuccess = e => resolve(e.target.result);
+        req.onerror = () => reject(new Error('Erro ao abrir IndexedDB'));
+      });
+    }
+
+    async function loadCustomPhotos() {
+      try {
+        const db = await openPhotoDB();
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        for (let i = 0; i <= 3; i++) {
+          await new Promise(res => {
+            const r = store.get('scene_' + i);
+            r.onsuccess = () => { if (r.result) customPhotos[i] = r.result; res(); };
+            r.onerror = () => res();
+          });
+        }
+      } catch (e) {
+        for (let i = 0; i <= 3; i++) {
+          try {
+            const saved = localStorage.getItem('clareira_macro_scene_' + i);
+            if (saved) customPhotos[i] = saved;
+          } catch (_) {}
+        }
+      }
+      applySceneImages();
+    }
+
+    async function saveCustomPhoto(sceneIdx, dataUrl) {
+      customPhotos[sceneIdx] = dataUrl;
+      applySceneImages();
+      try {
+        const db = await openPhotoDB();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(dataUrl, 'scene_' + sceneIdx);
+      } catch (e) {
+        try { localStorage.setItem('clareira_macro_scene_' + sceneIdx, dataUrl); } catch (_) {}
+      }
+    }
+
+    async function removeCustomPhoto(sceneIdx) {
+      delete customPhotos[sceneIdx];
+      applySceneImages();
+      try {
+        const db = await openPhotoDB();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete('scene_' + sceneIdx);
+      } catch (e) {
+        try { localStorage.removeItem('clareira_macro_scene_' + sceneIdx); } catch (_) {}
+      }
+    }
+
+    function applySceneImages() {
+      for (let i = 0; i <= 3; i++) {
+        const img = document.getElementById('scene-img-' + i);
+        if (img) {
+          img.style.display = 'block';
+          img.src = customPhotos[i] || DEFAULT_SCENES[i].url;
+        }
+      }
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1600;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', 0.80));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function openPhotosModal() {
+      renderPhotoSlots();
+      document.getElementById('photosModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePhotosModal() {
+      document.getElementById('photosModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function renderPhotoSlots() {
+      const wrap = document.getElementById('photoSlotsWrap');
+      wrap.innerHTML = [0, 1, 2, 3].map(i => {
+        const src = customPhotos[i] || DEFAULT_SCENES[i].url;
+        const isCustom = !!customPhotos[i];
+        return `
+          <div class="photo-slot">
+            <img src="${src}" alt="" class="photo-thumb" />
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:13px; font-weight:700; color:var(--ink);">${DEFAULT_SCENES[i].name}</div>
+              <div style="font-size:11px; color:var(--ink-muted); margin-top:2px;">${isCustom ? 'Foto personalizada' : 'Foto padrão'}</div>
+              <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+                <label class="icon-btn" style="height:28px; font-size:11px;">
+                  Escolher
+                  <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload(${i}, this)" />
+                </label>
+                ${isCustom ? `<button type="button" class="icon-btn" style="height:28px; font-size:11px;" onclick="restoreOnePhoto(${i})">Restaurar</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function handlePhotoUpload(sceneIdx, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file);
+        await saveCustomPhoto(sceneIdx, compressed);
+        renderPhotoSlots();
+        showToast('Cena 0' + (sceneIdx + 1) + ' atualizada');
+      } catch (e) {
+        showToast('Não foi possível carregar essa imagem');
+      }
+    }
+
+    async function restoreOnePhoto(sceneIdx) {
+      await removeCustomPhoto(sceneIdx);
+      renderPhotoSlots();
+      showToast('Cena 0' + (sceneIdx + 1) + ' restaurada');
+    }
+
+    async function restoreAllPhotos() {
+      for (let i = 0; i <= 3; i++) await removeCustomPhoto(i);
+      renderPhotoSlots();
+      showToast('Fotos padrão restauradas');
+    }
+
+    // =========================================================================
+    // 2. NAVEGAÇÃO ENTRE PÁGINAS + CROSSFADE POR ROLAGEM
+    // =========================================================================
+    function switchPage(pageId) {
+      currentPage = pageId;
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-pill').forEach(tab => {
+        tab.classList.toggle('active', tab.getAttribute('data-tab') === pageId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      setScene(0);
+    }
+
+    function setScene(idx) {
+      if (currentScene === idx && document.body.getAttribute('data-scene') === String(idx)) return;
+      currentScene = idx;
+      document.body.setAttribute('data-scene', String(idx));
+      for (let i = 0; i <= 3; i++) {
+        document.getElementById('scene-' + i).classList.toggle('active', i === idx);
+      }
+      const metaEl = document.getElementById('sceneMetaLabel');
+      if (metaEl && DEFAULT_SCENES[idx]) metaEl.innerText = DEFAULT_SCENES[idx].meta;
+      updateWaterAudio(idx);
+      updateRainIntensity(idx);
+    }
+
+    let scrollTicking = false;
+    function updateSceneFromScroll() {
+      scrollTicking = false;
+      if (currentPage === 'inicio') {
+        setScene(0);
+        return;
+      }
+
+      const activePage = document.getElementById('page-' + currentPage);
+      if (!activePage) return;
+
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight - scrollBottom < 110) {
+        setScene(3);
+        return;
+      }
+
+      const triggers = activePage.querySelectorAll('[data-scene-trigger]');
+      const viewportMid = window.innerHeight * 0.42;
+      let chosen = 0;
+
+      triggers.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= viewportMid) {
+          chosen = Number(el.getAttribute('data-scene-trigger')) || 0;
+        }
+      });
+
+      setScene(chosen);
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateSceneFromScroll);
+      }
+    }, { passive: true });
+
+    // =========================================================================
+    // 3. SOM DA ÁGUA (WEB AUDIO API — ORGÂNICO, DESLIGADO POR PADRÃO)
+    // =========================================================================
+    let audioCtx = null, masterGain = null, lpFilter = null, audioOn = false;
+
+    function toggleWaterAudio() {
+      const btn = document.getElementById('audioBtn');
+      const lbl = document.getElementById('audioLbl');
+
+      if (!audioOn) {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new Ctx();
+            const len = 2 * audioCtx.sampleRate;
+            const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+            const data = buf.getChannelData(0);
+            let last = 0;
+            for (let i = 0; i < len; i++) {
+              const w = Math.random() * 2 - 1;
+              data[i] = (last + 0.03 * w) / 1.03;
+              last = data[i];
+              data[i] *= 2.4;
+            }
+            const src = audioCtx.createBufferSource();
+            src.buffer = buf;
+            src.loop = true;
+
+            lpFilter = audioCtx.createBiquadFilter();
+            lpFilter.type = 'lowpass';
+            lpFilter.frequency.value = 480;
+
+            const bp = audioCtx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.value = 420;
+            bp.Q.value = 0.55;
+
+            // Modulação lenta para respiração orgânica da água
+            const lfo = audioCtx.createOscillator();
+            const lfoGain = audioCtx.createGain();
+            lfo.frequency.value = 0.12;
+            lfoGain.gain.value = 70;
+            lfo.connect(lfoGain);
+            lfoGain.connect(lpFilter.frequency);
+            lfo.start();
+
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = 0.0001;
+
+            src.connect(lpFilter);
+            lpFilter.connect(bp);
+            bp.connect(masterGain);
+            masterGain.connect(audioCtx.destination);
+            src.start();
+          }
+
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          masterGain.gain.setTargetAtTime(0.10, audioCtx.currentTime, 0.45);
+          audioOn = true;
+          btn.classList.add('active');
+          lbl.innerText = 'Som: On';
+          updateWaterAudio(currentScene);
+        } catch (e) {
+          showToast('Áudio indisponível neste navegador');
+        }
+      } else {
+        if (audioCtx && masterGain) {
+          masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.35);
+        }
+        audioOn = false;
+        btn.classList.remove('active');
+        lbl.innerText = 'Som';
+      }
+    }
+
+    function updateWaterAudio(sceneIdx) {
+      if (!audioOn || !audioCtx || !lpFilter) return;
+      const freqs = { 0: 480, 1: 680, 2: 920, 3: 1180 };
+      lpFilter.frequency.setTargetAtTime(freqs[sceneIdx] || 560, audioCtx.currentTime, 0.9);
+    }
+
+    // =========================================================================
+    // 3B. CHUVA REALISTA EM CANVAS (2 CAMADAS + MICRO-RESPINGOS + INTENSIDADE)
+    // =========================================================================
+    const rainCanvas = document.getElementById('rainCanvas');
+    const rainCtx = rainCanvas ? rainCanvas.getContext('2d') : null;
+    let rainDrops = [];
+    let rainSplashes = [];
+    let rainActive = true;
+    let rainRafId = null;
+    let currentRainIntensity = 1.0;
+    let targetRainIntensity = 1.0;
+
+    function updateRainIntensity(sceneIdx) {
+      const levels = { 0: 1.0, 1: 0.88, 2: 0.62, 3: 0.48 };
+      targetRainIntensity = levels[sceneIdx] !== undefined ? levels[sceneIdx] : 0.8;
+    }
+
+    function createRainDrop(w, h, randomY) {
+      const near = Math.random() < 0.38;
+      return {
+        x: Math.random() * (w + 160) - 80,
+        y: randomY ? Math.random() * h : -Math.random() * 140,
+        len: near ? (18 + Math.random() * 14) : (10 + Math.random() * 8),
+        speed: near ? (10.5 + Math.random() * 5.0) : (5.2 + Math.random() * 3.0),
+        wind: near ? (1.4 + Math.random() * 0.55) : (0.75 + Math.random() * 0.35),
+        alpha: near ? (0.26 + Math.random() * 0.14) : (0.12 + Math.random() * 0.10),
+        width: near ? 1.15 : 0.7,
+        near: near
+      };
+    }
+
+    function resizeRainCanvas() {
+      if (!rainCanvas || !rainCtx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      rainCanvas.width = Math.floor(w * dpr);
+      rainCanvas.height = Math.floor(h * dpr);
+      rainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = w < 720 ? 110 : 175;
+      rainDrops = [];
+      for (let i = 0; i < count; i++) {
+        rainDrops.push(createRainDrop(w, h, true));
+      }
+    }
+
+    function drawRainFrame() {
+      if (!rainActive || !rainCtx) {
+        rainRafId = null;
+        return;
+      }
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      rainCtx.clearRect(0, 0, w, h);
+
+      // Transição suave de intensidade entre cenas
+      currentRainIntensity += (targetRainIntensity - currentRainIntensity) * 0.025;
+      const activeCount = Math.max(36, Math.floor(rainDrops.length * currentRainIntensity));
+
+      rainCtx.lineCap = 'round';
+      for (let i = 0; i < activeCount; i++) {
+        const d = rainDrops[i];
+        rainCtx.beginPath();
+        rainCtx.moveTo(d.x, d.y);
+        rainCtx.lineTo(d.x - d.wind * 1.45, d.y + d.len);
+        rainCtx.strokeStyle = d.near
+          ? `rgba(236, 234, 226, ${(d.alpha * (0.72 + 0.28 * currentRainIntensity)).toFixed(3)})`
+          : `rgba(210, 224, 214, ${(d.alpha * (0.72 + 0.28 * currentRainIntensity)).toFixed(3)})`;
+        rainCtx.lineWidth = d.width;
+        rainCtx.stroke();
+
+        d.x -= d.wind;
+        d.y += d.speed;
+
+        if (d.y > h + 20 || d.x < -80) {
+          // Micro-respingo ocasional e sutil na parte inferior
+          if (d.near && Math.random() < 0.16 * currentRainIntensity && rainSplashes.length < 22) {
+            rainSplashes.push({
+              x: d.x,
+              y: h - (6 + Math.random() * 48),
+              r: 1.2,
+              maxR: 6 + Math.random() * 6,
+              alpha: 0.22 * currentRainIntensity
+            });
+          }
+          rainDrops[i] = createRainDrop(w, h, false);
+        }
+      }
+
+      // Desenha micro-respingos/reflexos suaves de umidade
+      for (let i = rainSplashes.length - 1; i >= 0; i--) {
+        const s = rainSplashes[i];
+        rainCtx.beginPath();
+        rainCtx.ellipse(s.x, s.y, s.r, s.r * 0.35, 0, 0, Math.PI * 2);
+        rainCtx.strokeStyle = `rgba(220, 234, 224, ${s.alpha.toFixed(3)})`;
+        rainCtx.lineWidth = 0.7;
+        rainCtx.stroke();
+
+        s.r += 0.38;
+        s.alpha -= 0.008;
+        if (s.alpha <= 0 || s.r >= s.maxR) {
+          rainSplashes.splice(i, 1);
+        }
+      }
+
+      rainRafId = requestAnimationFrame(drawRainFrame);
+    }
+
+    function setRainState(on) {
+      rainActive = on;
+      const btn = document.getElementById('rainBtn');
+      document.body.classList.toggle('rain-off', !on);
+      if (btn) btn.classList.toggle('active', on);
+
+      if (on) {
+        if (!rainRafId) rainRafId = requestAnimationFrame(drawRainFrame);
+      } else if (rainRafId) {
+        cancelAnimationFrame(rainRafId);
+        rainRafId = null;
+      }
+    }
+
+    function toggleRain() {
+      setRainState(!rainActive);
+    }
+
+    window.addEventListener('resize', resizeRainCanvas);
+
+    // =========================================================================
+    // 4. CONTEMPLAR, DATA FORMATADA & TOAST
+    // =========================================================================
+    function enterContemplate() { document.body.classList.add('contemplating'); }
+    function exitContemplate() { document.body.classList.remove('contemplating'); }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function setTodayDate() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = now.getFullYear();
+      const el = document.getElementById('dateStamp');
+      if (el) el.innerText = `${dd}/${mm}/${yyyy}`;
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closePhotosModal();
+        exitContemplate();
+      }
+    });
+
+    window.onload = function () {
+      setTodayDate();
+      loadCustomPhotos();
+      resizeRainCanvas();
+      setRainState(true);
+    };
+  </script>
+</body>
+</html>
