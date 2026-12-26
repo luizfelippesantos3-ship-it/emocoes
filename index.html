@@ -3,28 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clareira. — Guia de Leitura Emocional &amp; Crenças Centrais</title>
+  <title>Clareira. — Guia Editorial de Lucidez</title>
+
+  <!-- Favicon botânico embutido (carrega imediatamente na aba) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230A1911'/%3E%3Cpath d='M16 4C11.5 4 7 8 7.5 14c0.5 5 4.5 9 8.5 11.5 4-2.5 8-6.5 8.5-11.5 0.5-6-4-10-8.5-10z' fill='%231B3F2F'/%3E%3Cpath d='M16 4.5c-2.5 1.5-5 5.5-4.5 10s4 8 4.5 9.5c0.5-1.5 4-5 4.5-9.5s-2-8.5-4.5-10z' fill='%23276648'/%3E%3Cpath d='M16 6c-1.2 1.5-2.5 4.5-2 8s2.5 6.5 2 7.5c-0.5-1 2-4 2-7.5s-1.2-6.5-2-8z' fill='%23388E63'/%3E%3Cpath d='M18.5 15.5c-0.3 0-1 0.5-1.3 1-0.4 0.7-0.4 1.5-0.1 2.2 0.3 0.6 0.9 1 1.6 1s1.3-0.5 1.6-1.1c0.4-0.7 0.3-1.6-0.2-2.1-0.4-0.5-1-1-1.6-1z' fill='%235CE1D2' opacity='0.9'/%3E%3Ccircle cx='18.2' cy='16.8' r='1.4' fill='%23FFFFFF' opacity='0.85'/%3E%3Ccircle cx='17.7' cy='16.2' r='0.4' fill='%23FFFFFF'/%3E%3Ccircle cx='11.5' cy='10.5' r='0.4' fill='%23D8B86A'/%3E%3Ccircle cx='20.5' cy='11.5' r='0.4' fill='%23D8B86A'/%3E%3C/svg%3E" />
   <link rel="alternate icon" type="image/png" href="favicon.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Sacramento&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Sacramento&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================================
        1. DESIGN TOKENS (ESTÉTICA BOTÂNICA EDITORIAL — ZERO BRANCO PURO)
        ========================================================================= */
     :root {
-      --bg-base: #070D08;
-      --panel-matte: rgba(12, 20, 14, 0.94);
-      --ink: #EAE4D7;
-      --ink-soft: #D6D0C2;
-      --ink-muted: #ABA79B;
+      --bg-base: #0B120D;
+      --panel-matte: rgba(11, 18, 13, 0.92);
+      --ink: #ECEAE2;
+      --ink-soft: #D6D3C8;
+      --ink-muted: #A7B3A8;
+      --ink-faint: rgba(236, 234, 226, 0.54);
       --accent-amber: #D8B86A;
-      --accent-amber-dim: rgba(216, 184, 106, 0.28);
-      --hairline: rgba(234, 228, 215, 0.16);
-      --hairline-strong: rgba(234, 228, 215, 0.30);
-      --text-shadow: 0 2px 16px rgba(3, 8, 5, 0.88), 0 1px 4px rgba(3, 8, 5, 0.78);
+      --accent-amber-dim: rgba(216, 184, 106, 0.34);
+      --hairline: rgba(236, 234, 226, 0.14);
+      --hairline-strong: rgba(236, 234, 226, 0.28);
+      --text-shadow: 0 2px 16px rgba(4, 9, 6, 0.88), 0 1px 4px rgba(4, 9, 6, 0.78);
     }
 
     *, *::before, *::after {
@@ -42,7 +46,7 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-base);
       color: var(--ink);
-      line-height: 1.68;
+      line-height: 1.72;
       min-height: 100vh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -57,7 +61,7 @@
     }
 
     /* =========================================================================
-       2. CENAS FOTOGRÁFICAS EM CROSSFADE, SCRIM & CANVAS DE CHUVA
+       2. CENAS FOTOGRÁFICAS EM CROSSFADE, SCRIM (~35% CENTRAL) & CHUVA
        ========================================================================= */
     .scenic-stage {
       position: fixed;
@@ -89,8 +93,8 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse at 50% 44%, rgba(6, 11, 7, 0.24) 0%, rgba(6, 11, 7, 0.58) 100%),
-        linear-gradient(180deg, rgba(6, 11, 7, 0.42) 0%, rgba(6, 11, 7, 0.14) 38%, rgba(6, 11, 7, 0.48) 100%);
+        radial-gradient(ellipse at 50% 45%, rgba(8, 14, 10, 0.34) 0%, rgba(7, 12, 9, 0.62) 100%),
+        linear-gradient(180deg, rgba(7, 12, 9, 0.48) 0%, rgba(7, 12, 9, 0.22) 38%, rgba(7, 12, 9, 0.52) 100%);
       transition: opacity 0.8s ease;
     }
 
@@ -136,7 +140,7 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
@@ -144,17 +148,18 @@
     }
 
     body.contemplating .contemplate-back {
-      opacity: 1;
+      opacity: 0.86;
       pointer-events: auto;
       transform: translateX(-50%) translateY(0);
     }
 
     .contemplate-back:hover {
+      opacity: 1;
       border-color: var(--accent-amber);
     }
 
     /* =========================================================================
-       4. CABEÇALHO MINIMALISTA & NAVEGAÇÃO EM PÍLULA
+       4. CABEÇALHO MINIMALISTA & MENU FIXO EM PÍLULA (6 ITENS)
        ========================================================================= */
     .site-header {
       position: fixed;
@@ -162,22 +167,18 @@
       left: 0;
       right: 0;
       z-index: 50;
-      padding: 18px 28px;
-      background: linear-gradient(180deg, rgba(7, 13, 8, 0.72) 0%, rgba(7, 13, 8, 0) 100%);
+      padding: 16px 24px;
+      background: linear-gradient(180deg, rgba(11, 18, 13, 0.82) 0%, rgba(11, 18, 13, 0) 100%);
       transition: opacity 0.5s ease;
     }
 
     .header-inner {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      display: flex;
       align-items: center;
-      gap: 12px;
-    }
-
-    .header-left {
-      justify-self: start;
+      justify-content: space-between;
+      gap: 14px;
     }
 
     .brand-mark {
@@ -186,31 +187,48 @@
       letter-spacing: -0.02em;
       color: var(--ink);
       text-shadow: var(--text-shadow);
+      flex-shrink: 0;
     }
 
     .accent-dot {
       color: var(--accent-amber);
     }
 
+    .nav-scroll-wrap {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      justify-content: center;
+    }
+
     .nav-pills {
-      justify-self: center;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       padding: 4px;
       border-radius: 999px;
-      background-color: rgba(10, 18, 12, 0.56);
+      background-color: rgba(11, 18, 13, 0.58);
       border: 1px solid var(--hairline);
+      max-width: 100%;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
     }
 
     .nav-pill {
       font-size: 10.5px;
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
-      color: var(--ink-muted);
-      padding: 6px 14px;
+      color: var(--ink-faint);
+      padding: 6px 12px;
       border-radius: 999px;
+      flex-shrink: 0;
       transition: color 0.25s ease, background-color 0.25s ease;
     }
 
@@ -219,31 +237,31 @@
     }
 
     .nav-pill.active {
-      background-color: rgba(234, 228, 215, 0.14);
+      background-color: rgba(236, 234, 226, 0.14);
       color: var(--ink);
     }
 
     .header-actions {
-      justify-self: end;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .util-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      height: 32px;
-      padding: 0 12px;
+      gap: 6px;
+      height: 30px;
+      padding: 0 11px;
       border-radius: 999px;
-      background-color: rgba(10, 18, 12, 0.52);
+      background-color: rgba(11, 18, 13, 0.52);
       border: 1px solid var(--hairline);
       font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 0.08em;
       color: var(--ink-soft);
-      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+      transition: border-color 0.25s ease, color 0.25s ease;
     }
 
     .util-btn:hover {
@@ -252,7 +270,7 @@
     }
 
     .util-btn.active {
-      border-color: rgba(216, 184, 106, 0.45);
+      border-color: rgba(216, 184, 106, 0.48);
       color: var(--ink);
     }
 
@@ -260,7 +278,7 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background-color: rgba(234, 228, 215, 0.3);
+      background-color: rgba(236, 234, 226, 0.28);
       transition: background-color 0.25s ease, box-shadow 0.25s ease;
     }
 
@@ -274,13 +292,13 @@
        ========================================================================= */
     .corner-meta {
       position: fixed;
-      bottom: 18px;
+      bottom: 16px;
       z-index: 40;
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--ink-muted);
+      color: var(--ink-faint);
       text-shadow: var(--text-shadow);
       pointer-events: none;
       display: inline-flex;
@@ -289,17 +307,11 @@
       transition: opacity 0.5s ease;
     }
 
-    .corner-bl { left: 26px; }
-    .corner-br { right: 26px; }
+    .corner-bl { left: 24px; }
+    .corner-br { right: 24px; }
 
-    .meta-sep {
-      opacity: 0.4;
-    }
-
-    .orient-badge {
-      color: var(--accent-amber);
-      opacity: 0.90;
-    }
+    .meta-sep { opacity: 0.4; }
+    .orient-badge { color: var(--accent-amber); opacity: 0.9; }
 
     /* =========================================================================
        6. VIEWS, CAPA INICIAL & TIPOGRAFIA EDITORIAL SOLTA
@@ -316,7 +328,7 @@
 
     .page-view.active {
       display: block;
-      animation: viewFadeIn 0.55s ease;
+      animation: viewFadeIn 0.5s ease;
     }
 
     @keyframes viewFadeIn {
@@ -326,9 +338,9 @@
 
     .cover-wrap {
       min-height: 100vh;
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 120px 28px 96px;
+      padding: 118px 28px 92px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -336,8 +348,8 @@
 
     .script-label {
       font-family: 'Sacramento', cursive;
-      font-size: clamp(30px, 4.5vw, 42px);
-      line-height: 1.1;
+      font-size: clamp(32px, 4.6vw, 44px);
+      line-height: 1.05;
       color: var(--accent-amber);
       text-shadow: var(--text-shadow);
       margin-bottom: -6px;
@@ -346,9 +358,9 @@
 
     .cover-title,
     .page-title {
-      font-size: clamp(46px, 8vw, 76px);
+      font-size: clamp(44px, 7.6vw, 72px);
       font-weight: 800;
-      line-height: 1.02;
+      line-height: 1.04;
       letter-spacing: -0.035em;
       color: var(--ink);
       text-shadow: var(--text-shadow);
@@ -359,15 +371,15 @@
       height: 1.5px;
       background-color: var(--accent-amber);
       margin: 22px 0 24px;
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
     .cover-lead {
-      font-size: clamp(15.5px, 2vw, 17.5px);
+      font-size: clamp(15.5px, 2vw, 17px);
       color: var(--ink-soft);
-      max-width: 520px;
+      max-width: 580px;
       text-shadow: var(--text-shadow);
-      margin-bottom: 40px;
+      margin-bottom: 36px;
     }
 
     .paths-list {
@@ -378,11 +390,11 @@
 
     .path-item {
       display: grid;
-      grid-template-columns: 36px 1fr 24px;
+      grid-template-columns: 36px 1fr 22px;
       align-items: center;
       gap: 16px;
       text-align: left;
-      padding: 22px 4px;
+      padding: 18px 4px;
       border-bottom: 1px solid var(--hairline);
       transition: border-color 0.25s ease, transform 0.25s ease;
     }
@@ -401,7 +413,7 @@
 
     .path-title {
       display: block;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--ink);
@@ -412,12 +424,12 @@
       display: block;
       font-size: 13.5px;
       color: var(--ink-muted);
-      margin-top: 4px;
+      margin-top: 3px;
       text-shadow: var(--text-shadow);
     }
 
     .path-arrow {
-      font-size: 18px;
+      font-size: 17px;
       color: var(--accent-amber);
       justify-self: end;
       transition: transform 0.25s ease;
@@ -428,16 +440,20 @@
     }
 
     /* =========================================================================
-       7. COLUNA DE LEITURA, ETAPAS & NÚMEROS FANTASMA
+       7. COLUNA DE LEITURA, ETAPAS, NÚMEROS FANTASMA & PERGUNTAS (1 POR ITEM)
        ========================================================================= */
     .reading-col {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 132px 28px 140px;
+      padding: 132px 28px 138px;
+    }
+
+    .reading-col.wide-able {
+      max-width: 720px;
     }
 
     .page-header {
-      margin-bottom: 92px;
+      margin-bottom: 84px;
     }
 
     .prose-p {
@@ -453,7 +469,7 @@
 
     .stage-block {
       position: relative;
-      margin-bottom: 104px;
+      margin-bottom: 94px;
       padding-top: 22px;
     }
 
@@ -461,11 +477,11 @@
       position: absolute;
       top: -18px;
       left: -10px;
-      font-size: clamp(78px, 13vw, 118px);
+      font-size: clamp(76px, 12vw, 114px);
       font-weight: 800;
       line-height: 1;
       letter-spacing: -0.04em;
-      color: rgba(234, 228, 215, 0.10);
+      color: rgba(236, 234, 226, 0.10);
       user-select: none;
       pointer-events: none;
     }
@@ -476,9 +492,9 @@
     }
 
     .stage-title {
-      font-size: clamp(23px, 3.6vw, 30px);
+      font-size: clamp(22px, 3.4vw, 29px);
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.22;
       letter-spacing: -0.025em;
       color: var(--ink);
       text-shadow: var(--text-shadow);
@@ -492,94 +508,202 @@
       margin-bottom: 24px;
     }
 
+    /* Lista de perguntas: rigorosamente 1 pergunta por <li> */
     .q-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
       padding-left: 16px;
       border-left: 1.5px solid var(--accent-amber-dim);
     }
 
     .q-item {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .q-main {
       font-size: 16px;
       font-weight: 600;
-      line-height: 1.55;
+      line-height: 1.58;
       color: var(--ink);
       text-shadow: var(--text-shadow);
     }
 
-    .q-main em {
-      font-style: italic;
-      color: var(--accent-amber);
-      font-weight: 500;
+    .q-item.highlight-q {
+      font-size: 17.5px;
     }
 
     .q-ex {
-      font-size: 13.5px;
-      line-height: 1.55;
+      font-weight: 400;
       color: var(--ink-muted);
-      text-shadow: var(--text-shadow);
+      font-size: 14.5px;
     }
 
     .stage-note {
       margin-top: 22px;
-      font-size: 14px;
-      font-style: italic;
-      color: var(--accent-amber);
-      opacity: 0.94;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-soft);
       text-shadow: var(--text-shadow);
     }
 
-    /* =========================================================================
-       8. TABELA DE SINAIS & FECHAMENTO
-       ========================================================================= */
-    .signals-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 8px 0 28px;
+    .ex-label {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      margin-right: 8px;
+    }
+
+    /* Lista conceitual limpa com divisores finos */
+    .concept-list {
+      list-style: none;
+      margin: 0 0 26px;
       border-top: 1px solid var(--hairline);
     }
 
-    .signals-table th {
+    .concept-list li {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 14.8px;
+      color: var(--ink-soft);
+      text-shadow: var(--text-shadow);
+    }
+
+    .concept-term {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Fluxo vertical da Seta Descendente */
+    .descent-flow {
+      margin-top: 8px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .descent-step {
+      font-size: 15px;
+      line-height: 1.58;
+      color: var(--ink-soft);
+      text-shadow: var(--text-shadow);
+    }
+
+    .descent-step strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .descent-q {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent-amber);
+      text-shadow: var(--text-shadow);
+      padding-left: 2px;
+    }
+
+    /* =========================================================================
+       8. TABELAS EDITORIAIS LIMPAS (ZERO CAIXAS / ZERO VIDRO FOSCO)
+       ========================================================================= */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 24px 0 12px;
+    }
+
+    .editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .editorial-table th {
       text-align: left;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--ink-muted);
-      padding: 12px 12px 10px 0;
-      border-bottom: 1px solid var(--hairline);
+      color: var(--accent-amber);
+      padding: 13px 14px 11px 0;
+      border-bottom: 1px solid var(--hairline-strong);
+      vertical-align: bottom;
     }
 
-    .signals-table td {
-      font-size: 14.5px;
-      padding: 13px 12px 13px 0;
+    .editorial-table td {
+      font-size: 13.8px;
+      line-height: 1.58;
+      padding: 15px 14px 15px 0;
       border-bottom: 1px solid var(--hairline);
       color: var(--ink-soft);
       text-shadow: var(--text-shadow);
       vertical-align: top;
     }
 
+    .editorial-table td:last-child,
+    .editorial-table th:last-child {
+      padding-right: 0;
+    }
+
+    /* Tabela de Sinais (2 colunas) */
     .signals-table td:first-child {
-      width: 34%;
+      width: 30%;
       font-weight: 700;
       color: var(--ink);
     }
 
+    /* Tabela da Análise Funcional (5 colunas — expandida sutilmente em telas largas) */
+    .func-table-section {
+      margin: 24px 0 88px;
+      padding-top: 28px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .func-table-wide {
+      width: 100%;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 1024px) {
+      .func-table-wide {
+        width: calc(100% + 220px);
+        margin-left: -110px;
+      }
+    }
+
+    .func-table td {
+      width: 20%;
+    }
+
+    .func-table .ex-tag {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      margin-bottom: 6px;
+    }
+
+    .func-table strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       9. FECHAMENTO & NAVEGAÇÃO SEQUENCIAL
+       ========================================================================= */
     .closing-section {
       padding-top: 28px;
       border-top: 1px solid var(--hairline);
     }
 
     .closing-title {
-      font-size: clamp(22px, 3.4vw, 28px);
+      font-size: clamp(21px, 3.2vw, 26px);
       font-weight: 800;
       line-height: 1.25;
       letter-spacing: -0.025em;
@@ -588,19 +712,20 @@
     }
 
     .closing-nav {
-      margin-top: 38px;
+      margin-top: 34px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 16px;
       padding-top: 20px;
       border-top: 1px solid var(--hairline);
     }
 
     .subtle-link {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--accent-amber);
       padding: 6px 0;
@@ -608,82 +733,63 @@
     }
 
     .subtle-link:hover {
-      opacity: 0.8;
+      opacity: 0.82;
       transform: translateX(2px);
     }
 
     /* =========================================================================
-       9. TOAST DISCRETO (NOTIFICAÇÕES DE ÁUDIO / DIAGNÓSTICO)
+       10. RESPONSIVIDADE MOBILE (360px+) & TABLET
        ========================================================================= */
-    .toast {
-      position: fixed;
-      bottom: 46px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 120;
-      background-color: var(--panel-matte);
-      border: 1px solid var(--hairline-strong);
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 10px 18px;
-      border-radius: 999px;
-      text-align: center;
-      max-width: calc(100vw - 32px);
-      display: none;
-    }
-
-    .toast.show {
-      display: block;
-    }
-
-    /* =========================================================================
-       10. RESPONSIVIDADE MOBILE (360px+) & DESKTOP (1440px+)
-       ========================================================================= */
-    @media (max-width: 760px) {
-      .site-header {
-        padding: 14px 14px;
-      }
-
-      .header-inner {
-        grid-template-columns: 1fr auto;
-        row-gap: 10px;
-      }
-
-      .header-left {
+    @media (max-width: 860px) {
+      .brand-mark {
         display: none;
       }
 
+      .site-header {
+        padding: 12px 14px;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .nav-scroll-wrap {
+        justify-content: flex-start;
+      }
+
       .nav-pills {
-        justify-self: start;
-        gap: 2px;
+        width: 100%;
+        justify-content: flex-start;
       }
 
       .nav-pill {
         font-size: 10px;
-        letter-spacing: 0.13em;
-        padding: 5px 10px;
+        letter-spacing: 0.1em;
+        padding: 6px 11px;
+      }
+
+      .header-actions {
+        justify-content: flex-end;
       }
 
       .util-btn {
-        height: 30px;
-        padding: 0 9px;
-      }
-
-      .util-btn .btn-lbl {
-        display: none;
+        height: 28px;
+        padding: 0 10px;
+        font-size: 10px;
       }
 
       .cover-wrap {
-        padding: 96px 22px 88px;
+        padding: 122px 22px 84px;
       }
 
       .reading-col {
-        padding: 104px 22px 124px;
+        padding: 126px 22px 118px;
       }
 
       .stage-block {
-        margin-bottom: 88px;
+        margin-bottom: 80px;
       }
 
       .ghost-num {
@@ -691,28 +797,49 @@
         left: -4px;
       }
 
-      .signals-table, .signals-table tbody, .signals-table tr, .signals-table td {
+      /* Tabelas empilhadas de forma super legível no celular */
+      .editorial-table,
+      .editorial-table tbody,
+      .editorial-table tr,
+      .editorial-table td {
         display: block;
         width: 100%;
       }
 
-      .signals-table thead {
+      .editorial-table thead {
         display: none;
       }
 
-      .signals-table tr {
-        padding: 12px 0;
-        border-bottom: 1px solid var(--hairline);
+      .editorial-table tr {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--hairline-strong);
       }
 
-      .signals-table td {
+      .editorial-table td {
         border-bottom: none;
-        padding: 2px 0;
+        padding: 4px 0;
+        width: 100% !important;
       }
 
       .signals-table td:first-child {
-        width: 100%;
         color: var(--accent-amber);
+        margin-bottom: 2px;
+      }
+
+      .func-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        margin-top: 6px;
+        margin-bottom: 2px;
+      }
+
+      .func-table td:first-child::before {
+        margin-top: 0;
       }
 
       .corner-meta {
@@ -729,7 +856,7 @@
 <body data-scene="0">
 
   <!-- ======================================================================= -->
-  <!-- 4 CENAS FOTOGRÁFICAS DUAL-ORIENTATION EM CROSSFADE (1.4s) -->
+  <!-- 4 CENAS FOTOGRÁFICAS DUAL-ORIENTATION EM CROSSFADE -->
   <!-- ======================================================================= -->
   <div class="scenic-stage" aria-hidden="true">
     <div id="scene-0" class="scene-layer active"></div>
@@ -738,10 +865,10 @@
     <div id="scene-3" class="scene-layer"></div>
   </div>
 
-  <!-- Scrim suave escuro para leitura confortável sem esconder a floresta -->
+  <!-- Scrim equilibrado (~35% central) para legibilidade sem esconder a floresta -->
   <div class="scenic-scrim" aria-hidden="true"></div>
 
-  <!-- Chuva animada realista em 2 camadas (ativa desde o 1º frame) -->
+  <!-- Chuva animada em 2 camadas (ativa desde o 1º frame) -->
   <canvas id="rainCanvas" aria-hidden="true"></canvas>
 
   <!-- ======================================================================= -->
@@ -754,81 +881,107 @@
   </div>
 
   <div class="corner-meta corner-br">
-    <span id="scrollProgressMeta">clareira · guia pbe</span>
+    <span id="scrollProgressMeta">clareira · guia editorial</span>
   </div>
 
   <!-- Botão discreto para sair do Modo Contemplar -->
   <button type="button" class="contemplate-back" onclick="exitContemplate()">
-    Voltar à leitura
+    Voltar
   </button>
 
   <!-- ======================================================================= -->
-  <!-- CABEÇALHO: NAVEGAÇÃO EM PÍLULA + UTILITÁRIOS DISCRETOS -->
+  <!-- CABEÇALHO FIXO: MENU EM PÍLULA (6 ITENS) + CONTROLES AMBIENTAIS -->
   <!-- ======================================================================= -->
   <header class="site-header">
     <div class="header-inner">
-      <div class="header-left">
-        <span class="brand-mark">Clareira<span class="accent-dot">.</span></span>
-      </div>
+      <span class="brand-mark">Clareira<span class="accent-dot">.</span></span>
 
-      <nav class="nav-pills" aria-label="Navegação principal">
-        <button type="button" class="nav-pill active" data-tab="inicio" onclick="switchPage('inicio')">Início</button>
-        <button type="button" class="nav-pill" data-tab="emocoes" onclick="switchPage('emocoes')">Emoções</button>
-        <button type="button" class="nav-pill" data-tab="crencas" onclick="switchPage('crencas')">Crenças</button>
-      </nav>
+      <div class="nav-scroll-wrap">
+        <nav class="nav-pills" aria-label="Navegação principal">
+          <button type="button" class="nav-pill active" data-tab="inicio" onclick="switchPage('inicio')">Início</button>
+          <button type="button" class="nav-pill" data-tab="agora" onclick="switchPage('agora')">01 · O Agora</button>
+          <button type="button" class="nav-pill" data-tab="funcional" onclick="switchPage('funcional')">02 · Funcional</button>
+          <button type="button" class="nav-pill" data-tab="seta" onclick="switchPage('seta')">03 · Seta</button>
+          <button type="button" class="nav-pill" data-tab="crenca" onclick="switchPage('crenca')">04 · Crença</button>
+          <button type="button" class="nav-pill" data-tab="dialogo" onclick="switchPage('dialogo')">05 · Diálogo</button>
+        </nav>
+      </div>
 
       <div class="header-actions">
         <button type="button" id="rainBtn" class="util-btn active" onclick="toggleRain()" title="Pausar ou retomar chuva">
           <span class="status-dot" aria-hidden="true"></span>
-          <span class="btn-lbl">Chuva</span>
+          <span>Chuva</span>
         </button>
 
-        <button type="button" id="audioBtn" class="util-btn" onclick="toggleWaterAudio()" title="Som ambiente de água">
+        <button type="button" id="audioBtn" class="util-btn" onclick="toggleWaterAudio()" title="Som ambiente da água">
           <span class="status-dot" aria-hidden="true"></span>
-          <span class="btn-lbl" id="audioLbl">Som da água</span>
+          <span>Som da água</span>
         </button>
 
-        <button type="button" class="util-btn" onclick="enterContemplate()" title="Contemplar fotografia em tela cheia">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-          <span class="btn-lbl">Contemplar</span>
+        <button type="button" class="util-btn" onclick="enterContemplate()" title="Contemplar a floresta">
+          <span>Contemplar</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- ======================================================================= -->
-  <!-- CONTEÚDO EDITORIAL (3 VIEWS PURAMENTE DE LEITURA) -->
+  <!-- CONTEÚDO EDITORIAL (CAPA + 5 GUIAS EM ORDEM SEQUENCIAL) -->
   <!-- ======================================================================= -->
   <main>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 1: INÍCIO (CAPA) -->
+    <!-- PAGE 0: INÍCIO (CAPA) -->
     <!-- ===================================================================== -->
     <section id="page-inicio" class="page-view active">
       <div class="cover-wrap">
-        <span class="script-label">guia de travessia</span>
+        <span class="script-label">guia de lucidez</span>
         <h1 class="cover-title">Clareira<span class="accent-dot">.</span></h1>
         <div class="short-rule" aria-hidden="true"></div>
-        <p class="cover-lead">Um guia silencioso para atravessar emoções intensas e desmontar crenças centrais sem brigar com o que você sente.</p>
+        <p class="cover-lead">Um percurso em cinco etapas para pausar no momento presente, enxergar como o padrão funciona, descer até a raiz do que pesa e responder com consciência.</p>
 
         <div class="paths-list">
-          <button type="button" class="path-item" onclick="switchPage('emocoes')">
+          <button type="button" class="path-item" onclick="switchPage('agora')">
             <span class="path-num">01</span>
             <div>
-              <span class="path-title">Diálogo Emocional<span class="accent-dot">.</span></span>
-              <span class="path-desc">6 etapas para escutar, calibrar e responder a qualquer emoção intensa.</span>
+              <span class="path-title">O Agora<span class="accent-dot">.</span></span>
+              <span class="path-desc">Mapear o que você sente, a situação concreta e os pensamentos do momento.</span>
             </div>
             <span class="path-arrow" aria-hidden="true">→</span>
           </button>
 
-          <button type="button" class="path-item" onclick="switchPage('crencas')">
+          <button type="button" class="path-item" onclick="switchPage('funcional')">
             <span class="path-num">02</span>
             <div>
+              <span class="path-title">Análise Funcional<span class="accent-dot">.</span></span>
+              <span class="path-desc">Entender o que veio antes, o que você fez, o que mantém o hábito e os efeitos.</span>
+            </div>
+            <span class="path-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="path-item" onclick="switchPage('seta')">
+            <span class="path-num">03</span>
+            <div>
+              <span class="path-title">Seta Descendente<span class="accent-dot">.</span></span>
+              <span class="path-desc">Descer do pensamento de superfície até a crença central.</span>
+            </div>
+            <span class="path-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="path-item" onclick="switchPage('crenca')">
+            <span class="path-num">04</span>
+            <div>
               <span class="path-title">Crença Central<span class="accent-dot">.</span></span>
-              <span class="path-desc">5 ângulos para desmontar rótulos absolutos quando o questionamento comum trava.</span>
+              <span class="path-desc">Desmontar a estrutura rígida da crença por novos ângulos.</span>
+            </div>
+            <span class="path-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="path-item" onclick="switchPage('dialogo')">
+            <span class="path-num">05</span>
+            <div>
+              <span class="path-title">Diálogo Emocional<span class="accent-dot">.</span></span>
+              <span class="path-desc">Parar a briga secundária, ler o sinal da emoção e responder à necessidade real.</span>
             </div>
             <span class="path-arrow" aria-hidden="true">→</span>
           </button>
@@ -837,183 +990,71 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 2: EMOÇÕES (DIÁLOGO EMOCIONAL — 6 ETAPAS) -->
+    <!-- PAGE 1: 01 · O AGORA -->
     <!-- ===================================================================== -->
-    <article id="page-emocoes" class="page-view">
+    <article id="page-agora" class="page-view">
       <div class="reading-col">
 
         <header class="page-header" data-scene-trigger="0">
-          <span class="script-label">atravessar o que se sente</span>
-          <h1 class="page-title">Emoções<span class="accent-dot">.</span></h1>
+          <span class="script-label">ponto de partida</span>
+          <h1 class="page-title">O Agora<span class="accent-dot">.</span></h1>
           <div class="short-rule" aria-hidden="true"></div>
-          <p class="prose-p">Uma emoção não se dissolve quando você tenta vencê-la no argumento; ela se movimenta quando você para a briga secundária, entende o que ela está sinalizando, separa o impulso da necessidade real e responde a essa necessidade.</p>
+          <p class="prose-p">Antes de analisar ou questionar qualquer coisa, pare por um instante e mapeie o que está acontecendo agora, sem tentar corrigir nem julgar.</p>
         </header>
 
-        <!-- ETAPA 01 (Cena 0 — Mata chuvosa) -->
+        <!-- ETAPA 01 -->
         <section class="stage-block" data-scene-trigger="0">
           <span class="ghost-num" aria-hidden="true">01</span>
           <div class="stage-content">
-            <h2 class="stage-title">Desligar a briga contra a emoção</h2>
-            <p class="stage-desc">Antes de lidar com a emoção em si, desative o conflito que surge por estar sentindo aquilo.</p>
+            <h2 class="stage-title">O que estou sentindo</h2>
+            <p class="stage-desc">Dê um nome simples ao que está presente no corpo e no peito neste momento.</p>
             <ul class="q-list">
               <li class="q-item">
-                <span class="q-main">O que eu estou sentindo <em>sobre</em> estar sentindo isso agora?</span>
-                <span class="q-ex">Ex.: raiva de mim por estar triste, vergonha por estar com medo, impaciência por estar ansioso.</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">Estou sofrendo pela emoção original ou pela ideia de que “eu não deveria estar sentindo isso”?</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">Se eu suspender por alguns minutos o julgamento e a tentativa de expulsar o que sinto, o que resta de fato aqui?</span>
+                O que eu estou sentindo agora?
+                <span class="q-ex">(Ex.: aperto no peito, tristeza, irritação, medo, vergonha, cansaço.)</span>
               </li>
             </ul>
           </div>
         </section>
 
-        <!-- ETAPA 02 (Cena 0 — Mata chuvosa) -->
-        <section class="stage-block" data-scene-trigger="0">
+        <!-- ETAPA 02 -->
+        <section class="stage-block" data-scene-trigger="1">
           <span class="ghost-num" aria-hidden="true">02</span>
           <div class="stage-content">
-            <h2 class="stage-title">Chegar na emoção de baixo</h2>
-            <p class="stage-desc">A emoção mais barulhenta na superfície muitas vezes é apenas reação ou armadura para uma emoção mais simples por baixo.</p>
+            <h2 class="stage-title">A situação e o contexto</h2>
+            <p class="stage-desc">Descreva o fato concreto como uma câmera filmaria, separando o que aconteceu da interpretação.</p>
             <ul class="q-list">
               <li class="q-item">
-                <span class="q-main">Qual é a reação mais evidente na superfície agora?</span>
-                <span class="q-ex">Ex.: irritação, agitação, travamento, peso difuso, apatia.</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">Se eu abaixar o volume dessa camada de cima, que emoção mais direta e crua está logo abaixo dela?</span>
-                <span class="q-ex">Ex.: medo, tristeza, mágoa, vergonha, frustração, cansaço.</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">Se essa emoção de baixo pudesse resumir o que sente em uma única frase curta e sem filtro, qual seria a frase?</span>
+                Qual a situação?
+                <span class="q-ex">(Ex.: recebi uma mensagem seca, adiei uma entrega importante, ouvi um comentário numa reunião.)</span>
               </li>
             </ul>
           </div>
         </section>
 
-        <!-- ETAPA 03 (Cena 1 — Riacho dourado) -->
-        <section class="stage-block" data-scene-trigger="1">
+        <!-- ETAPA 03 -->
+        <section class="stage-block" data-scene-trigger="3">
           <span class="ghost-num" aria-hidden="true">03</span>
           <div class="stage-content">
-            <h2 class="stage-title">Ler o sinal</h2>
-            <p class="stage-desc">Emoções não são falhas aleatórias; elas funcionam como sensores ligados aos seus valores e limites.</p>
-
-            <table class="signals-table">
-              <thead>
-                <tr>
-                  <th>Emoção</th>
-                  <th>O que costuma estar sinalizando</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Medo / Ansiedade</td>
-                  <td>Algo importante parece ameaçado ou incerto demais</td>
-                </tr>
-                <tr>
-                  <td>Raiva / Irritação</td>
-                  <td>Um limite, direito ou valor pessoal foi violado ou bloqueado</td>
-                </tr>
-                <tr>
-                  <td>Tristeza</td>
-                  <td>Houve uma perda, falta ou frustração de algo que importa</td>
-                </tr>
-                <tr>
-                  <td>Vergonha</td>
-                  <td>Sensação de exposição, defeito ou risco de rejeição</td>
-                </tr>
-                <tr>
-                  <td>Culpa</td>
-                  <td>Percepção de que uma ação sua feriu um valor próprio ou outra pessoa</td>
-                </tr>
-              </tbody>
-            </table>
-
+            <h2 class="stage-title">Pensamentos e imagens mentais</h2>
+            <p class="stage-desc">Observe o que a mente começou a contar ou projetar a partir desse momento.</p>
             <ul class="q-list">
               <li class="q-item">
-                <span class="q-main">O que exatamente essa emoção está tentando proteger, avisar ou lamentar?</span>
+                Quais pensamentos vieram?
+                <span class="q-ex">(Ex.: “eu nunca consigo”, “vão perceber que eu não dou conta”, “isso vai dar errado”.)</span>
               </li>
               <li class="q-item">
-                <span class="q-main">O que há de importante para mim em jogo nessa situação — por que isso mexe comigo nesse nível?</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">Olhando para o contexto, qual parte dessa emoção faz sentido legítimo?</span>
+                Quais imagens mentais vieram?
+                <span class="q-ex">(Ex.: me ver travando na frente dos outros, imaginar alguém se afastando, rever uma cena antiga.)</span>
               </li>
             </ul>
           </div>
         </section>
 
-        <!-- ETAPA 04 (Cena 2 — Rio da clareira) -->
-        <section class="stage-block" data-scene-trigger="2">
-          <span class="ghost-num" aria-hidden="true">04</span>
-          <div class="stage-content">
-            <h2 class="stage-title">Calibrar o tamanho sem invalidar a dor</h2>
-            <p class="stage-desc">Separar o que pertence ao fato presente do que está sendo amplificado pela mente ou pelo passado.</p>
-            <ul class="q-list">
-              <li class="q-item">
-                <span class="q-main">A intensidade disso é toda sobre o que aconteceu agora, ou está carregando peso acumulado de outras situações antigas?</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">Estou reagindo a um fato que já ocorreu ou a uma previsão e leitura de mente que tratei como certeza?</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">O que aqui é realidade que merece respeito, e o que é exagero ou suposição que eu posso soltar?</span>
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <!-- ETAPA 05 (Cena 2 — Rio da clareira) -->
-        <section class="stage-block" data-scene-trigger="2">
-          <span class="ghost-num" aria-hidden="true">05</span>
-          <div class="stage-content">
-            <h2 class="stage-title">Separar o impulso da necessidade real</h2>
-            <p class="stage-desc">Toda emoção traz um impulso automático de curto prazo, mas esconde uma necessidade legítima logo atrás dele.</p>
-            <ul class="q-list">
-              <li class="q-item">
-                <span class="q-main">O que essa emoção está me puxando impulsivamente para fazer agora?</span>
-                <span class="q-ex">Ex.: fugir, atacar, me punir, me fechar, buscar distração imediata.</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">Se eu obedecer a esse impulso, ele resolve o que está doendo ou só piora o cenário depois?</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">Olhando além do impulso, do que essa emoção precisa de verdade para se acalmar?</span>
-                <span class="q-ex">Ex.: estabelecer um limite, lamentar uma perda, me preparar para um risco real, reparar um erro sem me destruir, descansar, ter clareza.</span>
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <!-- ETAPA 06 (Cena 3 — Cachoeira) -->
-        <section class="stage-block" data-scene-trigger="3">
-          <span class="ghost-num" aria-hidden="true">06</span>
-          <div class="stage-content">
-            <h2 class="stage-title">Dar uma resposta coerente à emoção</h2>
-            <p class="stage-desc">Uma emoção baixa de volume quando percebe que foi escutada e encaminhada.</p>
-            <ul class="q-list">
-              <li class="q-item">
-                <span class="q-main">Essa necessidade pede uma ação no mundo externo <em>(conversar, decidir, ajustar, colocar limite)</em> ou um movimento interno <em>(aceitar algo fora do meu controle, baixar a cobrança, respeitar o cansaço, me tratar com firmeza sem crueldade)</em>?</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">Que postura interna ajuda a atravessar isso sem ser engolido nem me atacar?</span>
-                <span class="q-ex">Ex.: firmeza diante da vergonha ou autocrítica; gentileza diante da tristeza; lucidez diante do medo; clareza diante da raiva.</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">Qual é um gesto pequeno e honesto que eu posso fazer agora que honra essa necessidade real?</span>
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <!-- FECHAMENTO (Cena 3 — Cachoeira) -->
         <footer class="closing-section" data-scene-trigger="3">
-          <div class="short-rule" aria-hidden="true"></div>
-          <p class="prose-p">Com o tempo, usar esse mesmo mapa em emoções diferentes constrói o recurso que faltava: você deixa de ver uma emoção forte como um bloco impenetrável e passa a saber abrir, ler e responder a ela por conta própria.</p>
           <div class="closing-nav">
             <button type="button" class="subtle-link" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Voltar ao topo</button>
-            <button type="button" class="subtle-link" onclick="switchPage('crencas')">Questionar uma Crença Central →</button>
+            <button type="button" class="subtle-link" onclick="switchPage('funcional')">Seguir para 02 · Análise Funcional →</button>
           </div>
         </footer>
 
@@ -1021,125 +1062,552 @@
     </article>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 3: CRENÇAS (QUESTIONAMENTO DA CRENÇA CENTRAL) -->
+    <!-- PAGE 2: 02 · ANÁLISE FUNCIONAL (LINGUAGEM SIMPLES + TABELA VISUAL) -->
     <!-- ===================================================================== -->
-    <article id="page-crencas" class="page-view">
+    <article id="page-funcional" class="page-view">
+      <div class="reading-col">
+
+        <header class="page-header" data-scene-trigger="0">
+          <span class="script-label">entender o padrão</span>
+          <h1 class="page-title">Análise Funcional<span class="accent-dot">.</span></h1>
+          <div class="short-rule" aria-hidden="true"></div>
+          <p class="prose-p">Em vez de perguntar apenas “por que eu sou assim?”, a análise funcional olha para o comportamento em movimento: o que veio antes, o que você fez, o que aconteceu logo depois e o que faz esse padrão continuar se repetindo.</p>
+        </header>
+
+        <!-- ETAPA 01 -->
+        <section class="stage-block" data-scene-trigger="0">
+          <span class="ghost-num" aria-hidden="true">01</span>
+          <div class="stage-content">
+            <h2 class="stage-title">A resposta (o que você fez)</h2>
+            <p class="stage-desc">O comportamento em si — tanto o que aparece por fora (ações, falas, gestos) quanto o que acontece por dentro (pensar demais, se calar, travar).</p>
+            <ul class="q-list">
+              <li class="q-item">
+                O que exatamente eu fiz ou deixei de fazer nessa situação?
+                <span class="q-ex">(Ex.: fechei a aba e fui mexer no celular, respondi no impulso, fiquei quieto e me isolei.)</span>
+              </li>
+              <li class="q-item">
+                O que aconteceu por dentro enquanto eu agia assim?
+                <span class="q-ex">(Ex.: tensão no corpo, mente acelerada, vontade forte de sair dali.)</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ETAPA 02 -->
+        <section class="stage-block" data-scene-trigger="1">
+          <span class="ghost-num" aria-hidden="true">02</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Antes (o gatilho e o contexto)</h2>
+            <p class="stage-desc">Tudo o que aconteceu imediatamente antes e o estado em que você já estava — cansaço, pressão, lembranças ou sinais do ambiente que prepararam o terreno.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                O que aconteceu imediatamente antes de eu reagir assim?
+                <span class="q-ex">(Ex.: abri o arquivo em branco, recebi uma cobrança, vi alguém me olhar diferente.)</span>
+              </li>
+              <li class="q-item">
+                Como eu já estava antes disso acontecer?
+                <span class="q-ex">(Ex.: dormi mal, estava acumulado de tarefas, já vinha me cobrando demais.)</span>
+              </li>
+              <li class="q-item">
+                Esse tipo de situação costuma acionar essa mesma reação em mim?
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ETAPA 03 -->
+        <section class="stage-block" data-scene-trigger="1">
+          <span class="ghost-num" aria-hidden="true">03</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Depois (o que aconteceu logo em seguida)</h2>
+            <p class="stage-desc">A mudança imediata que veio depois da sua ação — tanto no ambiente quanto dentro de você.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                O que mudou nos segundos ou minutos logo depois que eu fiz isso?
+                <span class="q-ex">(Ex.: a tensão baixou na hora, a conversa acabou, evitei o desconforto, consegui atenção ou paz temporária.)</span>
+              </li>
+              <li class="q-item">
+                O que eu ganhei ou de que incômodo eu me livrei naquele instante?
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ETAPA 04 -->
+        <section class="stage-block" data-scene-trigger="2">
+          <span class="ghost-num" aria-hidden="true">04</span>
+          <div class="stage-content">
+            <h2 class="stage-title">O que mantém o padrão (o processo)</h2>
+            <p class="stage-desc">Todo comportamento que se repete funciona para alguma coisa no curto prazo — geralmente traz um alívio rápido, evita um mal-estar ou entrega algum ganho imediato.</p>
+
+            <ul class="concept-list">
+              <li><span class="concept-term">Alívio imediato:</span> fazer algo que tira uma pressão, ansiedade ou desconforto na hora (por isso o cérebro aprende a repetir).</li>
+              <li><span class="concept-term">Ganho rápido:</span> fazer algo que traz distração, aprovação, controle ou sensação boa no instante seguinte.</li>
+              <li><span class="concept-term">Proteção contra risco:</span> recuar, calar ou adiar para não correr o risco de errar, ser criticado ou se frustrar.</li>
+              <li><span class="concept-term">Trava por desgaste:</span> parar de tentar depois de sentir que nada muda ou que toda tentativa traz cobrança.</li>
+            </ul>
+
+            <ul class="q-list">
+              <li class="q-item">
+                O que essa reação resolveu para mim no curtíssimo prazo?
+              </li>
+              <li class="q-item">
+                É esse alívio ou ganho imediato que faz esse hábito voltar sempre que o mesmo gatilho aparece?
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ETAPA 05 -->
+        <section class="stage-block" data-scene-trigger="2">
+          <span class="ghost-num" aria-hidden="true">05</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Os efeitos (agora vs. depois)</h2>
+            <p class="stage-desc">Separar o resultado dos primeiros minutos do custo que aparece horas, dias ou semanas depois.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                Qual foi o efeito imediato disso nos primeiros minutos?
+                <span class="q-ex">(Ex.: descanso mental momentâneo, sensação de controle.)</span>
+              </li>
+              <li class="q-item">
+                Qual é o efeito disso a médio e longo prazo se eu continuar repetindo esse mesmo caminho?
+                <span class="q-ex">(Ex.: tarefa acumulada, culpa, distância das pessoas, sensação de estar parado.)</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- TABELA VISUAL DA ANÁLISE FUNCIONAL -->
+        <section class="func-table-section" data-scene-trigger="3">
+          <h2 class="stage-title">Mapa rápido com exemplos<span class="accent-dot">.</span></h2>
+          <p class="stage-desc">Uma visão direta de como as peças se conectam em situações reais do dia a dia.</p>
+
+          <div class="func-table-wide">
+            <div class="table-wrap">
+              <table class="editorial-table func-table" aria-label="Tabela da Análise Funcional com exemplos">
+                <thead>
+                  <tr>
+                    <th>Antes (Gatilho e contexto)</th>
+                    <th>O que eu fiz (Resposta)</th>
+                    <th>Logo depois (Consequência)</th>
+                    <th>O que mantém (Processo)</th>
+                    <th>Efeito (Na hora vs. Depois)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Antes (Gatilho e contexto)">
+                      <span class="ex-tag">Adiar algo importante</span>
+                      Tarefa grande para entregar, cansaço e pensamento “não vai ficar bom”.
+                    </td>
+                    <td data-label="O que eu fiz (Resposta)">
+                      Fechei o trabalho e fiquei 1 hora vendo vídeos no celular.
+                    </td>
+                    <td data-label="Logo depois (Consequência)">
+                      O aperto no peito diminuiu e a mente se distraiu.
+                    </td>
+                    <td data-label="O que mantém (Processo)">
+                      Alívio imediato da pressão e da ansiedade de começar.
+                    </td>
+                    <td data-label="Efeito (Na hora vs. Depois)">
+                      <strong>Na hora:</strong> paz temporária.<br />
+                      <strong>Depois:</strong> prazo apertado, culpa e sensação de incapacidade.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-label="Antes (Gatilho e contexto)">
+                      <span class="ex-tag">Se fechar após uma crítica</span>
+                      Comentário seco ou correção na frente de outras pessoas; medo de parecer incompetente.
+                    </td>
+                    <td data-label="O que eu fiz (Resposta)">
+                      Respondi curto, mudei de assunto e passei a evitar a pessoa.
+                    </td>
+                    <td data-label="Logo depois (Consequência)">
+                      A conversa terminou rápido e o risco de nova exposição sumiu.
+                    </td>
+                    <td data-label="O que mantém (Processo)">
+                      Proteção imediata contra o constrangimento e o medo de errar de novo.
+                    </td>
+                    <td data-label="Efeito (Na hora vs. Depois)">
+                      <strong>Na hora:</strong> sensação de segurança.<br />
+                      <strong>Depois:</strong> afastamento, tensão no vínculo e menos clareza.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-label="Antes (Gatilho e contexto)">
+                      <span class="ex-tag">Dizer “sim” sem poder</span>
+                      Alguém pediu um favor urgente; receio de decepcionar ou gerar clima ruim.
+                    </td>
+                    <td data-label="O que eu fiz (Resposta)">
+                      Aceitei na hora, mesmo já estando sobrecarregado.
+                    </td>
+                    <td data-label="Logo depois (Consequência)">
+                      A pessoa agradeceu e o clima ficou agradável.
+                    </td>
+                    <td data-label="O que mantém (Processo)">
+                      Ganho imediato de aprovação e ausência de conflito.
+                    </td>
+                    <td data-label="Efeito (Na hora vs. Depois)">
+                      <strong>Na hora:</strong> alívio e sensação de ser útil.<br />
+                      <strong>Depois:</strong> exaustão, ressentimento e irritação silenciosa.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <footer class="closing-section" data-scene-trigger="3">
+          <div class="closing-nav">
+            <button type="button" class="subtle-link" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Voltar ao topo</button>
+            <button type="button" class="subtle-link" onclick="switchPage('seta')">Seguir para 03 · Seta Descendente →</button>
+          </div>
+        </footer>
+
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 3: 03 · SETA DESCENDENTE -->
+    <!-- ===================================================================== -->
+    <article id="page-seta" class="page-view">
+      <div class="reading-col">
+
+        <header class="page-header" data-scene-trigger="0">
+          <span class="script-label">ir até a raiz</span>
+          <h1 class="page-title">Seta Descendente<span class="accent-dot">.</span></h1>
+          <div class="short-rule" aria-hidden="true"></div>
+          <p class="prose-p">Quando um pensamento de superfície carrega um peso desproporcional, ele costuma estar apoiado em uma conclusão mais funda. A seta descendente consiste em pegar o pensamento inicial e repetir uma das duas perguntas abaixo sobre cada resposta, descendo camada por camada até chegar na crença central (“Eu sou...”, “Os outros são...”, “O mundo é...”).</p>
+        </header>
+
+        <!-- ETAPA 01 -->
+        <section class="stage-block" data-scene-trigger="1">
+          <span class="ghost-num" aria-hidden="true">01</span>
+          <div class="stage-content">
+            <h2 class="stage-title">As perguntas da descida</h2>
+            <p class="stage-desc">Escolha a pergunta que soar mais natural na hora e repita a cada nova resposta, sem tentar argumentar no meio do caminho.</p>
+            <ul class="q-list">
+              <li class="q-item highlight-q">O que isso significa pra você ou sobre você?</li>
+              <li class="q-item highlight-q">O que isso diz pra você ou sobre você?</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ETAPA 02 -->
+        <section class="stage-block" data-scene-trigger="3">
+          <span class="ghost-num" aria-hidden="true">02</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Como funciona na prática</h2>
+            <p class="stage-desc">Exemplo de descida do pensamento inicial até a crença central:</p>
+
+            <div class="descent-flow" aria-label="Exemplo de descida">
+              <div class="descent-step"><strong>Pensamento inicial:</strong> “Eu adiei de novo essa entrega importante.”</div>
+              <div class="descent-q">↓ O que isso significa pra você ou sobre você?</div>
+              <div class="descent-step">“Significa que eu não tenho disciplina nem quando a coisa importa.”</div>
+              <div class="descent-q">↓ O que isso diz pra você ou sobre você?</div>
+              <div class="descent-step">“Diz que, no fundo, eu não consigo sustentar nada que começo.”</div>
+              <div class="descent-q">↓ O que isso diz pra você ou sobre você?</div>
+              <div class="descent-step"><strong>Crença central encontrada:</strong> “Eu sou incapaz / falho.”</div>
+            </div>
+
+            <p class="stage-note">Quando a resposta virar uma frase curta, absoluta e carregada de peso emocional, você chegou na crença central — agora siga para o questionamento na próxima aba.</p>
+          </div>
+        </section>
+
+        <footer class="closing-section" data-scene-trigger="3">
+          <div class="closing-nav">
+            <button type="button" class="subtle-link" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Voltar ao topo</button>
+            <button type="button" class="subtle-link" onclick="switchPage('crenca')">Seguir para 04 · Crença Central →</button>
+          </div>
+        </footer>
+
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 4: 04 · CRENÇA CENTRAL (CONTEÚDO EXATO DO DOCUMENTO ANEXADO) -->
+    <!-- ===================================================================== -->
+    <article id="page-crenca" class="page-view">
       <div class="reading-col">
 
         <header class="page-header" data-scene-trigger="0">
           <span class="script-label">desmontar a estrutura</span>
-          <h1 class="page-title">Crenças<span class="accent-dot">.</span></h1>
+          <h1 class="page-title">Crença Central<span class="accent-dot">.</span></h1>
           <div class="short-rule" aria-hidden="true"></div>
-          <p class="prose-p">Quando você chega a uma crença central pela seta descendente, é muito comum o questionamento socrático tradicional parecer fraco — quase como tentar derrubar uma parede de concreto com uma colher.</p>
-          <p class="prose-p">Isso acontece por um motivo estrutural: o questionamento socrático clássico foi feito para testar pensamentos automáticos de superfície, que são pontuais e lógicos. Já uma crença central não é uma hipótese lógica; ela é uma conclusão emocional antiga, formulada em termos absolutos (“Eu sou X”, “O mundo é Y”) e blindada por anos de memória seletiva. Quando você pergunta só “qual é a evidência a favor e contra?”, o seu cérebro vira um advogado de defesa da crença e encontra dezenas de memórias para provar que ela está certa. O resultado costuma ser aquele impasse clássico: na teoria eu sei que não é bem assim, mas continua parecendo 100% verdade.</p>
-          <p class="prose-p">Em vez de tentar provar que a crença é falsa em um tribunal, você desmonta a estrutura dela por outros ângulos:</p>
+          <p class="prose-p">Quando você chega a uma crença central pela seta descendente, é muito comum o questionamento socrático tradicional parecer fraco — quase como tentar derrubar uma parede de concreto com uma colher. Isso acontece por um motivo estrutural: o questionamento socrático clássico foi feito para testar pensamentos automáticos de superfície, que são pontuais e lógicos. Já uma crença central não é uma hipótese lógica; ela é uma conclusão emocional antiga, formulada em termos absolutos ("Eu sou X", "O mundo é Y") e blindada por anos de memória seletiva.</p>
+          <p class="prose-p">Quando você pergunta só "qual é a evidência a favor e contra?", o seu cérebro vira um advogado de defesa da crença e encontra dezenas de memórias para provar que ela está certa. O resultado costuma ser aquele impasse clássico: na teoria eu sei que não é bem assim, mas continua parecendo 100% verdade. Para aprender a questionar uma crença central de verdade, ajuda mudar o tipo de pergunta e a postura com que você pergunta. Em vez de tentar provar que a crença é falsa em um tribunal, você desmonta a estrutura dela por outros ângulos:</p>
         </header>
 
-        <!-- ÂNGULO 01 (Cena 0 — Mata chuvosa) -->
+        <!-- ETAPA 01 -->
         <section class="stage-block" data-scene-trigger="0">
           <span class="ghost-num" aria-hidden="true">01</span>
           <div class="stage-content">
             <h2 class="stage-title">Questionar a definição, não o veredito</h2>
-            <p class="stage-desc">Crenças centrais sobrevivem porque usam rótulos vagos e elásticos (“inadequado”, “incapaz”, “sem valor”, “indigno”). Em vez de debater se você é ou não é aquilo, obrigue o rótulo a se definir com rigor.</p>
+            <p class="stage-desc">Crenças centrais sobrevivem porque usam rótulos vagos e elásticos ("inadequado", "incapaz", "sem valor", "indigno"). Em vez de debater se você é ou não é aquilo, obrigue o rótulo a se definir com rigor.</p>
             <ul class="q-list">
-              <li class="q-item">
-                <span class="q-main">“Se eu tivesse que escrever no dicionário os critérios objetivos para alguém ser [crença], quais seriam exatamente?”</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">“Quantas falhas ou características são necessárias para alguém merecer esse rótulo de forma definitiva? Se alguém acerta em algumas áreas e erra em outras, ainda entra nessa definição?”</span>
-              </li>
+              <li class="q-item">"Se eu tivesse que escrever no dicionário os critérios objetivos para alguém ser [crença], quais seriam exatamente?"</li>
+              <li class="q-item">"Quantas falhas ou características são necessárias para alguém merecer esse rótulo de forma definitiva?"</li>
+              <li class="q-item">"Se alguém acerta em algumas áreas e erra em outras, ainda entra nessa definição?"</li>
             </ul>
             <p class="stage-note">Quando você tira a palavra da névoa emocional e exige critérios concretos, o rótulo quase sempre perde força.</p>
           </div>
         </section>
 
-        <!-- ÂNGULO 02 (Cena 1 — Riacho dourado) -->
+        <!-- ETAPA 02 -->
         <section class="stage-block" data-scene-trigger="1">
           <span class="ghost-num" aria-hidden="true">02</span>
           <div class="stage-content">
-            <h2 class="stage-title">Trocar o “tudo ou nada” pelo continuum</h2>
-            <p class="stage-desc">Tentar pular de uma crença negativa para o oposto positivo (“não sou incompetente, sou competente”) geralmente falha porque soa falso para o seu cérebro. O objetivo de questionar uma crença central não é invertê-la, mas quebrar o absolutismo dela.</p>
+            <h2 class="stage-title">Trocar o "tudo ou nada" pelo continuum</h2>
+            <p class="stage-desc">Tentar pular de uma crença negativa para o oposto positivo ("não sou incompetente, sou competente") geralmente falha porque soa falso para o seu cérebro. O objetivo de questionar uma crença central não é invertê-la, mas quebrar o absolutismo dela.</p>
             <ul class="q-list">
-              <li class="q-item">
-                <span class="q-main">“Em uma escala de 0 a 100 dessa característica, quem ou o que estaria no extremo absoluto? E no extremo oposto?”</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">“Olhando para fatos concretos da minha vida inteira — não só de hoje — em que ponto realista dessa régua eu fico?”</span>
-              </li>
+              <li class="q-item">"Em uma escala de 0 a 100 dessa característica, quem ou o que estaria no extremo absoluto?"</li>
+              <li class="q-item">"E no extremo oposto?"</li>
+              <li class="q-item">"Olhando para fatos concretos da minha vida inteira — não só de hoje — em que ponto realista dessa régua eu fico?"</li>
             </ul>
             <p class="stage-note">Tirar uma crença de 100% de certeza para 80% já é uma rachadura real.</p>
           </div>
         </section>
 
-        <!-- ÂNGULO 03 (Cena 2 — Rio da clareira) -->
-        <section class="stage-block" data-scene-trigger="2">
+        <!-- ETAPA 03 -->
+        <section class="stage-block" data-scene-trigger="1">
           <span class="ghost-num" aria-hidden="true">03</span>
           <div class="stage-content">
             <h2 class="stage-title">Investigar a origem e a função, não só a verdade</h2>
             <p class="stage-desc">Em vez de tratar a crença como um erro de cálculo, investigue-a como uma regra antiga que um dia fez sentido aprender.</p>
             <ul class="q-list">
-              <li class="q-item">
-                <span class="q-main">“Quando foi a primeira vez que eu me lembro de ter sentido isso com essa força? Que idade eu tinha?”</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">“Naquele contexto, para que serviu acreditar nisso? O que essa crença tentava prever ou evitar que acontecesse comigo?”</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">“A pessoa que aprendeu isso tinha as mesmas ferramentas e o mesmo repertório que eu tenho hoje?”</span>
-              </li>
+              <li class="q-item">"Quando foi a primeira vez que eu me lembro de ter sentido isso com essa força?"</li>
+              <li class="q-item">"Que idade eu tinha?"</li>
+              <li class="q-item">"Naquele contexto, para que serviu acreditar nisso?"</li>
+              <li class="q-item">"O que essa crença tentava prever ou evitar que acontecesse comigo?"</li>
+              <li class="q-item">"A pessoa que aprendeu isso tinha as mesmas ferramentas e o mesmo repertório que eu tenho hoje?"</li>
             </ul>
             <p class="stage-note">Essas perguntas criam distância: você sai de dentro da crença e passa a olhar para ela como algo aprendido, não como um fato da natureza.</p>
           </div>
         </section>
 
-        <!-- ÂNGULO 04 (Cena 2 — Rio da clareira) -->
+        <!-- ETAPA 04 -->
         <section class="stage-block" data-scene-trigger="2">
           <span class="ghost-num" aria-hidden="true">04</span>
           <div class="stage-content">
             <h2 class="stage-title">Aplicar o teste do duplo padrão</h2>
             <p class="stage-desc">Crenças centrais quase sempre aplicam a você uma lei penal que você nunca aplicaria a mais ninguém.</p>
             <ul class="q-list">
-              <li class="q-item">
-                <span class="q-main">“Se alguém que eu respeito tivesse exatamente o mesmo histórico, os mesmos erros e os mesmos acertos que eu, eu colaria nela esse mesmo rótulo?”</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">“Se a resposta for não, qual é a regra secreta que faz essa exigência valer só para mim?”</span>
-              </li>
+              <li class="q-item">"Se alguém que eu respeito tivesse exatamente o mesmo histórico, os mesmos erros e os mesmos acertos que eu, eu colaria nela esse mesmo rótulo?"</li>
+              <li class="q-item">"Se a resposta for não, qual é a regra secreta que faz essa exigência valer só para mim?"</li>
             </ul>
           </div>
         </section>
 
-        <!-- ÂNGULO 05 (Cena 3 — Cachoeira) -->
-        <section class="stage-block" data-scene-trigger="3">
+        <!-- ETAPA 05 -->
+        <section class="stage-block" data-scene-trigger="2">
           <span class="ghost-num" aria-hidden="true">05</span>
           <div class="stage-content">
-            <h2 class="stage-title">Questionar o filtro (o “isso não conta”)</h2>
+            <h2 class="stage-title">Questionar o filtro (o "isso não conta")</h2>
             <p class="stage-desc">Uma crença central age como um filtro que engole tudo o que a confirma e descarta tudo o que a contradiz. Por isso, perguntar apenas pelos fatos contra não basta — você precisa questionar como a sua mente invalida esses fatos.</p>
             <ul class="q-list">
-              <li class="q-item">
-                <span class="q-main">“Que situações recentes contradizem essa crença, mesmo que só um pouco?”</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">“Qual foi a desculpa automática que a minha mente inventou para dizer que isso não conta (‘foi sorte’, ‘qualquer um faria’, ‘a pessoa só estava sendo educada’)?”</span>
-              </li>
-              <li class="q-item">
-                <span class="q-main">“Se essa desculpa não existisse, o que esse fato diria sobre mim?”</span>
-              </li>
+              <li class="q-item">"Que situações recentes contradizem essa crença, mesmo que só um pouco?"</li>
+              <li class="q-item">"Qual foi a desculpa automática que a minha mente inventou para dizer que isso não conta ('foi sorte', 'qualquer um faria', 'a pessoa só estava sendo educada')?"</li>
+              <li class="q-item">"Se essa desculpa não existisse, o que esse fato diria sobre mim?"</li>
             </ul>
           </div>
         </section>
 
-        <!-- SEÇÃO FINAL PRÁTICA (Cena 3 — Cachoeira) -->
         <footer class="closing-section" data-scene-trigger="3">
           <h2 class="closing-title">Como desenvolver essa habilidade na prática<span class="accent-dot">.</span></h2>
           <div class="short-rule" aria-hidden="true"></div>
           <p class="prose-p">O segredo para ficar bom em questionar não é decorar uma lista de perguntas, mas calibrar o tom interno. Se você faz a pergunta já com pressa de se livrar do desconforto ou tentando se convencer à força, a sua mente lê isso como invalidação e se fecha.</p>
-          <p class="prose-p">Um bom questionamento tem tom de investigação genuína, quase como um pesquisador curioso olhando um mapa antigo: “Espera — como exatamente essa conclusão se sustenta? O que ela está deixando de fora?”</p>
+          <p class="prose-p">Um bom questionamento tem tom de investigação genuína, quase como um pesquisador curioso olhando um mapa antigo: "Espera — como exatamente essa conclusão se sustenta? O que ela está deixando de fora?"</p>
           <p class="prose-p">Também vale lembrar de um limite importante: crenças centrais raramente cedem só no papel ou no pensamento. O questionamento abre a fresta lógica; o que realmente começa a reescrever a crença com o tempo é agir a partir dessa fresta — testar no mundo real o que acontece quando você não obedece à crença por alguns minutos e registrar o resultado.</p>
 
           <div class="closing-nav">
             <button type="button" class="subtle-link" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Voltar ao topo</button>
-            <button type="button" class="subtle-link" onclick="switchPage('emocoes')">Ir para Diálogo Emocional →</button>
+            <button type="button" class="subtle-link" onclick="switchPage('dialogo')">Seguir para 05 · Diálogo Emocional →</button>
+          </div>
+        </footer>
+
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 5: 05 · DIÁLOGO EMOCIONAL (CONTEÚDO EXATO DO DOCUMENTO ANEXADO) -->
+    <!-- ===================================================================== -->
+    <article id="page-dialogo" class="page-view">
+      <div class="reading-col">
+
+        <header class="page-header" data-scene-trigger="0">
+          <span class="script-label">atravessar o sentir</span>
+          <h1 class="page-title">Diálogo Emocional<span class="accent-dot">.</span></h1>
+          <div class="short-rule" aria-hidden="true"></div>
+          <p class="prose-p">Isso muda o foco para a raiz certa: o desamparo deixa de ser o assunto principal e passa a se desfazer como consequência, porque você ganha um método próprio para atravessar qualquer emoção intensa — seja raiva, medo, tristeza, vergonha, culpa ou frustração.</p>
+          <p class="prose-p">Na base de abordagens focadas em processamento emocional (como a Terapia Focada nas Emoções), uma emoção não se dissolve quando você tenta vencê-la no argumento; ela se movimenta quando você para a briga secundária, entende o que ela está sinalizando, separa o impulso da necessidade real e responde a essa necessidade.</p>
+        </header>
+
+        <!-- ETAPA 01 -->
+        <section class="stage-block" data-scene-trigger="0">
+          <span class="ghost-num" aria-hidden="true">01</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Desligar a briga contra a emoção</h2>
+            <p class="stage-desc">Antes de lidar com a emoção em si, desative o conflito que surge por estar sentindo aquilo.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                O que eu estou sentindo sobre estar sentindo isso agora?
+                <span class="q-ex">(Ex.: raiva de mim por estar triste, vergonha por estar com medo, impaciência por estar ansioso.)</span>
+              </li>
+              <li class="q-item">
+                Estou sofrendo pela emoção original ou pela ideia de que "eu não deveria estar sentindo isso"?
+              </li>
+              <li class="q-item">
+                Se eu suspender por alguns minutos o julgamento e a tentativa de expulsar o que sinto, o que resta de fato aqui?
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ETAPA 02 -->
+        <section class="stage-block" data-scene-trigger="1">
+          <span class="ghost-num" aria-hidden="true">02</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Chegar na emoção de baixo</h2>
+            <p class="stage-desc">A emoção mais barulhenta na superfície muitas vezes é apenas reação ou armadura para uma emoção mais simples por baixo.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                Qual é a reação mais evidente na superfície agora?
+                <span class="q-ex">(Ex.: irritação, agitação, travamento, peso difuso, apatia.)</span>
+              </li>
+              <li class="q-item">
+                Se eu abaixar o volume dessa camada de cima, que emoção mais direta e crua está logo abaixo dela?
+                <span class="q-ex">(Ex.: medo, tristeza, mágoa, vergonha, frustração, cansaço.)</span>
+              </li>
+              <li class="q-item">
+                Se essa emoção de baixo pudesse resumir o que sente em uma única frase curta e sem filtro, qual seria a frase?
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ETAPA 03 -->
+        <section class="stage-block" data-scene-trigger="1">
+          <span class="ghost-num" aria-hidden="true">03</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Ler o sinal (toda emoção aponta para algo que importa)</h2>
+            <p class="stage-desc">Emoções não são falhas aleatórias; elas funcionam como sensores ligados aos seus valores e limites.</p>
+
+            <div class="table-wrap">
+              <table class="editorial-table signals-table" aria-label="Sinais das emoções">
+                <thead>
+                  <tr>
+                    <th>Se o que apareceu foi...</th>
+                    <th>O que costuma estar sinalizando</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Medo / Ansiedade</td>
+                    <td>Algo importante parece ameaçado ou incerto demais</td>
+                  </tr>
+                  <tr>
+                    <td>Raiva / Irritação</td>
+                    <td>Um limite, direito ou valor pessoal foi violado ou bloqueado</td>
+                  </tr>
+                  <tr>
+                    <td>Tristeza</td>
+                    <td>Houve uma perda, falta ou frustração de algo que importa</td>
+                  </tr>
+                  <tr>
+                    <td>Vergonha</td>
+                    <td>Sensação de exposição, defeito ou risco de rejeição</td>
+                  </tr>
+                  <tr>
+                    <td>Culpa</td>
+                    <td>Percepção de que uma ação sua feriu um valor próprio ou outra pessoa</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ul class="q-list" style="margin-top: 26px;">
+              <li class="q-item">
+                O que exatamente essa emoção está tentando proteger, avisar ou lamentar?
+              </li>
+              <li class="q-item">
+                O que há de importante para mim em jogo nessa situação — por que isso mexe comigo nesse nível?
+              </li>
+              <li class="q-item">
+                Olhando para o contexto, qual parte dessa emoção faz sentido legítimo?
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ETAPA 04 -->
+        <section class="stage-block" data-scene-trigger="2">
+          <span class="ghost-num" aria-hidden="true">04</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Calibrar o tamanho sem invalidar a dor</h2>
+            <p class="stage-desc">Separar o que pertence ao fato presente do que está sendo amplificado pela mente ou pelo passado.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                A intensidade disso é toda sobre o que aconteceu agora, ou está carregando peso acumulado de outras situações antigas?
+              </li>
+              <li class="q-item">
+                Estou reagindo a um fato que já ocorreu ou a uma previsão e leitura de mente que tratei como certeza?
+              </li>
+              <li class="q-item">
+                O que aqui é realidade que merece respeito, e o que é exagero ou suposição que eu posso soltar?
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ETAPA 05 -->
+        <section class="stage-block" data-scene-trigger="2">
+          <span class="ghost-num" aria-hidden="true">05</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Separar o impulso da necessidade real</h2>
+            <p class="stage-desc">Toda emoção traz um impulso automático de curto prazo, mas esconde uma necessidade legítima logo atrás dele.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                O que essa emoção está me puxando impulsivamente para fazer agora?
+                <span class="q-ex">(Ex.: fugir, atacar, me punir, me fechar, buscar distração imediata.)</span>
+              </li>
+              <li class="q-item">
+                Se eu obedecer a esse impulso, ele resolve o que está doendo ou só piora o cenário depois?
+              </li>
+              <li class="q-item">
+                Olhando além do impulso, do que essa emoção precisa de verdade para se acalmar?
+                <span class="q-ex">(Ex.: estabelecer um limite, lamentar uma perda, me preparar para um risco real, reparar um erro sem me destruir, descansar, ter clareza.)</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ETAPA 06 -->
+        <section class="stage-block" data-scene-trigger="3">
+          <span class="ghost-num" aria-hidden="true">06</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Dar uma resposta coerente à emoção</h2>
+            <p class="stage-desc">Uma emoção baixa de volume quando percebe que foi escutada e encaminhada.</p>
+            <ul class="q-list">
+              <li class="q-item">
+                Essa necessidade pede uma ação no mundo externo (conversar, decidir, ajustar, colocar limite) ou um movimento interno (aceitar algo fora do meu controle, baixar a cobrança, respeitar o cansaço, me tratar com firmeza sem crueldade)?
+              </li>
+              <li class="q-item">
+                Que postura interna ajuda a atravessar isso sem ser engolido nem me atacar?
+                <span class="q-ex">(Ex.: firmeza diante da vergonha ou autocrítica; gentileza diante da tristeza; lucidez diante do medo; clareza diante da raiva.)</span>
+              </li>
+              <li class="q-item">
+                Qual é um gesto pequeno e honesto que eu posso fazer agora que honra essa necessidade real?
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <footer class="closing-section" data-scene-trigger="3">
+          <p class="prose-p">Com o tempo, usar esse mesmo mapa em emoções diferentes constrói exatamente o recurso que faltava: você deixa de ver uma emoção forte como um bloco impenetrável que te engole e passa a saber abrir, ler e responder a ela por conta própria.</p>
+          <div class="closing-nav">
+            <button type="button" class="subtle-link" onclick="switchPage('inicio')">← Voltar ao Início</button>
+            <button type="button" class="subtle-link" onclick="switchPage('agora')">Recomeçar em 01 · O Agora →</button>
           </div>
         </footer>
 
@@ -1148,41 +1616,34 @@
 
   </main>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
   <script>
     // =========================================================================
-    // 1. CONFIGURAÇÃO FIXA DAS 8 FOTOS LOCAIS PARA GITHUB PAGES
-    //    Salve as 8 imagens na mesma pasta do arquivo index.html com os nomes:
-    //    cena1-v.jpg, cena1-h.jpg, cena2-v.jpg, cena2-h.jpg,
-    //    cena3-v.jpg, cena3-h.jpg, cena4-v.jpg, cena4-h.jpg
-    //    (Detecta automaticamente .jpg, .jpeg, .png, .webp, maiúsculas,
-    //     extensão dupla do Windows e subpastas comuns como /imagens ou /img)
+    // 1. 8 FOTOS FIXAS LOCAIS (GITHUB PAGES — 4 VERTICAIS + 4 HORIZONTAIS)
     // =========================================================================
     const SCENES = [
       {
         id: 0,
         num: 1,
         label: '01 · mata chuvosa',
-        fallbackGradient: 'radial-gradient(circle at 46% 36%, #1C2E1E 0%, #0E1910 58%, #070D08 100%)'
+        fallbackGradient: 'radial-gradient(circle at 46% 36%, #1C2E1E 0%, #0E1910 58%, #0B120D 100%)'
       },
       {
         id: 1,
         num: 2,
         label: '02 · riacho dourado',
-        fallbackGradient: 'radial-gradient(circle at 52% 40%, #2B2816 0%, #15190E 58%, #070C08 100%)'
+        fallbackGradient: 'radial-gradient(circle at 52% 40%, #2B2816 0%, #15190E 58%, #0B120D 100%)'
       },
       {
         id: 2,
         num: 3,
         label: '03 · rio da clareira',
-        fallbackGradient: 'radial-gradient(circle at 44% 44%, #1E3224 0%, #0E1B13 58%, #070D09 100%)'
+        fallbackGradient: 'radial-gradient(circle at 44% 44%, #1E3224 0%, #0E1B13 58%, #0B120D 100%)'
       },
       {
         id: 3,
         num: 4,
         label: '04 · cachoeira',
-        fallbackGradient: 'radial-gradient(circle at 50% 42%, #183228 0%, #0D1B16 58%, #060D09 100%)'
+        fallbackGradient: 'radial-gradient(circle at 50% 42%, #183228 0%, #0D1B16 58%, #0B120D 100%)'
       }
     ];
 
@@ -1195,9 +1656,7 @@
     // 2. DETECÇÃO AUTOMÁTICA DE ORIENTAÇÃO + RESOLUÇÃO TOLERANTE DE ARQUIVOS
     // =========================================================================
     function detectOrientation() {
-      const mqlPortrait = window.matchMedia && window.matchMedia('(orientation: portrait)').matches;
-      const byRatio = window.innerHeight >= window.innerWidth;
-      return (mqlPortrait || byRatio) ? 'vertical' : 'horizontal';
+      return window.innerHeight > window.innerWidth ? 'vertical' : 'horizontal';
     }
 
     function updateOrientationUI() {
@@ -1237,7 +1696,6 @@
 
       const upper = orientChar.toUpperCase();
 
-      // Camada 1: nomes padrão na mesma pasta (mais rápido)
       const tier1 = [
         `./cena${num}-${orientChar}.jpg`,
         `./cena${num}-${orientChar}.jpeg`,
@@ -1246,7 +1704,6 @@
       ];
       let found = await findFirstValidUrl(tier1);
 
-      // Camada 2: maiúsculas, underline ou extensão dupla do Windows (.jpg.jpg)
       if (!found) {
         const tier2 = [
           `./cena${num}-${orientChar}.JPG`,
@@ -1263,7 +1720,6 @@
         found = await findFirstValidUrl(tier2);
       }
 
-      // Camada 3: subpastas comuns no GitHub
       if (!found) {
         const tier3 = [
           `./imagens/cena${num}-${orientChar}.jpg`,
@@ -1285,8 +1741,6 @@
       const primaryChar = targetOrient === 'vertical' ? 'v' : 'h';
       const altChar = targetOrient === 'vertical' ? 'h' : 'v';
 
-      let loadedCount = 0;
-
       await Promise.all(SCENES.map(async scene => {
         const el = document.getElementById('scene-' + scene.id);
         if (!el) return;
@@ -1303,21 +1757,15 @@
         if (targetOrient !== currentOrientation) return;
 
         if (validUrl) {
-          loadedCount++;
           el.style.backgroundImage = `url("${validUrl}"), ${scene.fallbackGradient}`;
         } else {
           el.style.backgroundImage = scene.fallbackGradient;
         }
       }));
-
-      // Aviso discreto apenas se hospedado em HTTP/HTTPS e nenhuma foto foi encontrada
-      if (loadedCount === 0 && /^https?:/.test(window.location.protocol)) {
-        showToast(`Não encontrei cena1-${primaryChar}.jpg nesta pasta — confira os nomes dos arquivos`);
-      }
     }
 
     // =========================================================================
-    // 3. NAVEGAÇÃO ENTRE PÁGINAS + CROSSFADE DE CENAS (INTERSECTION + SCROLL)
+    // 3. NAVEGAÇÃO ENTRE PÁGINAS + CROSSFADE DE CENAS AO ROLAR
     // =========================================================================
     let sceneObserver = null;
 
@@ -1328,10 +1776,14 @@
       if (target) target.classList.add('active');
 
       document.querySelectorAll('.nav-pill').forEach(tab => {
-        tab.classList.toggle('active', tab.getAttribute('data-tab') === pageId);
+        const isActive = tab.getAttribute('data-tab') === pageId;
+        tab.classList.toggle('active', isActive);
+        if (isActive && typeof tab.scrollIntoView === 'function') {
+          tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
       });
 
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       setScene(0);
       setupSceneObserver();
       updateScrollMeta();
@@ -1375,7 +1827,7 @@
       scrollTicking = false;
       const meta = document.getElementById('scrollProgressMeta');
       if (currentPage === 'inicio') {
-        if (meta) meta.innerText = 'clareira · guia pbe';
+        if (meta) meta.innerText = 'clareira · guia editorial';
         return;
       }
 
@@ -1407,7 +1859,7 @@
     let targetRainIntensity = 1.0;
 
     function updateRainIntensity(sceneIdx) {
-      const levels = { 0: 1.0, 1: 0.88, 2: 0.60, 3: 0.46 };
+      const levels = { 0: 1.0, 1: 0.88, 2: 0.62, 3: 0.48 };
       targetRainIntensity = levels[sceneIdx] !== undefined ? levels[sceneIdx] : 0.78;
     }
 
@@ -1451,7 +1903,7 @@
       rainCtx.clearRect(0, 0, w, h);
 
       currentRainIntensity += (targetRainIntensity - currentRainIntensity) * 0.03;
-      const activeCount = Math.max(42, Math.floor(rainDrops.length * currentRainIntensity));
+      const activeCount = Math.max(46, Math.floor(rainDrops.length * currentRainIntensity));
 
       rainCtx.lineCap = 'round';
       for (let i = 0; i < activeCount; i++) {
@@ -1517,13 +1969,12 @@
     }
 
     // =========================================================================
-    // 5. SOM DA ÁGUA (WEB AUDIO API — DESLIGADO POR PADRÃO, TIMBRE POR CENA)
+    // 5. SOM DA ÁGUA (WEB AUDIO API — TIMBRE MODULADO POR CENA)
     // =========================================================================
     let audioCtx = null, masterGain = null, lpFilter = null, audioOn = false;
 
     function toggleWaterAudio() {
       const btn = document.getElementById('audioBtn');
-      const lbl = document.getElementById('audioLbl');
 
       if (!audioOn) {
         try {
@@ -1575,10 +2026,9 @@
           masterGain.gain.setTargetAtTime(0.10, audioCtx.currentTime, 0.45);
           audioOn = true;
           btn.classList.add('active');
-          lbl.innerText = 'Som da água';
           updateWaterAudio(currentScene);
         } catch (e) {
-          showToast('Áudio indisponível neste navegador');
+          // Áudio não suportado neste navegador
         }
       } else {
         if (audioCtx && masterGain) {
@@ -1596,20 +2046,16 @@
     }
 
     // =========================================================================
-    // 6. CONTEMPLAR, TOAST & INICIALIZAÇÃO IMEDIATA
+    // 6. CONTEMPLAR & INICIALIZAÇÃO IMEDIATA
     // =========================================================================
     function enterContemplate() { document.body.classList.add('contemplating'); }
     function exitContemplate() { document.body.classList.remove('contemplating'); }
 
-    let toastTimer = null;
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      if (!t) return;
-      t.innerText = msg;
-      t.classList.add('show');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 4500);
-    }
+    document.addEventListener('click', e => {
+      if (!document.body.classList.contains('contemplating')) return;
+      if (e.target.closest('.site-header')) return;
+      exitContemplate();
+    });
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
@@ -1634,7 +2080,7 @@
       updateOrientationUI();
       applySceneBackgrounds();
       resizeRainCanvas();
-      setRainState(true); // Chuva ativa imediatamente no 1º frame
+      setRainState(true);
     }
 
     if (document.readyState === 'loading') {
