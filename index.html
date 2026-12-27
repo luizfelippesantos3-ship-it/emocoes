@@ -7,7 +7,7 @@
 
   <!-- Favicon botânico embutido (carrega imediatamente na aba) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230A1911'/%3E%3Cpath d='M16 4C11.5 4 7 8 7.5 14c0.5 5 4.5 9 8.5 11.5 4-2.5 8-6.5 8.5-11.5 0.5-6-4-10-8.5-10z' fill='%231B3F2F'/%3E%3Cpath d='M16 4.5c-2.5 1.5-5 5.5-4.5 10s4 8 4.5 9.5c0.5-1.5 4-5 4.5-9.5s-2-8.5-4.5-10z' fill='%23276648'/%3E%3Cpath d='M16 6c-1.2 1.5-2.5 4.5-2 8s2.5 6.5 2 7.5c-0.5-1 2-4 2-7.5s-1.2-6.5-2-8z' fill='%23388E63'/%3E%3Cpath d='M18.5 15.5c-0.3 0-1 0.5-1.3 1-0.4 0.7-0.4 1.5-0.1 2.2 0.3 0.6 0.9 1 1.6 1s1.3-0.5 1.6-1.1c0.4-0.7 0.3-1.6-0.2-2.1-0.4-0.5-1-1-1.6-1z' fill='%235CE1D2' opacity='0.9'/%3E%3Ccircle cx='18.2' cy='16.8' r='1.4' fill='%23FFFFFF' opacity='0.85'/%3E%3Ccircle cx='17.7' cy='16.2' r='0.4' fill='%23FFFFFF'/%3E%3Ccircle cx='11.5' cy='10.5' r='0.4' fill='%23D8B86A'/%3E%3Ccircle cx='20.5' cy='11.5' r='0.4' fill='%23D8B86A'/%3E%3C/svg%3E" />
-  <link rel="alternate icon" type="image/png" href="favicon.png" />
+
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -159,7 +159,7 @@
     }
 
     /* =========================================================================
-       4. CABEÇALHO MINIMALISTA & MENU FIXO EM PÍLULA (6 ITENS)
+       4. CABEÇALHO MINIMALISTA & MENU FIXO EM PÍLULA (7 ITENS)
        ========================================================================= */
     .site-header {
       position: fixed;
@@ -851,6 +851,85 @@
       .corner-bl { left: 16px; }
       .corner-br { right: 16px; }
     }
+    /* Luz difusa, brisa e névoa */
+    .scenic-scrim {background-color:rgba(3,11,7,.29)}
+    .scenic-stage::after {
+      content:""; position:absolute; inset:0 -30%;
+      background:radial-gradient(ellipse 26% 11% at 38% 57%,#dcedd838,transparent),
+                 radial-gradient(ellipse 34% 9% at 68% 67%,#e0eee226,transparent);
+      animation: mist 32s ease-in-out infinite alternate;
+    }
+    @keyframes mist {from{transform:translateX(-9%);opacity:.35}to{transform:translateX(10%);opacity:.86}}
+    
+    .rain-off .scenic-stage::after {opacity:0;animation:none}
+    .contemplate-back {visibility:hidden}
+    .contemplating .contemplate-back {visibility:visible}
+    body.contemplating {overflow:hidden}
+    .site-header.quiet {opacity:0;pointer-events:none}
+    .site-header {background:linear-gradient(#07100bf5,#07100ba6 72%,transparent);padding-bottom:24px}
+    .nav-pill {color:#dbded6}
+    .mixer {position:relative}
+    #sounds {position:absolute;right:0;top:calc(100% + 12px);width:254px;max-height:65dvh;
+      overflow:auto;background:#0b1812fa;padding:20px;border:1px solid #d8b86a50;border-radius:18px;
+      box-shadow:0 12px 46px #0007;font-size:15px}
+    #sounds strong {color:var(--accent-amber)}
+    #sounds label {display:flex;align-items:center;justify-content:space-between;min-height:45px}
+    #sounds input {accent-color:var(--accent-amber);width:132px;cursor:pointer}
+    #mute {margin-top:8px}
+    button:focus-visible,input:focus-visible,a:focus-visible {outline:2px solid var(--accent-amber);outline-offset:1px}
+    h1:focus {outline:none}
+    .path-desc {color:#e0e4db;font-size:15px}
+    .prose-p,.stage-desc,.stage-note,.cover-lead {font-size:17px;line-height:1.8;color:#e5e6dd}
+    .q-list {gap:30px;padding-left:22px}
+    .q-item,.q-item.highlight-q {font-size:clamp(18px,2vw,20px);line-height:1.65;color:#fffdf4}
+    .q-ex {display:block;margin-top:7px;font-size:16px;color:#d5dacf}
+    .pause {max-width:30em;margin:0 auto 96px;text-align:center;font:italic 1.3rem/1.65 Georgia,serif;color:#eed8a6}
+    .pause::before {content:"";width:38px;height:1px;display:block;margin:0 auto 24px;background:var(--accent-amber)}
+    .source {margin-top:64px;font-size:14px;color:#c9d1c4}
+    .source a {color:#eed8a6;text-underline-offset:3px}
+    .closing-nav {flex-wrap:wrap}
+    .subtle-link {white-space:normal}
+    @media(max-width:860px){
+      .header-actions {justify-content:center}
+      .mixer {position:static}
+      #sounds {top:94px;right:50%;transform:translateX(50%);max-height:calc(100dvh - 110px)}
+      .util-btn {height:34px;letter-spacing:.04em}
+      .nav-pill {min-height:30px}
+      .cover-wrap,.reading-col {padding-top:145px}
+      .page-title {font-size:clamp(35px,10vw,62px)}
+      .corner-meta {display:none}
+      .q-list {padding-left:16px}
+      .func-table td {width:100%}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    }
+    /* Somente as bordas da folhagem acompanham a brisa. */
+    .scene-layer.active {animation:none}
+    .scene-layer.active::before {
+      content:"";position:absolute;inset:0;background:inherit;
+      mask-image:linear-gradient(90deg,#000,transparent 31%,transparent 70%,#000);
+      transform-origin:50% 90%;
+      animation:leaves 9s ease-in-out infinite alternate;
+    }
+    @keyframes leaves {from{transform:scale(1.004) skewX(-.09deg)}to{transform:scale(1.008) skewX(.13deg)}}
+    .rain-off .scene-layer.active::before {animation-play-state:paused}
+    @media(max-width:860px){
+      .nav-pills {justify-content:space-between}
+      .nav-pill {padding:7px 5px;min-width:30px}
+      .nav-pill:not(.active) .tab-name {display:none}
+    }
+    @media(max-width:374px){
+      .nav-pill {letter-spacing:0;min-width:27px;padding:7px 4px}
+      .nav-pill.active .tab-name {font-size:9px}
+    }
+    @media(min-width:861px) and (max-width:1210px) {
+      .nav-pill:not(.active) .tab-name {display:none}
+      .nav-pill {padding:8px 10px}
+    }
+    @media(min-width:861px) and (max-width:1024px) {
+      .brand-mark {display:none}
+    }
   </style>
 </head>
 <body data-scene="0">
@@ -876,8 +955,7 @@
   <!-- ======================================================================= -->
   <div class="corner-meta corner-bl" aria-live="polite">
     <span id="sceneMetaLabel">01 · mata chuvosa</span>
-    <span class="meta-sep" aria-hidden="true">/</span>
-    <span id="orientMetaBadge" class="orient-badge">horizontal 16:9</span>
+    
   </div>
 
   <div class="corner-meta corner-br">
@@ -898,26 +976,36 @@
 
       <div class="nav-scroll-wrap">
         <nav class="nav-pills" aria-label="Navegação principal">
-          <button type="button" class="nav-pill active" data-tab="inicio" onclick="switchPage('inicio')">Início</button>
-          <button type="button" class="nav-pill" data-tab="agora" onclick="switchPage('agora')">01 · O Agora</button>
-          <button type="button" class="nav-pill" data-tab="funcional" onclick="switchPage('funcional')">02 · Funcional</button>
-          <button type="button" class="nav-pill" data-tab="seta" onclick="switchPage('seta')">03 · Seta</button>
-          <button type="button" class="nav-pill" data-tab="crenca" onclick="switchPage('crenca')">04 · Crença</button>
-          <button type="button" class="nav-pill" data-tab="dialogo" onclick="switchPage('dialogo')">05 · Diálogo</button>
+          <button type="button" class="nav-pill active" aria-current="page" data-tab="inicio" onclick="switchPage('inicio')">Início</button>
+          <button type="button" class="nav-pill" data-tab="agora" onclick="switchPage('agora')" aria-label="01 · O Agora">01<span class="tab-name"> · O Agora</span></button>
+          <button type="button" class="nav-pill" data-tab="funcional" onclick="switchPage('funcional')" aria-label="02 · Funcional">02<span class="tab-name"> · Funcional</span></button>
+          <button type="button" class="nav-pill" data-tab="seta" onclick="switchPage('seta')" aria-label="03 · Seta">03<span class="tab-name"> · Seta</span></button>
+          <button type="button" class="nav-pill" data-tab="crenca" onclick="switchPage('crenca')" aria-label="04 · Crença">04<span class="tab-name"> · Crença</span></button>
+          <button type="button" class="nav-pill" data-tab="dialogo" onclick="switchPage('dialogo')" aria-label="05 · Diálogo">05<span class="tab-name"> · Diálogo</span></button>
+          <button class="nav-pill" data-tab="integracao" onclick="switchPage('integracao')" aria-label="06 · Integração">06<span class="tab-name"> · Integração</span></button>
         </nav>
       </div>
 
       <div class="header-actions">
-        <button type="button" id="rainBtn" class="util-btn active" onclick="toggleRain()" title="Pausar ou retomar chuva">
+        <button type="button" id="rainBtn" class="util-btn active" onclick="toggleRain()" title="Pausar ou retomar chuva, névoa e brisa">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>Chuva</span>
+          <span>Movimento</span>
         </button>
 
-        <button type="button" id="audioBtn" class="util-btn" onclick="toggleWaterAudio()" title="Som ambiente da água">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Som da água</span>
-        </button>
-
+        <div class="mixer">
+          <button id="audioBtn" class="util-btn" aria-expanded="false" aria-controls="sounds">
+            <span class="status-dot" aria-hidden="true"></span>Sons
+          </button>
+          <div id="sounds" hidden>
+            <strong>Sons da mata</strong>
+            <label>Água <input id="water" type="range" value="0"></label>
+            <label>Chuva <input id="rain" type="range" value="0"></label>
+            <label>Aves <input id="birds" type="range" value="0"></label>
+            <label>Trovões <input id="thunder" type="range" value="0"></label>
+            <button class="util-btn" id="mute">Silenciar tudo</button>
+            <span role="status"></span>
+          </div>
+        </div>
         <button type="button" class="util-btn" onclick="enterContemplate()" title="Contemplar a floresta">
           <span>Contemplar</span>
         </button>
@@ -926,7 +1014,7 @@
   </header>
 
   <!-- ======================================================================= -->
-  <!-- CONTEÚDO EDITORIAL (CAPA + 5 GUIAS EM ORDEM SEQUENCIAL) -->
+  <!-- CONTEÚDO EDITORIAL (CAPA + 6 GUIAS EM ORDEM SEQUENCIAL) -->
   <!-- ======================================================================= -->
   <main>
 
@@ -938,7 +1026,7 @@
         <span class="script-label">guia de lucidez</span>
         <h1 class="cover-title">Clareira<span class="accent-dot">.</span></h1>
         <div class="short-rule" aria-hidden="true"></div>
-        <p class="cover-lead">Um percurso em cinco etapas para pausar no momento presente, enxergar como o padrão funciona, descer até a raiz do que pesa e responder com consciência.</p>
+        <p class="cover-lead">Seis etapas para reconhecer o que você sente, entender suas reações e escolher como seguir. Fique na pergunta que fizer sentido hoje.</p>
 
         <div class="paths-list">
           <button type="button" class="path-item" onclick="switchPage('agora')">
@@ -983,6 +1071,12 @@
               <span class="path-title">Diálogo Emocional<span class="accent-dot">.</span></span>
               <span class="path-desc">Parar a briga secundária, ler o sinal da emoção e responder à necessidade real.</span>
             </div>
+            <span class="path-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="path-item" onclick="switchPage('integracao')">
+            <span class="path-num">06</span>
+            <span><span class="path-title">Integração<span class="accent-dot">.</span></span>
+            <span class="path-desc">Escolher o que levar desta pausa para o resto do dia.</span></span>
             <span class="path-arrow" aria-hidden="true">→</span>
           </button>
         </div>
@@ -1051,6 +1145,18 @@
           </div>
         </section>
 
+
+        <section class="stage-block" data-scene-trigger="2">
+          <span class="ghost-num" aria-hidden="true">04</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Ouvir o pensamento de outra forma</h2>
+            <p class="stage-desc">Experimente dizer em silêncio “vou falhar”. Depois, acrescente algumas palavras antes da frase. “Estou percebendo que estou tendo o pensamento de que vou falhar.”</p>
+            <ul class="q-list">
+              <li class="q-item">Quando observo esse pensamento, o que muda na vontade de obedecer a ele?</li>
+            </ul>
+          </div>
+        </section>
+<p class="pause">Deixe a pergunta descansar por um instante.</p>
         <footer class="closing-section" data-scene-trigger="3">
           <div class="closing-nav">
             <button type="button" class="subtle-link" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Voltar ao topo</button>
@@ -1258,6 +1364,17 @@
           </div>
         </section>
 
+
+        <section class="stage-block" data-scene-trigger="3">
+          <span class="ghost-num" aria-hidden="true">06</span>
+          <div class="stage-content">
+            <h2 class="stage-title">Uma saída possível</h2>
+            <p class="stage-desc">Volte ao instante que antecedeu sua reação. Talvez você ainda precise da proteção que buscou ali.</p>
+            <ul class="q-list">
+              <li class="q-item">Que outra atitude poderia me dar essa proteção com um custo menor? <span class="q-ex">Por exemplo, pedir tempo para pensar antes de aceitar um favor.</span></li>
+            </ul>
+          </div>
+        </section>
         <footer class="closing-section" data-scene-trigger="3">
           <div class="closing-nav">
             <button type="button" class="subtle-link" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Voltar ao topo</button>
@@ -1308,13 +1425,14 @@
               <div class="descent-q">↓ O que isso diz pra você ou sobre você?</div>
               <div class="descent-step">“Diz que, no fundo, eu não consigo sustentar nada que começo.”</div>
               <div class="descent-q">↓ O que isso diz pra você ou sobre você?</div>
-              <div class="descent-step"><strong>Crença central encontrada:</strong> “Eu sou incapaz / falho.”</div>
+              <div class="descent-step"><strong>Uma possível crença central:</strong> “Eu sou incapaz / falho.”</div>
             </div>
 
-            <p class="stage-note">Quando a resposta virar uma frase curta, absoluta e carregada de peso emocional, você chegou na crença central — agora siga para o questionamento na próxima aba.</p>
+            <p class="stage-note">Uma frase curta e carregada de emoção pode ser uma pista. Ela aparece em outras situações? Você pode investigar essa hipótese na próxima etapa ou parar por aqui.</p>
           </div>
         </section>
 
+<p class="pause">Se ficar pesado, volte a sentir os pés no chão. Você pode parar aqui.</p>
         <footer class="closing-section" data-scene-trigger="3">
           <div class="closing-nav">
             <button type="button" class="subtle-link" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Voltar ao topo</button>
@@ -1413,6 +1531,18 @@
           </div>
         </section>
 
+
+        <section class="stage-block" data-scene-trigger="3">
+          <span class="ghost-num" aria-hidden="true">06</span>
+          <div class="stage-content">
+            <h2 class="stage-title">O que o rótulo deixa de fora</h2>
+            <p class="stage-desc">Pense em uma situação em que alguém te conheceu de perto. Lembre de um gesto seu que essa pessoa viu.</p>
+            <ul class="q-list">
+              <li class="q-item">Que parte de mim desaparece quando resumo minha história a uma dificuldade?</li>
+              <li class="q-item">Que frase descreveria com precisão o que aconteceu, sem me definir por inteiro?</li>
+            </ul>
+          </div>
+        </section>
         <footer class="closing-section" data-scene-trigger="3">
           <h2 class="closing-title">Como desenvolver essa habilidade na prática<span class="accent-dot">.</span></h2>
           <div class="short-rule" aria-hidden="true"></div>
@@ -1603,17 +1733,75 @@
           </div>
         </section>
 
+<p class="pause">Dê à emoção um pouco de espaço, mesmo que ela ainda esteja aqui.</p>
         <footer class="closing-section" data-scene-trigger="3">
           <p class="prose-p">Com o tempo, usar esse mesmo mapa em emoções diferentes constrói exatamente o recurso que faltava: você deixa de ver uma emoção forte como um bloco impenetrável que te engole e passa a saber abrir, ler e responder a ela por conta própria.</p>
           <div class="closing-nav">
             <button type="button" class="subtle-link" onclick="switchPage('inicio')">← Voltar ao Início</button>
-            <button type="button" class="subtle-link" onclick="switchPage('agora')">Recomeçar em 01 · O Agora →</button>
+            <button type="button" class="subtle-link" onclick="switchPage('integracao')">Seguir para 06 · Integração →</button>
           </div>
         </footer>
 
       </div>
     </article>
 
+
+    <article id="page-integracao" class="page-view">
+      <div class="reading-col">
+        <header class="page-header" data-scene-trigger="0">
+          <span class="script-label">de volta ao dia</span>
+          <h1 class="page-title">Integração<span class="accent-dot">.</span></h1>
+          <div class="short-rule" aria-hidden="true"></div>
+          <p class="prose-p">Antes de voltar ao que estava fazendo, repare em como você está agora. Escolha a pergunta que mais combina com este momento.</p>
+        </header>
+
+        <section class="stage-block" data-scene-trigger="0">
+          <span class="ghost-num" aria-hidden="true">01</span>
+          <div class="stage-content">
+            <h2 class="stage-title">O que ficou mais claro</h2>
+            <p class="stage-desc">Volte à situação do início. Talvez algum detalhe tenha ganhado outro sentido.</p>
+            <ul class="q-list">
+              <li class="q-item">O que compreendi sobre mim hoje?</li>
+              <li class="q-item">O que ainda posso deixar em aberto?</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="stage-block" data-scene-trigger="1">
+          <span class="ghost-num" aria-hidden="true">02</span>
+          <div class="stage-content">
+            <h2 class="stage-title">O que posso acolher</h2>
+            <p class="stage-desc">Imagine que alguém querido acabou de contar a você essa mesma história.</p>
+            <ul class="q-list">
+              <li class="q-item">Que palavras de cuidado eu ofereceria a essa pessoa?</li>
+              <li class="q-item">O que estou tentando controlar que talvez eu possa aceitar por enquanto?</li>
+            </ul>
+          </div>
+        </section>
+<p class="pause">Escute por um instante os sons ao seu redor.</p>
+
+        <section class="stage-block" data-scene-trigger="2">
+          <span class="ghost-num" aria-hidden="true">03</span>
+          <div class="stage-content">
+            <h2 class="stage-title">O que importa para mim</h2>
+            <p class="stage-desc">Pense em uma qualidade que gostaria de expressar hoje, como coragem, gentileza ou honestidade.</p>
+            <ul class="q-list">
+              <li class="q-item">Como quero me tratar se esse sentimento voltar?</li>
+              <li class="q-item">Que pequena atitude daria vida a esse valor ainda hoje? <span class="q-ex">Se escolhi honestidade, talvez eu possa dizer que preciso de mais tempo.</span></li>
+            </ul>
+          </div>
+        </section>
+        <footer class="closing-section" data-scene-trigger="3">
+          <h2 class="stage-title">Por agora, basta.</h2>
+          <p class="prose-p">Quando quiser, deixe as palavras sumirem e fique um pouco com a floresta.</p>
+          <div class="closing-nav">
+            <button class="subtle-link" onclick="switchPage('inicio')">← Início</button>
+            <button class="subtle-link" onclick="enterContemplate()">Contemplar a floresta →</button>
+          </div>
+          <p class="source">Leitura que inspirou as novas perguntas sobre pensamentos, gentileza e valores · <a href="https://www.who.int/publications/i/item/9789240003927" target="_blank" rel="noopener">Doing What Matters in Times of Stress, OMS</a>.</p>
+        </footer>
+      </div>
+    </article>
   </main>
 
   <script>
@@ -1647,7 +1835,7 @@
       }
     ];
 
-    const resolvedImageCache = {};
+
     let currentOrientation = 'horizontal';
     let currentPage = 'inicio';
     let currentScene = 0;
@@ -1664,113 +1852,25 @@
       const changed = nextOrient !== currentOrientation;
       currentOrientation = nextOrient;
 
-      const badge = document.getElementById('orientMetaBadge');
-      if (badge) {
-        badge.innerText = currentOrientation === 'vertical' ? 'vertical 9:16' : 'horizontal 16:9';
-      }
-
       if (changed) {
         applySceneBackgrounds();
       }
     }
 
-    function testImageUrl(url) {
-      return new Promise(resolve => {
-        const img = new Image();
-        img.onload = () => resolve(url);
-        img.onerror = () => resolve(null);
-        img.src = url;
-      });
-    }
-
-    async function findFirstValidUrl(urls) {
-      const results = await Promise.all(urls.map(testImageUrl));
-      return results.find(Boolean) || null;
-    }
-
-    async function resolveSceneImage(num, orientChar) {
-      const cacheKey = `${num}-${orientChar}`;
-      if (resolvedImageCache[cacheKey] !== undefined) {
-        return resolvedImageCache[cacheKey];
+    function applySceneBackgrounds() {
+      const orientation = currentOrientation === 'vertical' ? 'v' : 'h';
+      for (const scene of SCENES) {
+        const photo = './cena' + scene.num + '-' + orientation + '.jpeg';
+        document.getElementById('scene-' + scene.id).style.backgroundImage =
+          'url("' + photo + '"), ' + scene.fallbackGradient;
       }
-
-      const upper = orientChar.toUpperCase();
-
-      const tier1 = [
-        `./cena${num}-${orientChar}.jpg`,
-        `./cena${num}-${orientChar}.jpeg`,
-        `./cena${num}-${orientChar}.png`,
-        `./cena${num}-${orientChar}.webp`
-      ];
-      let found = await findFirstValidUrl(tier1);
-
-      if (!found) {
-        const tier2 = [
-          `./cena${num}-${orientChar}.JPG`,
-          `./cena${num}-${orientChar}.JPEG`,
-          `./cena${num}-${orientChar}.PNG`,
-          `./cena${num}-${orientChar}.jpg.jpg`,
-          `./cena${num}-${orientChar}.jpeg.jpg`,
-          `./cena${num}-${orientChar}.jpg.jpeg`,
-          `./Cena${num}-${orientChar}.jpg`,
-          `./Cena${num}-${orientChar}.jpeg`,
-          `./cena${num}-${upper}.jpg`,
-          `./cena${num}_${orientChar}.jpg`
-        ];
-        found = await findFirstValidUrl(tier2);
-      }
-
-      if (!found) {
-        const tier3 = [
-          `./imagens/cena${num}-${orientChar}.jpg`,
-          `./images/cena${num}-${orientChar}.jpg`,
-          `./img/cena${num}-${orientChar}.jpg`,
-          `./fotos/cena${num}-${orientChar}.jpg`,
-          `./imagens/cena${num}-${orientChar}.jpeg`,
-          `./img/cena${num}-${orientChar}.jpeg`
-        ];
-        found = await findFirstValidUrl(tier3);
-      }
-
-      resolvedImageCache[cacheKey] = found || null;
-      return resolvedImageCache[cacheKey];
     }
 
-    async function applySceneBackgrounds() {
-      const targetOrient = currentOrientation;
-      const primaryChar = targetOrient === 'vertical' ? 'v' : 'h';
-      const altChar = targetOrient === 'vertical' ? 'h' : 'v';
-
-      await Promise.all(SCENES.map(async scene => {
-        const el = document.getElementById('scene-' + scene.id);
-        if (!el) return;
-
-        if (!el.style.backgroundImage) {
-          el.style.backgroundImage = scene.fallbackGradient;
-        }
-
-        let validUrl = await resolveSceneImage(scene.num, primaryChar);
-        if (!validUrl) {
-          validUrl = await resolveSceneImage(scene.num, altChar);
-        }
-
-        if (targetOrient !== currentOrientation) return;
-
-        if (validUrl) {
-          el.style.backgroundImage = `url("${validUrl}"), ${scene.fallbackGradient}`;
-        } else {
-          el.style.backgroundImage = scene.fallbackGradient;
-        }
-      }));
-    }
-
-    // =========================================================================
-    // 3. NAVEGAÇÃO ENTRE PÁGINAS + CROSSFADE DE CENAS AO ROLAR
-    // =========================================================================
     let sceneObserver = null;
-
     function switchPage(pageId) {
       currentPage = pageId;
+      closeSounds();
+      showMenu();
       document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
       const target = document.getElementById('page-' + pageId);
       if (target) target.classList.add('active');
@@ -1778,12 +1878,17 @@
       document.querySelectorAll('.nav-pill').forEach(tab => {
         const isActive = tab.getAttribute('data-tab') === pageId;
         tab.classList.toggle('active', isActive);
+        if (isActive) tab.setAttribute('aria-current','page');
+        else tab.removeAttribute('aria-current');
         if (isActive && typeof tab.scrollIntoView === 'function') {
           tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
         }
       });
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      const title = target.querySelector('h1');
+      title.tabIndex = -1;
+      title.focus({preventScroll:true});
       setScene(0);
       setupSceneObserver();
       updateScrollMeta();
@@ -1817,7 +1922,7 @@
             setScene(idx);
           }
         });
-      }, { rootMargin: '-38% 0px -48% 0px', threshold: 0 });
+      }, { rootMargin: '-' + Math.round(innerHeight*.38) + 'px 0px -' + Math.round(innerHeight*.48) + 'px 0px', threshold: 0 });
 
       activePage.querySelectorAll('[data-scene-trigger]').forEach(el => sceneObserver.observe(el));
     }
@@ -1954,7 +2059,8 @@
       rainActive = on;
       const btn = document.getElementById('rainBtn');
       document.body.classList.toggle('rain-off', !on);
-      if (btn) btn.classList.toggle('active', on);
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
 
       if (on) {
         if (!rainRafId) rainRafId = requestAnimationFrame(drawRainFrame);
@@ -1971,101 +2077,155 @@
     // =========================================================================
     // 5. SOM DA ÁGUA (WEB AUDIO API — TIMBRE MODULADO POR CENA)
     // =========================================================================
-    let audioCtx = null, masterGain = null, lpFilter = null, audioOn = false;
-
-    function toggleWaterAudio() {
-      const btn = document.getElementById('audioBtn');
-
-      if (!audioOn) {
-        try {
-          if (!audioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new Ctx();
-            const len = 2 * audioCtx.sampleRate;
-            const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-            const data = buf.getChannelData(0);
-            let last = 0;
-            for (let i = 0; i < len; i++) {
-              const w = Math.random() * 2 - 1;
-              data[i] = (last + 0.03 * w) / 1.03;
-              last = data[i];
-              data[i] *= 2.4;
-            }
-            const src = audioCtx.createBufferSource();
-            src.buffer = buf;
-            src.loop = true;
-
-            lpFilter = audioCtx.createBiquadFilter();
-            lpFilter.type = 'lowpass';
-            lpFilter.frequency.value = 460;
-
-            const bp = audioCtx.createBiquadFilter();
-            bp.type = 'bandpass';
-            bp.frequency.value = 420;
-            bp.Q.value = 0.55;
-
-            const lfo = audioCtx.createOscillator();
-            const lfoGain = audioCtx.createGain();
-            lfo.frequency.value = 0.12;
-            lfoGain.gain.value = 65;
-            lfo.connect(lfoGain);
-            lfoGain.connect(lpFilter.frequency);
-            lfo.start();
-
-            masterGain = audioCtx.createGain();
-            masterGain.gain.value = 0.0001;
-
-            src.connect(lpFilter);
-            lpFilter.connect(bp);
-            bp.connect(masterGain);
-            masterGain.connect(audioCtx.destination);
-            src.start();
-          }
-
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          masterGain.gain.setTargetAtTime(0.10, audioCtx.currentTime, 0.45);
-          audioOn = true;
-          btn.classList.add('active');
-          updateWaterAudio(currentScene);
-        } catch (e) {
-          // Áudio não suportado neste navegador
+    const $ = selector => document.querySelector(selector);
+    const panel = $('#sounds'), soundButton = $('#audioBtn');
+    const levels = [...panel.querySelectorAll('input')];
+    const channels = {};
+    let ctx, noise, streamFilter;
+    function updateWaterAudio(scene) {
+      if (streamFilter) streamFilter.frequency.setTargetAtTime([460,680,920,1220][scene],ctx.currentTime,.9);
+    }
+    function filteredNoise(type, frequency, output, loop=true) {
+      const src = ctx.createBufferSource(), filter = ctx.createBiquadFilter();
+      src.buffer = noise;
+      src.loop = loop;
+      filter.type = type;
+      filter.frequency.value = frequency;
+      filter.Q.value = .55;
+      src.connect(filter).connect(output);
+      src.start();
+      return filter;
+    }
+    function startForest() {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      for (const input of levels) {
+        const channel = channels[input.id] = ctx.createGain();
+        channel.gain.value = 0;
+        channel.connect(ctx.destination);
+      }
+      noise = ctx.createBuffer(2,ctx.sampleRate*8,ctx.sampleRate);
+      for (let n=0;n<2;n++) {
+        const samples = noise.getChannelData(n);
+        for(let i=0;i<samples.length;i++) samples[i]=Math.random()*2-1;
+      }
+      streamFilter = filteredNoise('lowpass',460,channels.water);
+      updateWaterAudio(currentScene);
+      const ripple = ctx.createOscillator(), depth = ctx.createGain();
+      ripple.frequency.value=.13;
+      depth.gain.value=85;
+      ripple.connect(depth).connect(streamFilter.frequency);
+      ripple.start();
+      filteredNoise('bandpass',2900,channels.rain);
+    }
+    // Sons espaçados com ataque e decaimento suaves.
+    function wildlife(id) {
+      const t = ctx.currentTime + .35;
+      if (id==='birds') {
+        const base = 1700 + Math.random()*850;
+        for (let i=0;i<3;i++) {
+          const note = ctx.createOscillator(), env=ctx.createGain();
+          const at=t+i*.23, f=base*(1+Math.random()*.18);
+          note.frequency.setValueAtTime(f,at);
+          note.frequency.exponentialRampToValueAtTime(f*1.34,at+.065);
+          note.frequency.exponentialRampToValueAtTime(f*.94,at+.16);
+          env.gain.setValueAtTime(0,at);
+          env.gain.linearRampToValueAtTime(.05,at+.035);
+          env.gain.exponentialRampToValueAtTime(.0001,at+.17);
+          note.connect(env).connect(channels.birds);
+          note.start(at);
+          note.stop(at+.18);
         }
       } else {
-        if (audioCtx && masterGain) {
-          masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.35);
+        const env=ctx.createGain();
+        env.connect(channels.thunder);
+        env.gain.value=0;
+        env.gain.setValueAtTime(0,t);
+        env.gain.linearRampToValueAtTime(1,t+.85);
+        env.gain.linearRampToValueAtTime(.38,t+1.45);
+        env.gain.linearRampToValueAtTime(.62,t+2);
+        env.gain.exponentialRampToValueAtTime(.0001,t+7);
+        filteredNoise('lowpass',148,env,false);
+      }
+      channels[id].timer=setTimeout(()=>wildlife(id),
+        (id==='birds'?16+Math.random()*36:70+Math.random()*110)*1000);
+    }
+    function mix() {
+      const max = {water:.48,rain:.10,birds:.31,thunder:1.2};
+      let playing=false;
+      for(const {id,valueAsNumber:volume} of levels) {
+        const channel=channels[id];
+        channel.gain.setTargetAtTime(max[id]*volume/100,ctx.currentTime,.09);
+        if (volume) playing=true;
+        if(id==='birds'||id==='thunder') {
+          if(volume && !channel.timer) wildlife(id);
+          if(!volume) { clearTimeout(channel.timer); channel.timer=null; }
         }
-        audioOn = false;
-        btn.classList.remove('active');
       }
+      soundButton.classList.toggle('active',playing);
+      clearTimeout(mix.sleep);
+      if(!playing) mix.sleep=setTimeout(()=>ctx.suspend(),800);
     }
-
-    function updateWaterAudio(sceneIdx) {
-      if (!audioOn || !audioCtx || !lpFilter) return;
-      const freqs = { 0: 460, 1: 680, 2: 920, 3: 1220 };
-      lpFilter.frequency.setTargetAtTime(freqs[sceneIdx] || 560, audioCtx.currentTime, 0.9);
-    }
-
-    // =========================================================================
-    // 6. CONTEMPLAR & INICIALIZAÇÃO IMEDIATA
-    // =========================================================================
-    function enterContemplate() { document.body.classList.add('contemplating'); }
-    function exitContemplate() { document.body.classList.remove('contemplating'); }
-
-    document.addEventListener('click', e => {
-      if (!document.body.classList.contains('contemplating')) return;
-      if (e.target.closest('.site-header')) return;
-      exitContemplate();
-    });
-
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        exitContemplate();
+    panel.addEventListener('input',async()=>{
+      try {
+        if(!ctx) startForest();
+        if(ctx.state!=='running') await ctx.resume();
+        mix();
+      } catch {
+        $('#sounds [role=status]').textContent='Áudio indisponível neste navegador.';
       }
     });
-
+    $('#mute').onclick=()=>{
+      levels.forEach(field=>field.value=0);
+      if(ctx) mix();
+    };
+    function closeSounds() {
+      panel.hidden=true;
+      soundButton.setAttribute('aria-expanded','false');
+    }
+    soundButton.onclick=()=>{
+      panel.hidden=!panel.hidden;
+      soundButton.setAttribute('aria-expanded',String(!panel.hidden));
+    };
+    let idle, returnTo;
+    const bar=$('.site-header'), main=$('main'), back=$('.contemplate-back');
+    function showMenu() {
+      clearTimeout(idle);
+      bar.classList.remove('quiet');
+      if(currentPage!=='inicio') idle=setTimeout(()=>{
+        if(panel.hidden && !bar.querySelector(':focus-visible')) bar.classList.add('quiet');
+      },4600);
+    }
+    for (const event of ['pointermove','pointerdown','keydown','focusin'])
+      document.addEventListener(event,showMenu,{passive:true});
+    document.addEventListener('pointerdown',e=>{
+      if(!e.target.closest('.mixer')) closeSounds();
+    });
+    function enterContemplate() {
+      closeSounds();
+      returnTo=document.activeElement;
+      document.body.classList.add('contemplating');
+      bar.inert=main.inert=true;
+      back.focus({preventScroll:true});
+    }
+    function exitContemplate() {
+      if(!main.inert) return;
+      document.body.classList.remove('contemplating');
+      bar.inert=main.inert=false;
+      showMenu();
+      returnTo?.focus({preventScroll:true});
+    }
+    document.addEventListener('keydown',e=>{
+      if(e.key!=='Escape') return;
+      if(!panel.hidden) {closeSounds();soundButton.focus();}
+      else exitContemplate();
+    });
+    document.addEventListener('click',e=>{
+      if(main.inert && !e.target.closest('button')) exitContemplate();
+    });
     window.addEventListener('resize', () => {
       updateOrientationUI();
       resizeRainCanvas();
+      if (currentPage !== 'inicio') setupSceneObserver();
     });
 
     window.addEventListener('orientationchange', () => {
@@ -2080,7 +2240,7 @@
       updateOrientationUI();
       applySceneBackgrounds();
       resizeRainCanvas();
-      setRainState(true);
+      setRainState(!matchMedia('(prefers-reduced-motion: reduce)').matches);
     }
 
     if (document.readyState === 'loading') {
@@ -2091,3 +2251,4 @@
   </script>
 </body>
 </html>
+
