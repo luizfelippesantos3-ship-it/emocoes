@@ -159,7 +159,7 @@
     }
 
     /* =========================================================================
-       4. CABEÇALHO MINIMALISTA & MENU FIXO EM PÍLULA (7 ITENS)
+       4. CABEÇALHO MINIMALISTA & MENU FIXO EM PÍLULA (8 ITENS)
        ========================================================================= */
     .site-header {
       position: fixed;
@@ -923,12 +923,22 @@
       .nav-pill {letter-spacing:0;min-width:27px;padding:7px 4px}
       .nav-pill.active .tab-name {font-size:9px}
     }
-    @media(min-width:861px) and (max-width:1210px) {
+    @media(min-width:861px) and (max-width:1280px) {
       .nav-pill:not(.active) .tab-name {display:none}
       .nav-pill {padding:8px 10px}
     }
     @media(min-width:861px) and (max-width:1024px) {
       .brand-mark {display:none}
+    }
+    .next-reflection {margin-top:24px}
+    #page-diferente .q-list {gap:clamp(44px,8vh,84px);margin-bottom:80px}
+    #page-diferente strong {font-weight:700}
+    @media (min-width:1281px) {
+      .nav-pill {padding-inline:6px;letter-spacing:.06em}
+    }
+    @media (max-width:374px) {
+      .nav-pill {min-width:24px;padding-inline:2px}
+      .nav-pills {gap:1px}
     }
   </style>
 </head>
@@ -983,6 +993,7 @@
           <button type="button" class="nav-pill" data-tab="crenca" onclick="switchPage('crenca')" aria-label="04 · Crença">04<span class="tab-name"> · Crença</span></button>
           <button type="button" class="nav-pill" data-tab="dialogo" onclick="switchPage('dialogo')" aria-label="05 · Diálogo">05<span class="tab-name"> · Diálogo</span></button>
           <button class="nav-pill" data-tab="integracao" onclick="switchPage('integracao')" aria-label="06 · Integração">06<span class="tab-name"> · Integração</span></button>
+          <button class="nav-pill" data-tab="diferente" onclick="switchPage('diferente')" aria-label="07 · Ser diferente">07<span class="tab-name"> · Ser diferente</span></button>
         </nav>
       </div>
 
@@ -1014,7 +1025,7 @@
   </header>
 
   <!-- ======================================================================= -->
-  <!-- CONTEÚDO EDITORIAL (CAPA + 6 GUIAS EM ORDEM SEQUENCIAL) -->
+  <!-- CONTEÚDO EDITORIAL (CAPA + 7 GUIAS EM ORDEM SEQUENCIAL) -->
   <!-- ======================================================================= -->
   <main>
 
@@ -1026,7 +1037,7 @@
         <span class="script-label">guia de lucidez</span>
         <h1 class="cover-title">Clareira<span class="accent-dot">.</span></h1>
         <div class="short-rule" aria-hidden="true"></div>
-        <p class="cover-lead">Seis etapas para reconhecer o que você sente, entender suas reações e escolher como seguir. Fique na pergunta que fizer sentido hoje.</p>
+        <p class="cover-lead">Sete etapas para reconhecer o que você sente, entender suas reações e escolher como seguir. Fique na pergunta que fizer sentido hoje.</p>
 
         <div class="paths-list">
           <button type="button" class="path-item" onclick="switchPage('agora')">
@@ -1077,6 +1088,12 @@
             <span class="path-num">06</span>
             <span><span class="path-title">Integração<span class="accent-dot">.</span></span>
             <span class="path-desc">Escolher o que levar desta pausa para o resto do dia.</span></span>
+            <span class="path-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="path-item" onclick="switchPage('diferente')">
+            <span class="path-num">07</span>
+            <span><span class="path-title">Ser diferente<span class="accent-dot">.</span></span>
+            <span class="path-desc">Quatro perguntas para os dias em que a vergonha apertar.</span></span>
             <span class="path-arrow" aria-hidden="true">→</span>
           </button>
         </div>
@@ -1798,7 +1815,30 @@
             <button class="subtle-link" onclick="switchPage('inicio')">← Início</button>
             <button class="subtle-link" onclick="enterContemplate()">Contemplar a floresta →</button>
           </div>
+          <button class="subtle-link next-reflection" onclick="switchPage('diferente')">Seguir para 07 · Ser diferente →</button>
           <p class="source">Leitura que inspirou as novas perguntas sobre pensamentos, gentileza e valores · <a href="https://www.who.int/publications/i/item/9789240003927" target="_blank" rel="noopener">Doing What Matters in Times of Stress, OMS</a>.</p>
+        </footer>
+      </div>
+    </article>
+    <article id="page-diferente" class="page-view">
+      <div class="reading-col">
+        <header class="page-header" data-scene-trigger="0">
+          <span class="script-label">07</span>
+          <h1 class="page-title">Ser diferente<span class="accent-dot">.</span></h1>
+          <div class="short-rule" aria-hidden="true"></div>
+          <p class="prose-p">Para os dias em que essa sensação de ser defeituoso apertar mais forte, algumas perguntas ajudam a abrir espaço no meio da vergonha:</p>
+        </header>
+        <ul class="q-list">
+          <li class="q-item" data-scene-trigger="0"><strong>Quando a frase "eu sou defeituoso" aparece, qual é a régua exata que estou usando para me julgar — e quem decidiu que essa régua define valor humano?</strong></li>
+          <li class="q-item" data-scene-trigger="1"><strong>Se eu trocar a palavra "defeito" por "desencontro de funcionamento", o que muda no jeito como eu olho para o meu cansaço e para o meu jeito sem jeito em grupo?</strong></li>
+          <li class="q-item" data-scene-trigger="2"><strong>Que características minhas — meu jeito de pensar, observar, sentir ou criar — nascem exatamente dessa mesma diferença, mas eu não abriria mão de ter?</strong></li>
+          <li class="q-item" data-scene-trigger="3"><strong>Enquanto o diagnóstico ainda não chega, que tipo de cuidado comigo mesmo eu já posso me dar hoje sem precisar de um laudo para me dar permissão?</strong></li>
+        </ul>
+        <footer class="closing-section" data-scene-trigger="3">
+          <div class="closing-nav">
+            <button class="subtle-link" onclick="switchPage('inicio')">← Início</button>
+            <button class="subtle-link" onclick="enterContemplate()">Contemplar a floresta →</button>
+          </div>
         </footer>
       </div>
     </article>
